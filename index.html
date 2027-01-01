@@ -21,53 +21,41 @@
     input[type="range"] { accent-color: #0f766e; }
     .safe-pb { padding-bottom: calc(0.5rem + env(safe-area-inset-bottom)); }
 
-    /* Animated Motion Coach Keyframes */
-    @keyframes curlArm {
-      0%, 100% { transform: rotate(15deg); }
-      50% { transform: rotate(-75deg); }
-    }
-    @keyframes pressUp {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-28px); }
-    }
-    @keyframes pullWide {
-      0%, 100% { transform: scaleX(0.45); }
-      50% { transform: scaleX(1.15); }
-    }
-    @keyframes wallPush {
-      0%, 100% { transform: rotate(4deg); }
-      50% { transform: rotate(14deg); }
-    }
-    @keyframes punchLeft {
-      0%, 100% { transform: translateX(0px); }
-      50% { transform: translateX(26px); }
-    }
-    @keyframes punchRight {
-      0%, 100% { transform: translateX(26px); }
-      50% { transform: translateX(0px); }
-    }
-    @keyframes lateralRaise {
-      0%, 100% { transform: rotate(70deg); }
-      50% { transform: rotate(-10deg); }
-    }
-    @keyframes torsoTwist {
-      0%, 100% { transform: translateX(-8px); }
-      50% { transform: translateX(8px); }
-    }
-    @keyframes breatheRing {
-      0%, 100% { transform: scale(0.85); opacity: 0.35; }
-      50% { transform: scale(1.15); opacity: 0.7; }
-    }
+    @keyframes torsoBreath { 0%, 100% { transform: scaleY(1) translateY(0); } 50% { transform: scaleY(1.022) translateY(-1px); } }
+    @keyframes headNod { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(2.5deg); } }
+    @keyframes curlUpperArm { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(8deg); } }
+    @keyframes curlForearm { 0%, 100% { transform: rotate(28deg); } 50% { transform: rotate(-88deg); } }
+    @keyframes pressShoulder { 0%, 100% { transform: rotate(28deg); } 50% { transform: rotate(-82deg); } }
+    @keyframes pressForearm { 0%, 100% { transform: rotate(-92deg); } 50% { transform: rotate(-8deg); } }
+    @keyframes raiseArm { 0%, 100% { transform: rotate(62deg); } 50% { transform: rotate(-16deg); } }
+    @keyframes pullLeftArm { 0%, 100% { transform: rotate(18deg); } 50% { transform: rotate(-32deg); } }
+    @keyframes pullRightArm { 0%, 100% { transform: rotate(-18deg); } 50% { transform: rotate(32deg); } }
+    @keyframes bandStretch { 0%, 100% { transform: scaleX(0.42); } 50% { transform: scaleX(1.18); } }
+    @keyframes punchSnapL { 0%, 100% { transform: translate(0,0) rotate(0deg); } 45% { transform: translate(42px,-3px) rotate(-14deg); } }
+    @keyframes punchSnapR { 0%, 100% { transform: translate(38px,-2px) rotate(-12deg); } 50% { transform: translate(0,0) rotate(0deg); } }
+    @keyframes boxerBob { 0%, 100% { transform: translateY(0) rotate(-1deg); } 50% { transform: translateY(2px) rotate(2deg); } }
+    @keyframes wallHinge { 0%, 100% { transform: rotate(2deg); } 50% { transform: rotate(13deg); } }
+    @keyframes wallArmBend { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(32deg); } }
+    @keyframes twistBody { 0%, 100% { transform: translateX(-9px) rotate(-5deg); } 50% { transform: translateX(9px) rotate(5deg); } }
+    @keyframes calmHalo { 0%, 100% { transform: scale(0.86); opacity: 0.25; } 50% { transform: scale(1.16); opacity: 0.65; } }
 
-    .anim-curl { transform-origin: 105px 86px; animation: curlArm 1.8s ease-in-out infinite; }
-    .anim-press { animation: pressUp 2s ease-in-out infinite; }
-    .anim-pull { transform-origin: 110px 70px; animation: pullWide 2s ease-in-out infinite; }
-    .anim-wall { transform-origin: 90px 144px; animation: wallPush 2.2s ease-in-out infinite; }
-    .anim-punch-l { animation: punchLeft 0.9s ease-in-out infinite; }
-    .anim-punch-r { animation: punchRight 0.9s ease-in-out infinite; }
-    .anim-raise { transform-origin: 100px 64px; animation: lateralRaise 2.2s ease-in-out infinite; }
-    .anim-twist { animation: torsoTwist 1.8s ease-in-out infinite; }
-    .anim-breathe { transform-origin: 110px 80px; animation: breatheRing 3.5s ease-in-out infinite; }
+    .anim-breath { transform-origin: 108px 124px; animation: torsoBreath 3.2s cubic-bezier(0.45,0,0.55,1) infinite; }
+    .anim-head { transform-origin: 111px 58px; animation: headNod 3.2s cubic-bezier(0.45,0,0.55,1) infinite; }
+    .anim-curl-upper { transform-origin: 108px 78px; animation: curlUpperArm 2.1s cubic-bezier(0.45,0,0.55,1) infinite; }
+    .anim-curl-fore { transform-origin: 114px 107px; animation: curlForearm 2.1s cubic-bezier(0.45,0,0.55,1) infinite; }
+    .anim-press-sh { transform-origin: 108px 78px; animation: pressShoulder 2.2s cubic-bezier(0.45,0,0.55,1) infinite; }
+    .anim-press-fore { transform-origin: 130px 92px; animation: pressForearm 2.2s cubic-bezier(0.45,0,0.55,1) infinite; }
+    .anim-raise { transform-origin: 108px 78px; animation: raiseArm 2.4s cubic-bezier(0.45,0,0.55,1) infinite; }
+    .anim-pull-l { transform-origin: 96px 78px; animation: pullLeftArm 2.2s cubic-bezier(0.45,0,0.55,1) infinite; }
+    .anim-pull-r { transform-origin: 124px 78px; animation: pullRightArm 2.2s cubic-bezier(0.45,0,0.55,1) infinite; }
+    .anim-band { transform-origin: 110px 84px; animation: bandStretch 2.2s cubic-bezier(0.45,0,0.55,1) infinite; }
+    .anim-punch-l { transform-origin: 108px 78px; animation: punchSnapL 1.1s cubic-bezier(0.35,0,0.2,1) infinite; }
+    .anim-punch-r { transform-origin: 108px 80px; animation: punchSnapR 1.1s cubic-bezier(0.35,0,0.2,1) infinite; }
+    .anim-bob { transform-origin: 108px 124px; animation: boxerBob 1.1s ease-in-out infinite; }
+    .anim-wall-hinge { transform-origin: 86px 170px; animation: wallHinge 2.4s cubic-bezier(0.45,0,0.55,1) infinite; }
+    .anim-wall-arm { transform-origin: 132px 76px; animation: wallArmBend 2.4s cubic-bezier(0.45,0,0.55,1) infinite; }
+    .anim-twist { transform-origin: 108px 124px; animation: twistBody 2.2s cubic-bezier(0.45,0,0.55,1) infinite; }
+    .anim-halo { transform-origin: 110px 88px; animation: calmHalo 4s ease-in-out infinite; }
   </style>
 </head>
 <body>
@@ -77,11 +65,11 @@
     const { useState, useEffect, useMemo } = React;
 
     const STORAGE_KEY = "sg_fittrack_pwa_v3";
+    const COOLDOWN_SECONDS = 15;
 
     const getTodayISO = () => {
       const d = new Date();
-      const offset = d.getTimezoneOffset() * 60000;
-      return new Date(d - offset).toISOString().split("T")[0];
+      return new Date(d - d.getTimezoneOffset() * 60000).toISOString().split("T")[0];
     };
 
     const getPastDaysISO = (count) => {
@@ -89,8 +77,7 @@
       for (let i = count - 1; i >= 0; i--) {
         const d = new Date();
         d.setDate(d.getDate() - i);
-        const offset = d.getTimezoneOffset() * 60000;
-        const iso = new Date(d - offset).toISOString().split("T")[0];
+        const iso = new Date(d - d.getTimezoneOffset() * 60000).toISOString().split("T")[0];
         const shortLabel = d.toLocaleDateString("en-SG", { day: "numeric", month: "short" });
         const weekday = d.toLocaleDateString("en-SG", { weekday: "short" });
         arr.push({ iso, shortLabel, weekday, isToday: i === 0 });
@@ -131,261 +118,289 @@
 
     const WORKOUT_LIBRARY = [
       {
-        id: "pocket-band-5",
-        title: "5-Min Desk/Home Resistance Band Upper Body",
-        category: "bands",
-        pocketLabel: "5 min • Quick Pocket",
-        durationMin: 5,
-        met: 3.3,
-        equipment: "1 Light/Medium Exercise Band",
-        youtubeId: null,
-        youtubeSearch: "10+minute+upper+body+resistance+band+workout+seated",
+        id: "pocket-band-5", title: "5-Min Desk/Home Resistance Band Upper Body", category: "bands",
+        pocketLabel: "5 min • Quick Pocket", durationMin: 5, met: 3.3, equipment: "1 Light/Medium Exercise Band",
+        youtubeId: null, youtubeSearch: "10+minute+upper+body+resistance+band+workout+seated",
         kneeNote: "100% seated or static standing. Zero bending or loading on knees.",
         intervals: [
-          { name: "Band Pull-Aparts (Posture & Upper Back)", sec: 45, anim: "pull" },
-          { name: "Rest & Shake Out Arms", sec: 15, anim: "rest" },
-          { name: "Seated Band Bicep Curls", sec: 45, anim: "curl" },
-          { name: "Rest", sec: 15, anim: "rest" },
-          { name: "Overhead Band Shoulder Press", sec: 45, anim: "press" },
-          { name: "Rest", sec: 15, anim: "rest" },
-          { name: "Seated Band Rows (Anchor Under Feet)", sec: 45, anim: "pull" },
-          { name: "Rest", sec: 15, anim: "rest" },
-          { name: "Tricep Band Extensions + Chest Stretch", sec: 60, anim: "press" }
+          { name: "Band Pull-Aparts (Posture & Upper Back)", sec: 45, anim: "pull", cue: "Pull wide 2s • Squeeze shoulder blades" },
+          { name: "Rest & Shake Out Arms", sec: 15, anim: "rest", cue: "Inhale 4s • Exhale 4s" },
+          { name: "Seated Band Bicep Curls", sec: 45, anim: "curl", cue: "Curl up 2s • Lower slowly 2s" },
+          { name: "Rest", sec: 15, anim: "rest", cue: "Relax shoulders" },
+          { name: "Overhead Band Shoulder Press", sec: 45, anim: "press", cue: "Press overhead • Core tight" },
+          { name: "Rest", sec: 15, anim: "rest", cue: "Deep breath" },
+          { name: "Seated Band Rows (Anchor Under Feet)", sec: 45, anim: "pull", cue: "Elbows back • Chest tall" },
+          { name: "Rest", sec: 15, anim: "rest", cue: "Shake out hands" },
+          { name: "Tricep Band Extensions + Chest Stretch", sec: 60, anim: "press", cue: "Controlled extension" }
         ]
       },
       {
-        id: "pocket-calisthenics-6",
-        title: "6-Min Home Calisthenics: Wall Push-Ups & Seated Core",
-        category: "calisthenics",
-        pocketLabel: "6 min • Quick Pocket",
-        durationMin: 6,
-        met: 3.4,
-        equipment: "No Equipment (Chair + Wall)",
-        youtubeId: null,
-        youtubeSearch: "seated+core+and+arm+calisthenics+no+knee+pain",
+        id: "pocket-calisthenics-6", title: "6-Min Home Calisthenics: Wall Push-Ups & Seated Core", category: "calisthenics",
+        pocketLabel: "6 min • Quick Pocket", durationMin: 6, met: 3.4, equipment: "No Equipment (Chair + Wall)",
+        youtubeId: null, youtubeSearch: "seated+core+and+arm+calisthenics+no+knee+pain",
         kneeNote: "Uses wall/counter push-ups instead of floor kneeling so your knees never touch the floor.",
         intervals: [
-          { name: "Wall Push-Ups (Slow & Controlled)", sec: 45, anim: "wall" },
-          { name: "Rest", sec: 15, anim: "rest" },
-          { name: "Seated Chair Flutter Punches", sec: 45, anim: "punches" },
-          { name: "Rest", sec: 15, anim: "rest" },
-          { name: "Seated Torso Twists (Core)", sec: 45, anim: "twist" },
-          { name: "Rest", sec: 15, anim: "rest" },
-          { name: "Wall Push-Ups (Round 2)", sec: 45, anim: "wall" },
-          { name: "Rest", sec: 15, anim: "rest" },
-          { name: "Seated Overhead Reaches + Deep Breathing", sec: 60, anim: "press" },
-          { name: "Seated Shadow Boxing Finish", sec: 45, anim: "punches" },
-          { name: "Cool Down Shoulder Rolls", sec: 15, anim: "rest" }
+          { name: "Wall Push-Ups (Slow & Controlled)", sec: 45, anim: "wall", cue: "Lean chest in 2s • Push away" },
+          { name: "Rest", sec: 15, anim: "rest", cue: "Inhale • Exhale" },
+          { name: "Seated Chair Flutter Punches", sec: 45, anim: "punches", cue: "Light crisp punches • Keep tall" },
+          { name: "Rest", sec: 15, anim: "rest", cue: "Relax neck" },
+          { name: "Seated Torso Twists (Core)", sec: 45, anim: "twist", cue: "Rotate ribcage smoothly" },
+          { name: "Rest", sec: 15, anim: "rest", cue: "Breathe steady" },
+          { name: "Wall Push-Ups (Round 2)", sec: 45, anim: "wall", cue: "Knees straight • Core braced" },
+          { name: "Rest", sec: 15, anim: "rest", cue: "Inhale • Exhale" },
+          { name: "Seated Overhead Reaches + Deep Breathing", sec: 60, anim: "press", cue: "Reach tall • Exhale down" },
+          { name: "Seated Shadow Boxing Finish", sec: 45, anim: "punches", cue: "Steady jab-cross rhythm" },
+          { name: "Cool Down Shoulder Rolls", sec: 15, anim: "rest", cue: "Roll shoulders back" }
         ]
       },
       {
-        id: "pocket-weights-7",
-        title: "7-Min Light Weights / Water Bottles Seated Arm Sculpt",
-        category: "weights",
-        pocketLabel: "7 min • Quick Pocket",
-        durationMin: 7,
-        met: 3.5,
-        equipment: "Light Dumbbells (1–3kg) or 2 Filled Water Bottles",
-        youtubeId: null,
-        youtubeSearch: "seated+dumbbell+upper+body+workout+10+min",
+        id: "pocket-weights-7", title: "7-Min Light Weights / Water Bottles Seated Arm Sculpt", category: "weights",
+        pocketLabel: "7 min • Quick Pocket", durationMin: 7, met: 3.5, equipment: "Light Dumbbells (1–3kg) or 2 Filled Water Bottles",
+        youtubeId: null, youtubeSearch: "seated+dumbbell+upper+body+workout+10+min",
         kneeNote: "Performed completely seated on a dining chair or edge of bed—zero knee strain.",
         intervals: [
-          { name: "Seated Shoulder Lateral Raises", sec: 45, anim: "raise" },
-          { name: "Rest", sec: 15, anim: "rest" },
-          { name: "Seated Hammer Bicep Curls", sec: 45, anim: "curl" },
-          { name: "Rest", sec: 15, anim: "rest" },
-          { name: "Seated Bent-Over Back Rows", sec: 45, anim: "pull" },
-          { name: "Rest", sec: 15, anim: "rest" },
-          { name: "Seated Overhead Press", sec: 45, anim: "press" },
-          { name: "Rest", sec: 15, anim: "rest" },
-          { name: "Seated Punches with Light Weights", sec: 45, anim: "punches" },
-          { name: "Rest & Arm Stretch", sec: 15, anim: "rest" }
+          { name: "Seated Shoulder Lateral Raises", sec: 45, anim: "raise", cue: "Soft elbows • Lift to shoulder height" },
+          { name: "Rest", sec: 15, anim: "rest", cue: "Relax grip" },
+          { name: "Seated Hammer Bicep Curls", sec: 45, anim: "curl", cue: "Keep elbows tucked • Squeeze top" },
+          { name: "Rest", sec: 15, anim: "rest", cue: "Inhale • Exhale" },
+          { name: "Seated Bent-Over Back Rows", sec: 45, anim: "pull", cue: "Squeeze shoulder blades" },
+          { name: "Rest", sec: 15, anim: "rest", cue: "Roll shoulders" },
+          { name: "Seated Overhead Press", sec: 45, anim: "press", cue: "Exhale as you press up" },
+          { name: "Rest", sec: 15, anim: "rest", cue: "Breathe deeply" },
+          { name: "Seated Punches with Light Weights", sec: 45, anim: "punches", cue: "Controlled speed" },
+          { name: "Rest & Arm Stretch", sec: 15, anim: "rest", cue: "Shake out arms" }
         ]
       },
       {
-        id: "video-weights-10",
-        title: "10-Min Upper Body Dumbbell Rep-Drop",
-        category: "weights",
-        pocketLabel: "10 min • Video + Coach",
-        durationMin: 10,
-        met: 3.8,
-        equipment: "Light/Medium Dumbbells (or Water Bottles)",
+        id: "video-weights-10", title: "10-Min Upper Body Dumbbell Rep-Drop", category: "weights",
+        pocketLabel: "10 min • Video + Coach", durationMin: 10, met: 3.8, equipment: "Light/Medium Dumbbells (or Water Bottles)",
         youtubeId: "war5qwhorI4",
         kneeNote: "Do bicep curls, rows & presses seated if knees ache, and perform push-ups against a wall instead of kneeling.",
         intervals: [
-          { name: "Dumbbell Curls & Rows (Seated/Standing)", sec: 180, anim: "curl" },
-          { name: "Overhead Shoulder Presses", sec: 180, anim: "press" },
-          { name: "Wall Push-Ups & Lateral Raises", sec: 180, anim: "wall" },
-          { name: "Cool Down Stretch", sec: 60, anim: "rest" }
+          { name: "Dumbbell Curls & Rows (Seated/Standing)", sec: 180, anim: "curl", cue: "Steady controlled reps" },
+          { name: "Overhead Shoulder Presses", sec: 180, anim: "press", cue: "Core tight • Smooth tempo" },
+          { name: "Wall Push-Ups & Lateral Raises", sec: 180, anim: "wall", cue: "Protect knees • Stay tall" },
+          { name: "Cool Down Stretch", sec: 60, anim: "rest", cue: "Inhale 4s • Exhale 4s" }
         ]
       },
       {
-        id: "video-calisthenics-14",
-        title: "14-Min Seated Cardio & Calisthenics Mobility",
-        category: "calisthenics",
-        pocketLabel: "14 min • Video + Coach",
-        durationMin: 14,
-        met: 3.4,
-        equipment: "Sturdy Chair Only (Calisthenics)",
+        id: "video-calisthenics-14", title: "14-Min Seated Cardio & Calisthenics Mobility", category: "calisthenics",
+        pocketLabel: "14 min • Video + Coach", durationMin: 14, met: 3.4, equipment: "Sturdy Chair Only (Calisthenics)",
         youtubeId: "fbPPtOcBjZY",
         kneeNote: "100% seated calisthenics cardio—zero impact on knees.",
         intervals: [
-          { name: "Warm-Up Arm Circles & Reaches", sec: 120, anim: "raise" },
-          { name: "Seated Shadow Boxing Punches", sec: 300, anim: "punches" },
-          { name: "Seated Torso Twists & Overhead Presses", sec: 300, anim: "twist" },
-          { name: "Deep Breathing Cool-Down", sec: 120, anim: "rest" }
+          { name: "Warm-Up Arm Circles & Reaches", sec: 120, anim: "raise", cue: "Smooth shoulder warm-up" },
+          { name: "Seated Shadow Boxing Punches", sec: 300, anim: "punches", cue: "Light fast rhythm" },
+          { name: "Seated Torso Twists & Overhead Presses", sec: 300, anim: "twist", cue: "Engage core gently" },
+          { name: "Deep Breathing Cool-Down", sec: 120, anim: "rest", cue: "Slow nasal breathing" }
         ]
       },
       {
-        id: "video-chair-20",
-        title: "20-Min Total Body Chair Workout",
-        category: "calisthenics",
-        pocketLabel: "20 min • Video + Coach",
-        durationMin: 20,
-        met: 3.6,
-        equipment: "Chair + Optional Light Dumbbells",
+        id: "video-chair-20", title: "20-Min Total Body Chair Workout", category: "calisthenics",
+        pocketLabel: "20 min • Video + Coach", durationMin: 20, met: 3.6, equipment: "Chair + Optional Light Dumbbells",
         youtubeId: "azv8eJgoGLk",
         kneeNote: "Full-body calorie burner from a chair. Skip seated leg kicks if knee feels sensitive.",
         intervals: [
-          { name: "Seated Cardio Warm-Up", sec: 240, anim: "punches" },
-          { name: "Seated Upper Body Strength", sec: 480, anim: "press" },
-          { name: "Seated Core & Posture Finisher", sec: 360, anim: "twist" },
-          { name: "Seated Stretch", sec: 120, anim: "rest" }
+          { name: "Seated Cardio Warm-Up", sec: 240, anim: "punches", cue: "Keep moving comfortably" },
+          { name: "Seated Upper Body Strength", sec: 480, anim: "press", cue: "Control every rep" },
+          { name: "Seated Core & Posture Finisher", sec: 360, anim: "twist", cue: "Long spine" },
+          { name: "Seated Stretch", sec: 120, anim: "rest", cue: "Relax & recover" }
         ]
       },
       {
-        id: "video-rehab-28",
-        title: "Gentle Knee Mobility & Rehab Stretches",
-        category: "calisthenics",
-        pocketLabel: "Rehab • Video + Coach",
-        durationMin: 15,
-        met: 2.5,
-        equipment: "Mat or Bed + Towel/Band",
+        id: "video-rehab-28", title: "Gentle Knee Mobility & Rehab Stretches", category: "calisthenics",
+        pocketLabel: "Rehab • Video + Coach", durationMin: 15, met: 2.5, equipment: "Mat or Bed + Towel/Band",
         youtubeId: "Ci9IwxLP5RE",
         kneeNote: "Do lying heel slides and seated hamstring/calf stretches; skip standing step-ups & wall sits if pain is active.",
-        intervals: [
-          { name: "Gentle Mobility & Breathwork", sec: 900, anim: "rest" }
-        ]
+        intervals: [{ name: "Gentle Mobility & Breathwork", sec: 900, anim: "rest", cue: "Pain-free range of motion only" }]
       }
     ];
 
     const DEFAULT_PROFILE = {
-      age: 32,
-      sex: "female",
-      heightCm: 165,
-      currentWeightKg: 72,
-      idealWeightKg: 60,
-      timeframeWeeks: 20,
-      baseActivity: 1.2,
-      workoutsPerWeek: 4,
-      kneePainLevel: "moderate",
-      onboarded: false
+      age: 32, sex: "female", heightCm: 165, currentWeightKg: 72, idealWeightKg: 60,
+      timeframeWeeks: 20, baseActivity: 1.2, workoutsPerWeek: 4, kneePainLevel: "moderate", onboarded: false
     };
 
-    // Animated SVG Motion Coach (Zero-Cost, Offline, Joint-Safe Visual Demo)
-    function AnimatedExerciseCoach({ animType, label, isPlaying }) {
-      const pausedStyle = isPlaying ? {} : { animationPlayState: "paused" };
+    const INITIAL_API_SETTINGS = {
+      provider: "offline", geminiKey: "", geminiModel: "gemini-3.8-flash", openrouterKey: "", dailyCap: 15
+    };
 
+    const INITIAL_AI_USAGE = { date: getTodayISO(), count: 0, lastCallMs: 0 };
+
+    function AnimatedExerciseCoach({ animType, label, cue, isPlaying }) {
+      const p = isPlaying ? {} : { animationPlayState: "paused" };
       return (
-        <div className="bg-gradient-to-b from-teal-950 to-slate-900 rounded-xl p-3 text-center relative overflow-hidden">
-          <div className="text-[10px] font-bold uppercase tracking-wider text-teal-300 mb-1">
-            🤖 Built-in Animated Form Coach (Offline)
+        <div className="bg-gradient-to-b from-slate-900 via-teal-950 to-slate-900 rounded-2xl p-3 text-center relative overflow-hidden border border-teal-800/60 shadow-inner">
+          <div className="flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-teal-300 mb-1 px-1">
+            <span>🤖 Articulated Form Coach</span>
+            <span className={`px-2 py-0.5 rounded-full text-[9px] ${isPlaying ? "bg-emerald-500/20 text-emerald-300" : "bg-slate-700 text-slate-300"}`}>
+              {isPlaying ? "● LIVE TEMPO" : "❚❚ PAUSED"}
+            </span>
           </div>
-          <svg viewBox="0 0 220 160" className="w-56 h-40 mx-auto">
-            {/* Floor */}
-            <line x1="25" y1="145" x2="195" y2="145" stroke="#334155" strokeWidth="2" strokeLinecap="round" />
+
+          <svg viewBox="0 0 260 190" className="w-full max-w-[280px] h-44 mx-auto">
+            <defs>
+              <linearGradient id="shirtGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stopColor="#14b8a6" /><stop offset="100%" stopColor="#0f766e" />
+              </linearGradient>
+              <linearGradient id="pantsGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stopColor="#334155" /><stop offset="100%" stopColor="#1e293b" />
+              </linearGradient>
+              <radialGradient id="floorGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stopColor="#0f172a" stopOpacity="0.85" /><stop offset="100%" stopColor="#0f172a" stopOpacity="0" />
+              </radialGradient>
+            </defs>
+
+            <line x1="20" y1="172" x2="240" y2="172" stroke="#334155" strokeWidth="2" strokeLinecap="round" />
+            <ellipse cx="122" cy="173" rx="52" ry="6" fill="url(#floorGlow)" />
 
             {animType === "wall" ? (
               <>
-                {/* Wall */}
-                <line x1="168" y1="22" x2="168" y2="145" stroke="#64748b" strokeWidth="4" strokeLinecap="round" />
-                {/* Standing straight-knee body leaning into wall */}
-                <g className="anim-wall" style={pausedStyle}>
-                  {/* Straight Legs (Safe knees!) */}
-                  <line x1="90" y1="144" x2="96" y2="96" stroke="#cbd5e1" strokeWidth="7" strokeLinecap="round" />
-                  {/* Torso */}
-                  <line x1="96" y1="96" x2="104" y2="56" stroke="#14b8a6" strokeWidth="10" strokeLinecap="round" />
-                  {/* Head */}
-                  <circle cx="106" cy="40" r="11" fill="#fde68a" />
-                  {/* Arms reaching to wall */}
-                  <line x1="104" y1="60" x2="155" y2="62" stroke="#5eead4" strokeWidth="6" strokeLinecap="round" />
+                <rect x="204" y="18" width="14" height="154" rx="3" fill="#475569" />
+                <line x1="204" y1="18" x2="204" y2="172" stroke="#94a3b8" strokeWidth="2" />
+                <g className="anim-wall-hinge" style={p}>
+                  <line x1="88" y1="168" x2="98" y2="116" stroke="#1e293b" strokeWidth="11" strokeLinecap="round" />
+                  <line x1="86" y1="168" x2="98" y2="116" stroke="url(#pantsGrad)" strokeWidth="12" strokeLinecap="round" />
+                  <path d="M 78 167 L 99 167 Q 103 172 98 173 L 78 173 Z" fill="#f8fafc" />
+                  <path d="M 78 171 L 101 171" stroke="#14b8a6" strokeWidth="2" />
+                  <path d="M 90 118 L 106 116 L 138 72 L 122 68 Z" fill="url(#shirtGrad)" stroke="#0f766e" strokeWidth="2" strokeLinejoin="round" />
+                  <line x1="130" y1="68" x2="134" y2="57" stroke="#f5cba7" strokeWidth="7" strokeLinecap="round" />
+                  <circle cx="137" cy="46" r="12" fill="#f5cba7" />
+                  <path d="M 125 44 Q 127 32 141 34 Q 149 36 148 42 Q 137 39 125 44 Z" fill="#1e293b" />
+                  <circle cx="144" cy="46" r="1.5" fill="#1e293b" />
+                  <g className="anim-wall-arm" style={p}>
+                    <line x1="132" y1="76" x2="165" y2="82" stroke="#e0ac84" strokeWidth="8.5" strokeLinecap="round" />
+                    <line x1="165" y1="82" x2="196" y2="74" stroke="#f5cba7" strokeWidth="7.5" strokeLinecap="round" />
+                    <circle cx="198" cy="74" r="4.5" fill="#f5cba7" />
+                  </g>
                 </g>
               </>
             ) : (
               <>
-                {/* Chair */}
-                <path d="M 76 68 L 76 108 L 122 108 M 82 108 L 82 144 M 116 108 L 116 144" fill="none" stroke="#64748b" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
+                <path d="M 78 68 L 78 128 L 138 128" fill="none" stroke="#475569" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" />
+                <rect x="82" y="122" width="58" height="8" rx="4" fill="#64748b" />
+                <line x1="86" y1="130" x2="84" y2="172" stroke="#475569" strokeWidth="5" strokeLinecap="round" />
+                <line x1="132" y1="130" x2="134" y2="172" stroke="#475569" strokeWidth="5" strokeLinecap="round" />
 
-                {/* Breathing aura for rest */}
-                {animType === "rest" && (
-                  <circle cx="110" cy="80" r="42" fill="#14b8a6" className="anim-breathe" style={pausedStyle} />
-                )}
+                {animType === "rest" && <circle cx="110" cy="88" r="48" fill="#14b8a6" className="anim-halo" style={p} />}
 
-                {/* Seated Legs (90 deg relaxed knees) */}
-                <path d="M 96 102 L 132 102 L 132 143" fill="none" stroke="#cbd5e1" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" />
+                <path d="M 102 119 L 142 121 L 144 164" fill="none" stroke="#1e293b" strokeWidth="12" strokeLinecap="round" strokeLinejoin="round" />
+                <path d="M 104 119 L 146 121 L 148 164" fill="none" stroke="url(#pantsGrad)" strokeWidth="13" strokeLinecap="round" strokeLinejoin="round" />
+                <circle cx="146" cy="121" r="6.5" fill="#334155" />
+                <path d="M 141 163 L 164 164 Q 168 171 162 172 L 141 172 Z" fill="#f8fafc" />
+                <line x1="141" y1="170" x2="165" y2="170" stroke="#14b8a6" strokeWidth="2.5" strokeLinecap="round" />
 
-                {/* Torso & Head */}
-                <g className={animType === "twist" ? "anim-twist" : ""} style={pausedStyle}>
-                  <line x1="96" y1="102" x2="98" y2="60" stroke="#14b8a6" strokeWidth="11" strokeLinecap="round" />
-                  <circle cx="98" cy="42" r="11" fill="#fde68a" />
+                <g className={animType === "twist" ? "anim-twist" : animType === "punches" ? "anim-bob" : "anim-breath"} style={p}>
+                  {animType === "press" && (
+                    <g className="anim-press-sh" style={p} opacity="0.65">
+                      <line x1="102" y1="78" x2="124" y2="92" stroke="#c68f68" strokeWidth="8" strokeLinecap="round" />
+                    </g>
+                  )}
 
-                  {/* Exercise-specific animated arms */}
+                  <path d="M 94 121 L 116 121 L 119 72 Q 108 66 96 72 Z" fill="url(#shirtGrad)" />
+                  <path d="M 102 82 Q 112 84 116 80" fill="none" stroke="#5eead4" strokeWidth="1.5" opacity="0.45" strokeLinecap="round" />
+
+                  <g className="anim-head" style={p}>
+                    <line x1="109" y1="71" x2="110" y2="57" stroke="#f5cba7" strokeWidth="7.5" strokeLinecap="round" />
+                    <circle cx="111" cy="44" r="13.5" fill="#f5cba7" />
+                    <path d="M 97 42 Q 99 28 115 29 Q 124 31 124 38 Q 110 35 97 42 Z" fill="#1e293b" />
+                    <path d="M 98 39 Q 111 35 123 38" fill="none" stroke="#14b8a6" strokeWidth="2.5" strokeLinecap="round" />
+                    <circle cx="118" cy="44" r="1.7" fill="#1e293b" />
+                    <path d="M 116 50 Q 120 52 123 49" fill="none" stroke="#9a5b3c" strokeWidth="1.4" strokeLinecap="round" />
+                  </g>
+
                   {animType === "curl" && (
-                    <g>
-                      <line x1="100" y1="62" x2="105" y2="86" stroke="#5eead4" strokeWidth="6" strokeLinecap="round" />
-                      <g className="anim-curl" style={pausedStyle}>
-                        <line x1="105" y1="86" x2="132" y2="86" stroke="#2dd4bf" strokeWidth="6" strokeLinecap="round" />
-                        <rect x="128" y="80" width="10" height="12" rx="2" fill="#f59e0b" />
+                    <g className="anim-curl-upper" style={p}>
+                      <circle cx="108" cy="78" r="6" fill="#0d9488" />
+                      <line x1="108" y1="78" x2="114" y2="107" stroke="#f5cba7" strokeWidth="9" strokeLinecap="round" />
+                      <g className="anim-curl-fore" style={p}>
+                        <circle cx="114" cy="107" r="4.5" fill="#eab892" />
+                        <line x1="114" y1="107" x2="140" y2="107" stroke="#f5cba7" strokeWidth="8" strokeLinecap="round" />
+                        <g transform="translate(141, 107)">
+                          <line x1="-2" y1="-8" x2="-2" y2="8" stroke="#94a3b8" strokeWidth="3" />
+                          <rect x="-6" y="-11" width="8" height="6" rx="1.5" fill="#f59e0b" />
+                          <rect x="-6" y="5" width="8" height="6" rx="1.5" fill="#f59e0b" />
+                          <circle cx="0" cy="0" r="4.5" fill="#f5cba7" />
+                        </g>
                       </g>
                     </g>
                   )}
 
                   {animType === "press" && (
-                    <g className="anim-press" style={pausedStyle}>
-                      <line x1="84" y1="64" x2="84" y2="42" stroke="#5eead4" strokeWidth="6" strokeLinecap="round" />
-                      <line x1="112" y1="64" x2="112" y2="42" stroke="#5eead4" strokeWidth="6" strokeLinecap="round" />
-                      <line x1="76" y1="42" x2="120" y2="42" stroke="#f59e0b" strokeWidth="4" strokeLinecap="round" />
+                    <g className="anim-press-sh" style={p}>
+                      <circle cx="108" cy="78" r="6" fill="#0d9488" />
+                      <line x1="108" y1="78" x2="130" y2="92" stroke="#f5cba7" strokeWidth="9" strokeLinecap="round" />
+                      <g className="anim-press-fore" style={p}>
+                        <circle cx="130" cy="92" r="4.5" fill="#eab892" />
+                        <line x1="130" y1="92" x2="154" y2="92" stroke="#f5cba7" strokeWidth="8" strokeLinecap="round" />
+                        <g transform="translate(155, 92)">
+                          <rect x="-3" y="-10" width="6" height="20" rx="2" fill="#f59e0b" />
+                          <circle cx="0" cy="0" r="4.5" fill="#f5cba7" />
+                        </g>
+                      </g>
                     </g>
                   )}
 
                   {animType === "pull" && (
-                    <g className="anim-pull" style={pausedStyle}>
-                      <line x1="74" y1="66" x2="146" y2="66" stroke="#f43f5e" strokeWidth="4" strokeLinecap="round" />
-                      <circle cx="74" cy="66" r="5" fill="#5eead4" />
-                      <circle cx="146" cy="66" r="5" fill="#5eead4" />
-                    </g>
-                  )}
-
-                  {animType === "punches" && (
                     <g>
-                      <g className="anim-punch-l" style={pausedStyle}>
-                        <line x1="100" y1="64" x2="136" y2="64" stroke="#5eead4" strokeWidth="6" strokeLinecap="round" />
-                        <circle cx="139" cy="64" r="5" fill="#f59e0b" />
+                      <g className="anim-pull-l" style={p}>
+                        <line x1="98" y1="78" x2="88" y2="92" stroke="#e0ac84" strokeWidth="8" strokeLinecap="round" />
+                        <circle cx="86" cy="94" r="4.5" fill="#e0ac84" />
                       </g>
-                      <g className="anim-punch-r" style={pausedStyle}>
-                        <line x1="100" y1="70" x2="128" y2="70" stroke="#2dd4bf" strokeWidth="6" strokeLinecap="round" />
-                        <circle cx="131" cy="70" r="5" fill="#fbbf24" />
+                      <g className="anim-band" style={p}>
+                        <line x1="76" y1="86" x2="144" y2="86" stroke="#f43f5e" strokeWidth="4.5" strokeLinecap="round" />
+                        <line x1="76" y1="86" x2="144" y2="86" stroke="#fda4af" strokeWidth="1.5" strokeLinecap="round" />
+                      </g>
+                      <g className="anim-pull-r" style={p}>
+                        <line x1="116" y1="78" x2="136" y2="92" stroke="#f5cba7" strokeWidth="8.5" strokeLinecap="round" />
+                        <circle cx="138" cy="94" r="4.5" fill="#f5cba7" />
                       </g>
                     </g>
                   )}
 
                   {animType === "raise" && (
-                    <g className="anim-raise" style={pausedStyle}>
-                      <line x1="100" y1="64" x2="144" y2="64" stroke="#5eead4" strokeWidth="6" strokeLinecap="round" />
-                      <circle cx="146" cy="64" r="4.5" fill="#f59e0b" />
+                    <g className="anim-raise" style={p}>
+                      <circle cx="108" cy="78" r="6" fill="#0d9488" />
+                      <line x1="108" y1="78" x2="132" y2="81" stroke="#f5cba7" strokeWidth="8.5" strokeLinecap="round" />
+                      <line x1="132" y1="81" x2="154" y2="79" stroke="#f5cba7" strokeWidth="7.5" strokeLinecap="round" />
+                      <rect x="152" y="72" width="6" height="14" rx="2" fill="#f59e0b" />
+                      <circle cx="155" cy="79" r="4.5" fill="#f5cba7" />
+                    </g>
+                  )}
+
+                  {animType === "punches" && (
+                    <g>
+                      <g className="anim-punch-l" style={p}>
+                        <line x1="104" y1="78" x2="134" y2="78" stroke="#d8a27a" strokeWidth="8" strokeLinecap="round" />
+                        <circle cx="138" cy="78" r="6" fill="#f59e0b" />
+                      </g>
+                      <g className="anim-punch-r" style={p}>
+                        <circle cx="108" cy="78" r="6" fill="#0d9488" />
+                        <line x1="108" y1="78" x2="138" y2="84" stroke="#f5cba7" strokeWidth="8.5" strokeLinecap="round" />
+                        <circle cx="142" cy="84" r="6.5" fill="#fbbf24" />
+                      </g>
                     </g>
                   )}
 
                   {(animType === "twist" || animType === "rest") && (
                     <g>
-                      <line x1="86" y1="64" x2="118" y2="76" stroke="#5eead4" strokeWidth="6" strokeLinecap="round" />
+                      <circle cx="108" cy="78" r="6" fill="#0d9488" />
+                      <line x1="108" y1="78" x2="122" y2="96" stroke="#f5cba7" strokeWidth="8.5" strokeLinecap="round" />
+                      <line x1="122" y1="96" x2="136" y2="92" stroke="#f5cba7" strokeWidth="7.5" strokeLinecap="round" />
+                      <circle cx="138" cy="92" r="4.5" fill="#f5cba7" />
                     </g>
                   )}
                 </g>
               </>
             )}
           </svg>
-          <div className="text-xs font-semibold text-teal-100 mt-1">{label}</div>
+
+          <div className="text-xs font-bold text-white mt-0.5">{label}</div>
+          {cue && (
+            <div className="inline-block mt-1 px-2.5 py-0.5 rounded-full bg-teal-900/90 border border-teal-700 text-[10px] font-semibold text-amber-300">
+              {cue}
+            </div>
+          )}
         </div>
       );
     }
@@ -395,9 +410,7 @@
       const [focused, setFocused] = useState(false);
 
       useEffect(() => {
-        if (!focused) {
-          setText(value === "" || value == null ? "" : String(value));
-        }
+        if (!focused) setText(value === "" || value == null ? "" : String(value));
       }, [value, focused]);
 
       return (
@@ -407,20 +420,11 @@
           placeholder={placeholder}
           className={className}
           value={text}
-          onFocus={(e) => {
-            setFocused(true);
-            e.target.select();
-          }}
+          onFocus={(e) => { setFocused(true); e.target.select(); }}
           onBlur={() => {
             setFocused(false);
-            if (text === "" || text === ".") {
-              setText("");
-              onChange("");
-            } else {
-              const num = Number(text);
-              setText(String(num));
-              onChange(num);
-            }
+            if (text === "" || text === ".") { setText(""); onChange(""); }
+            else { const num = Number(text); setText(String(num)); onChange(num); }
           }}
           onChange={(e) => {
             let v = e.target.value.replace(allowDecimal ? /[^0-9.]/g : /[^0-9]/g, "");
@@ -443,16 +447,9 @@
         const ctx = new AudioCtx();
         const osc = ctx.createOscillator();
         const gain = ctx.createGain();
-        osc.type = "sine";
-        osc.frequency.value = freq;
-        gain.gain.value = 0.08;
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start();
-        setTimeout(() => {
-          osc.stop();
-          ctx.close();
-        }, durationMs);
+        osc.type = "sine"; osc.frequency.value = freq; gain.gain.value = 0.08;
+        osc.connect(gain); gain.connect(ctx.destination); osc.start();
+        setTimeout(() => { osc.stop(); ctx.close(); }, durationMs);
       } catch (e) {}
     }
 
@@ -460,9 +457,7 @@
       try {
         if ("speechSynthesis" in window) {
           window.speechSynthesis.cancel();
-          const u = new SpeechSynthesisUtterance(text);
-          u.rate = 1.0;
-          window.speechSynthesis.speak(u);
+          window.speechSynthesis.speak(new SpeechSynthesisUtterance(text));
         }
       } catch (e) {}
     }
@@ -475,24 +470,16 @@
           img.onload = () => {
             const canvas = document.createElement("canvas");
             let { width, height } = img;
-            if (width > height && width > maxDim) {
-              height = Math.round((height * maxDim) / width);
-              width = maxDim;
-            } else if (height > maxDim) {
-              width = Math.round((width * maxDim) / height);
-              height = maxDim;
-            }
-            canvas.width = width;
-            canvas.height = height;
+            if (width > height && width > maxDim) { height = Math.round((height * maxDim) / width); width = maxDim; }
+            else if (height > maxDim) { width = Math.round((width * maxDim) / height); height = maxDim; }
+            canvas.width = width; canvas.height = height;
             canvas.getContext("2d").drawImage(img, 0, 0, width, height);
             const dataUrl = canvas.toDataURL("image/jpeg", 0.78);
             resolve({ dataUrl, base64Data: dataUrl.split(",")[1], mimeType: "image/jpeg" });
           };
-          img.onerror = reject;
-          img.src = e.target.result;
+          img.onerror = reject; img.src = e.target.result;
         };
-        reader.onerror = reject;
-        reader.readAsDataURL(file);
+        reader.onerror = reject; reader.readAsDataURL(file);
       });
     }
 
@@ -505,11 +492,7 @@
       const workouts = Math.max(0, Math.min(7, Number(profile.workoutsPerWeek) || 0));
 
       const bmi = w / Math.pow(h / 100, 2);
-      const bmr =
-        profile.sex === "male"
-          ? 10 * w + 6.25 * h - 5 * age + 5
-          : 10 * w + 6.25 * h - 5 * age - 161;
-
+      const bmr = profile.sex === "male" ? 10 * w + 6.25 * h - 5 * age + 5 : 10 * w + 6.25 * h - 5 * age - 161;
       const sessionBurn = Math.round(((3.5 * 3.5 * w) / 200) * 15);
       const avgDailyExerciseBurn = Math.round((workouts * sessionBurn) / 7);
       const tdee = Math.round(bmr * Number(profile.baseActivity) + avgDailyExerciseBurn);
@@ -517,41 +500,28 @@
       const weightDeltaKg = w - goalW;
       const totalKcalDelta = weightDeltaKg * 7700;
       const rawDailyDeficit = Math.round(totalKcalDelta / (weeks * 7));
-
       const safeFloor = profile.sex === "male" ? 1500 : 1200;
-      const maxSafeDeficit = 1000;
 
       let targetCalories = tdee - rawDailyDeficit;
       let isTooAggressive = false;
       let recommendedWeeks = weeks;
 
-      if (weightDeltaKg > 0 && (rawDailyDeficit > maxSafeDeficit || targetCalories < safeFloor)) {
+      if (weightDeltaKg > 0 && (rawDailyDeficit > 1000 || targetCalories < safeFloor)) {
         isTooAggressive = true;
         const maxPossibleDeficit = Math.max(250, Math.min(750, tdee - safeFloor));
         recommendedWeeks = Math.max(1, Math.ceil(totalKcalDelta / (maxPossibleDeficit * 7)));
-        targetCalories = Math.max(safeFloor, tdee - maxSafeDeficit);
+        targetCalories = Math.max(safeFloor, tdee - 1000);
       } else if (weightDeltaKg < 0) {
         targetCalories = Math.min(tdee + 500, tdee - rawDailyDeficit);
       }
 
       const actualDailyDeficit = tdee - targetCalories;
-      const projectedWeeks =
-        weightDeltaKg > 0 && actualDailyDeficit > 0
-          ? (totalKcalDelta / (actualDailyDeficit * 7)).toFixed(1)
-          : weeks;
+      const projectedWeeks = weightDeltaKg > 0 && actualDailyDeficit > 0 ? (totalKcalDelta / (actualDailyDeficit * 7)).toFixed(1) : weeks;
 
       return {
-        bmi: bmi.toFixed(1),
-        bmr: Math.round(bmr),
-        sessionBurn,
-        avgDailyExerciseBurn,
-        tdee,
-        weightDeltaKg: Number(weightDeltaKg.toFixed(1)),
-        targetCalories: Math.round(targetCalories),
-        safeFloor,
-        isTooAggressive,
-        recommendedWeeks,
-        projectedWeeks,
+        bmi: bmi.toFixed(1), bmr: Math.round(bmr), sessionBurn, avgDailyExerciseBurn, tdee,
+        weightDeltaKg: Number(weightDeltaKg.toFixed(1)), targetCalories: Math.round(targetCalories),
+        safeFloor, isTooAggressive, recommendedWeeks, projectedWeeks,
         proteinTarget: Math.round((targetCalories * 0.3) / 4),
         carbsTarget: Math.round((targetCalories * 0.4) / 4),
         fatTarget: Math.round((targetCalories * 0.3) / 9)
@@ -560,15 +530,12 @@
 
     function WeightTrendChart({ logs, idealWeight }) {
       const sorted = [...logs].sort((a, b) => a.date.localeCompare(b.date)).slice(-20);
-      if (sorted.length === 0) {
-        return <div className="text-center py-8 text-xs text-slate-400">Log your weight below to see your trend line.</div>;
-      }
+      if (sorted.length === 0) return <div className="text-center py-8 text-xs text-slate-400">Log your weight below to see your trend line.</div>;
       const goalNum = Number(idealWeight) || 60;
       const weights = sorted.map((l) => l.weightKg).concat([goalNum]);
       const minW = Math.floor(Math.min(...weights) - 2);
       const maxW = Math.ceil(Math.max(...weights) + 2);
       const range = Math.max(1, maxW - minW);
-
       const W = 340, H = 170, padL = 34, padR = 14, padT = 16, padB = 26;
       const chartW = W - padL - padR, chartH = H - padT - padB;
       const getY = (val) => padT + ((maxW - val) / range) * chartH;
@@ -601,11 +568,7 @@
 
     function CalorieHistoryChart({ mealLogs, daysCount, budget }) {
       const days = getPastDaysISO(daysCount);
-      const dailyTotals = days.map((d) => ({
-        ...d,
-        kcal: mealLogs.filter((m) => m.date === d.iso).reduce((sum, m) => sum + m.calories, 0)
-      }));
-
+      const dailyTotals = days.map((d) => ({ ...d, kcal: mealLogs.filter((m) => m.date === d.iso).reduce((sum, m) => sum + m.calories, 0) }));
       const maxVal = Math.max(budget * 1.25, ...dailyTotals.map((d) => d.kcal), 1000);
       const W = 340, H = 160, padL = 36, padR = 10, padT = 16, padB = 24;
       const chartW = W - padL - padR, chartH = H - padT - padB;
@@ -638,29 +601,46 @@
 
     function App() {
       const [state, setState] = useState(() => {
-        try {
-          const saved = localStorage.getItem(STORAGE_KEY);
-          if (saved) return JSON.parse(saved);
-        } catch (e) {}
-        return {
+        const base = {
           profile: DEFAULT_PROFILE,
-          apiSettings: { provider: "offline", geminiKey: "", geminiModel: "gemini-3.8-flash", openrouterKey: "" },
+          apiSettings: INITIAL_API_SETTINGS,
+          aiUsage: INITIAL_AI_USAGE,
           foodDb: STARTER_SG_FOODS,
           mealLogs: [],
           exerciseLogs: {},
+          stepLogs: {},
           weightLogs: [{ date: getTodayISO(), weightKg: DEFAULT_PROFILE.currentWeightKg }],
           customVideoClips: {}
         };
+        try {
+          const saved = localStorage.getItem(STORAGE_KEY);
+          if (saved) {
+            const parsed = JSON.parse(saved);
+            return {
+              ...base,
+              ...parsed,
+              profile: { ...DEFAULT_PROFILE, ...(parsed.profile || {}) },
+              apiSettings: { ...INITIAL_API_SETTINGS, ...(parsed.apiSettings || {}) },
+              aiUsage: { ...INITIAL_AI_USAGE, ...(parsed.aiUsage || {}) },
+              foodDb: Array.isArray(parsed.foodDb) && parsed.foodDb.length ? parsed.foodDb : STARTER_SG_FOODS,
+              mealLogs: Array.isArray(parsed.mealLogs) ? parsed.mealLogs : [],
+              weightLogs: Array.isArray(parsed.weightLogs) ? parsed.weightLogs : base.weightLogs,
+              exerciseLogs: parsed.exerciseLogs || {},
+              stepLogs: parsed.stepLogs || {},
+              customVideoClips: parsed.customVideoClips || {}
+            };
+          }
+        } catch (e) {}
+        return base;
       });
 
       const [activeTab, setActiveTab] = useState(state.profile.onboarded ? "meals" : "onboarding");
-
-      // Meal Photo + SG FoodID State
       const [uploadedImage, setUploadedImage] = useState(null);
       const [foodSearch, setFoodSearch] = useState("");
       const [cuisineFilter, setCuisineFilter] = useState("All");
       const [analyzing, setAnalyzing] = useState(false);
       const [aiError, setAiError] = useState("");
+      const [cooldownLeft, setCooldownLeft] = useState(0);
       const [draftMeal, setDraftMeal] = useState(null);
       const [portionSlider, setPortionSlider] = useState(1.0);
       const [showCustomForm, setShowCustomForm] = useState(false);
@@ -668,40 +648,58 @@
       const [showHpbModal, setShowHpbModal] = useState(false);
       const [csvMsg, setCsvMsg] = useState("");
 
-      // Progress Tab State
       const [historyDays, setHistoryDays] = useState(14);
       const [weightInputDate, setWeightInputDate] = useState(getTodayISO());
       const [weightInputKg, setWeightInputKg] = useState(state.profile.currentWeightKg);
+      const [stepBannerMsg, setStepBannerMsg] = useState("");
+      const [showStepSyncGuide, setShowStepSyncGuide] = useState(false);
 
-      // Exercise Tab State
       const [equipFilter, setEquipFilter] = useState("all");
       const [selectedWorkoutId, setSelectedWorkoutId] = useState(WORKOUT_LIBRARY[0].id);
-      const [videoMode, setVideoMode] = useState("animated"); // animated | youtube | ai_clip
+      const [videoMode, setVideoMode] = useState("animated");
       const [voiceEnabled, setVoiceEnabled] = useState(true);
       const [activeIntervalIdx, setActiveIntervalIdx] = useState(0);
       const [intervalSecLeft, setIntervalSecLeft] = useState(WORKOUT_LIBRARY[0].intervals[0].sec);
       const [timerRunning, setTimerRunning] = useState(false);
       const [aiClipUrlInput, setAiClipUrlInput] = useState("");
       const [copiedPrompt, setCopiedPrompt] = useState(false);
-
-      // Install Modal
       const [showInstallModal, setShowInstallModal] = useState(false);
+
+      const todayISO = getTodayISO();
 
       useEffect(() => {
         try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          const urlSteps = Number(new URLSearchParams(window.location.search).get("steps"));
+          if (!isNaN(urlSteps) && urlSteps > 0 && urlSteps < 100000) {
+            setState((prev) => ({ ...prev, stepLogs: { ...prev.stepLogs, [todayISO]: Math.round(urlSteps) } }));
+            setStepBannerMsg(`✅ Synced ${Math.round(urlSteps).toLocaleString()} steps from your phone Shortcut!`);
+            window.history.replaceState({}, document.title, window.location.pathname);
+          }
         } catch (e) {}
-      }, [state]);
-
-      const selectedWorkout = useMemo(
-        () => WORKOUT_LIBRARY.find((w) => w.id === selectedWorkoutId) || WORKOUT_LIBRARY[0],
-        [selectedWorkoutId]
-      );
+      }, [todayISO]);
 
       useEffect(() => {
-        setTimerRunning(false);
-        setActiveIntervalIdx(0);
-        setIntervalSecLeft(selectedWorkout.intervals[0].sec);
+        if (state.aiUsage.date !== todayISO) {
+          setState((prev) => ({ ...prev, aiUsage: { date: todayISO, count: 0, lastCallMs: 0 } }));
+        }
+      }, [todayISO, state.aiUsage.date]);
+
+      useEffect(() => {
+        const timer = setInterval(() => {
+          const elapsed = Math.floor((Date.now() - (state.aiUsage.lastCallMs || 0)) / 1000);
+          setCooldownLeft(Math.max(0, COOLDOWN_SECONDS - elapsed));
+        }, 500);
+        return () => clearInterval(timer);
+      }, [state.aiUsage.lastCallMs]);
+
+      useEffect(() => {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      }, [state]);
+
+      const selectedWorkout = useMemo(() => WORKOUT_LIBRARY.find((w) => w.id === selectedWorkoutId) || WORKOUT_LIBRARY[0], [selectedWorkoutId]);
+
+      useEffect(() => {
+        setTimerRunning(false); setActiveIntervalIdx(0); setIntervalSecLeft(selectedWorkout.intervals[0].sec);
       }, [selectedWorkoutId]);
 
       useEffect(() => {
@@ -715,69 +713,50 @@
               if (voiceEnabled) speakCue(selectedWorkout.intervals[nextIdx].name);
               setActiveIntervalIdx(nextIdx);
               return selectedWorkout.intervals[nextIdx].sec;
-            } else {
-              playBeep(1046, 350);
-              if (voiceEnabled) speakCue("Workout complete! Great job.");
-              setTimerRunning(false);
-              return 0;
             }
+            playBeep(1046, 350);
+            if (voiceEnabled) speakCue("Workout complete! Great job.");
+            setTimerRunning(false);
+            return 0;
           });
         }, 1000);
         return () => clearInterval(t);
       }, [timerRunning, activeIntervalIdx, selectedWorkout, voiceEnabled]);
 
-      const todayISO = getTodayISO();
       const metrics = useMemo(() => calculatePlanMetrics(state.profile), [state.profile]);
       const todaysMeals = useMemo(() => state.mealLogs.filter((m) => m.date === todayISO), [state.mealLogs, todayISO]);
-
-      const consumedToday = useMemo(() => {
-        return todaysMeals.reduce(
-          (acc, m) => ({
-            calories: acc.calories + m.calories,
-            protein: acc.protein + m.protein,
-            carbs: acc.carbs + m.carbs,
-            fat: acc.fat + m.fat
-          }),
-          { calories: 0, protein: 0, carbs: 0, fat: 0 }
-        );
-      }, [todaysMeals]);
+      const consumedToday = useMemo(() => todaysMeals.reduce((a, m) => ({
+        calories: a.calories + m.calories, protein: a.protein + m.protein, carbs: a.carbs + m.carbs, fat: a.fat + m.fat
+      }), { calories: 0, protein: 0, carbs: 0, fat: 0 }), [todaysMeals]);
 
       const todayEx = state.exerciseLogs[todayISO] || { completed: false, burnKcal: 0 };
+      const todaySteps = Number(state.stepLogs[todayISO] || 0);
+      const stepBurnKcal = Math.round(todaySteps * 0.00055 * (Number(state.profile.currentWeightKg) || 70));
       const last7Days = useMemo(() => getPastDaysISO(7), []);
       const completedThisWeek = last7Days.filter((d) => state.exerciseLogs[d.iso]?.completed).length;
 
-      const effectiveBudget = metrics.targetCalories + (todayEx.completed ? Math.round(todayEx.burnKcal * 0.5) : 0);
+      const totalActivityBurn = (todayEx.completed ? todayEx.burnKcal : 0) + stepBurnKcal;
+      const effectiveBudget = metrics.targetCalories + Math.round(totalActivityBurn * 0.5);
       const remainingCalories = effectiveBudget - consumedToday.calories;
       const caloriePct = Math.min(100, Math.round((consumedToday.calories / Math.max(1, effectiveBudget)) * 100));
 
-      const filteredFoods = useMemo(() => {
-        return state.foodDb.filter((f) => {
-          const matchesSearch =
-            !foodSearch.trim() ||
-            f.name.toLowerCase().includes(foodSearch.toLowerCase()) ||
-            f.cuisine.toLowerCase().includes(foodSearch.toLowerCase());
-          const matchesCuisine =
-            cuisineFilter === "All" ||
-            f.cuisine.toLowerCase().includes(cuisineFilter.toLowerCase()) ||
-            f.sourceType.toLowerCase().includes(cuisineFilter.toLowerCase());
-          return matchesSearch && matchesCuisine;
-        });
-      }, [state.foodDb, foodSearch, cuisineFilter]);
+      const aiUsedToday = state.aiUsage.date === todayISO ? state.aiUsage.count : 0;
+      const aiDailyCap = Number(state.apiSettings.dailyCap) || 15;
+      const aiQuotaRemaining = Math.max(0, aiDailyCap - aiUsedToday);
 
-      const updateProfile = (patch) => {
-        setState((prev) => ({ ...prev, profile: { ...prev.profile, ...patch } }));
-      };
+      const filteredFoods = useMemo(() => state.foodDb.filter((f) => {
+        const ms = !foodSearch.trim() || f.name.toLowerCase().includes(foodSearch.toLowerCase()) || f.cuisine.toLowerCase().includes(foodSearch.toLowerCase());
+        const mc = cuisineFilter === "All" || f.cuisine.toLowerCase().includes(cuisineFilter.toLowerCase()) || f.sourceType.toLowerCase().includes(cuisineFilter.toLowerCase());
+        return ms && mc;
+      }), [state.foodDb, foodSearch, cuisineFilter]);
+
+      const updateProfile = (patch) => setState((prev) => ({ ...prev, profile: { ...prev.profile, ...patch } }));
 
       const handlePhotoPick = async (e) => {
         const file = e.target.files?.[0];
         if (!file) return;
         setAiError("");
-        try {
-          const resized = await resizeImageToBase64(file);
-          setUploadedImage(resized);
-        } catch (err) {
-          setAiError("Could not load photo.");
-        }
+        try { setUploadedImage(await resizeImageToBase64(file)); } catch (err) { setAiError("Could not load photo."); }
       };
 
       const runOptionalFreeAI = async () => {
@@ -785,7 +764,16 @@
         const { provider, geminiKey, geminiModel, openrouterKey } = state.apiSettings;
         if (provider === "offline") return;
 
-        const prompt = `You are a Singapore nutritionist. Analyze the meal photo for 1 standard portion (SG hawker, Chinese, Korean, Japanese, Western, store-bought, or home-cooked). Account for cooking oil, gravy, coconut milk, and rice/noodle volume.
+        if (aiUsedToday >= aiDailyCap) {
+          setAiError(`🛡️ Free-Tier Safeguard: Daily safe limit reached (${aiDailyCap}/${aiDailyCap}). Use the $0 offline SG database below until tomorrow.`);
+          return;
+        }
+        if (cooldownLeft > 0) {
+          setAiError(`⏳ Cooldown active: wait ${cooldownLeft}s to stay safely under the 5 calls/min free-tier rate limit.`);
+          return;
+        }
+
+        const prompt = `You are a Singapore nutritionist. Identify the meal in the photo and estimate 1 standard portion (SG hawker, Chinese, Korean, Japanese, Western, store-bought, or home-cooked). Account for cooking oil, gravy, coconut milk, and rice/noodle volume.
 Return ONLY valid JSON: {"name":"Dish","cuisine":"Cuisine","sourceType":"Hawker/Home-cooked/Restaurant/Store-bought","calories":500,"protein":25,"carbs":55,"fat":18,"notes":"Short note"}`;
 
         setAnalyzing(true);
@@ -793,23 +781,21 @@ Return ONLY valid JSON: {"name":"Dish","cuisine":"Cuisine","sourceType":"Hawker/
         try {
           let rawText = "";
           if (provider === "gemini") {
-            if (!geminiKey.trim()) throw new Error("Paste your free Google AI Studio key in Setup first.");
-            const res = await fetch(
-              `https://generativelanguage.googleapis.com/v1beta/models/${geminiModel || "gemini-3.8-flash"}:generateContent`,
-              {
-                method: "POST",
-                headers: { "Content-Type": "application/json", "x-goog-api-key": geminiKey.trim() },
-                body: JSON.stringify({
-                  contents: [{ parts: [{ text: prompt }, { inline_data: { mime_type: uploadedImage.mimeType, data: uploadedImage.base64Data } }] }],
-                  generationConfig: { temperature: 0.2, responseMimeType: "application/json" }
-                })
-              }
-            );
+            if (!geminiKey.trim()) throw new Error("Paste your free Google AI Studio key (AIza...) in Setup first.");
+            const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${geminiModel || "gemini-3.8-flash"}:generateContent`, {
+              method: "POST",
+              headers: { "Content-Type": "application/json", "x-goog-api-key": geminiKey.trim() },
+              body: JSON.stringify({
+                contents: [{ parts: [{ text: prompt }, { inline_data: { mime_type: uploadedImage.mimeType, data: uploadedImage.base64Data } }] }],
+                generationConfig: { temperature: 0.2, responseMimeType: "application/json" }
+              })
+            });
             const data = await res.json();
+            if (res.status === 429) throw new Error("Free-tier rate limit (429) hit on Google AI Studio. You were NOT charged.");
             if (!res.ok) throw new Error(data.error?.message || "Gemini API error");
             rawText = data.candidates?.[0]?.content?.parts?.[0]?.text || "";
           } else if (provider === "openrouter") {
-            if (!openrouterKey.trim()) throw new Error("Paste your free OpenRouter key in Setup first.");
+            if (!openrouterKey.trim()) throw new Error("Paste your free OpenRouter key (sk-or-...) in Setup first.");
             const res = await fetch("https://openrouter.ai/api/v1/chat/completions", {
               method: "POST",
               headers: { "Content-Type": "application/json", Authorization: `Bearer ${openrouterKey.trim()}` },
@@ -819,10 +805,20 @@ Return ONLY valid JSON: {"name":"Dish","cuisine":"Cuisine","sourceType":"Hawker/
               })
             });
             const data = await res.json();
+            if (res.status === 429) throw new Error("OpenRouter free daily limit reached. You were NOT charged.");
             if (!res.ok) throw new Error(data.error?.message || "OpenRouter error");
             rawText = data.choices?.[0]?.message?.content || "";
           }
-          const parsed = JSON.parse(rawText.replace(/```json|```/gi, "").trim());
+
+          setState((prev) => ({
+            ...prev,
+            aiUsage: { date: todayISO, count: (prev.aiUsage.date === todayISO ? prev.aiUsage.count : 0) + 1, lastCallMs: Date.now() }
+          }));
+
+          const cleaned = rawText.replace(/```json|```/gi, "").trim();
+          const jsonMatch = cleaned.match(/\{[\s\S]*\}/);
+          const parsed = JSON.parse(jsonMatch ? jsonMatch[0] : cleaned);
+
           setDraftMeal({
             name: parsed.name || "Detected Meal",
             cuisine: parsed.cuisine || "Mixed",
@@ -831,7 +827,8 @@ Return ONLY valid JSON: {"name":"Dish","cuisine":"Cuisine","sourceType":"Hawker/
             protein: Number(parsed.protein) || 20,
             carbs: Number(parsed.carbs) || 50,
             fat: Number(parsed.fat) || 15,
-            notes: parsed.notes || "AI estimate for 1 portion."
+            notes: parsed.notes || "AI estimate for 1 standard portion.",
+            fromAi: true
           });
           setPortionSlider(1.0);
         } catch (err) {
@@ -844,45 +841,27 @@ Return ONLY valid JSON: {"name":"Dish","cuisine":"Cuisine","sourceType":"Hawker/
       const logDraftMeal = () => {
         if (!draftMeal) return;
         const entry = {
-          id: Date.now().toString(),
-          date: todayISO,
+          id: Date.now().toString(), date: todayISO,
           time: new Date().toLocaleTimeString("en-SG", { hour: "2-digit", minute: "2-digit" }),
-          name: draftMeal.name,
-          cuisine: draftMeal.cuisine,
-          sourceType: draftMeal.sourceType,
-          portionMultiplier: portionSlider,
-          calories: Math.round(draftMeal.calories * portionSlider),
-          protein: Math.round(draftMeal.protein * portionSlider),
-          carbs: Math.round(draftMeal.carbs * portionSlider),
-          fat: Math.round(draftMeal.fat * portionSlider),
+          name: draftMeal.name, cuisine: draftMeal.cuisine, sourceType: draftMeal.sourceType, portionMultiplier: portionSlider,
+          calories: Math.round(draftMeal.calories * portionSlider), protein: Math.round(draftMeal.protein * portionSlider),
+          carbs: Math.round(draftMeal.carbs * portionSlider), fat: Math.round(draftMeal.fat * portionSlider),
           imagePreview: uploadedImage?.dataUrl || null
         };
         setState((prev) => ({ ...prev, mealLogs: [entry, ...prev.mealLogs] }));
-        setDraftMeal(null);
-        setUploadedImage(null);
-        setPortionSlider(1.0);
+        setDraftMeal(null); setUploadedImage(null); setPortionSlider(1.0);
       };
 
       const saveCustomMealToDraft = (e) => {
         e.preventDefault();
         if (!customDish.name.trim()) return;
         const dishObj = {
-          id: "custom_" + Date.now(),
-          name: customDish.name.trim(),
-          cuisine: customDish.cuisine,
-          sourceType: customDish.sourceType,
-          calories: Number(customDish.calories) || 0,
-          protein: Number(customDish.protein) || 0,
-          carbs: Number(customDish.carbs) || 0,
-          fat: Number(customDish.fat) || 0,
-          notes: "Custom / Home-cooked meal entry"
+          id: "custom_" + Date.now(), name: customDish.name.trim(), cuisine: customDish.cuisine, sourceType: customDish.sourceType,
+          calories: Number(customDish.calories) || 0, protein: Number(customDish.protein) || 0,
+          carbs: Number(customDish.carbs) || 0, fat: Number(customDish.fat) || 0, notes: "Custom / Home-cooked meal entry"
         };
-        if (customDish.saveToDb) {
-          setState((prev) => ({ ...prev, foodDb: [dishObj, ...prev.foodDb] }));
-        }
-        setDraftMeal(dishObj);
-        setPortionSlider(1.0);
-        setShowCustomForm(false);
+        if (customDish.saveToDb) setState((prev) => ({ ...prev, foodDb: [dishObj, ...prev.foodDb] }));
+        setDraftMeal(dishObj); setPortionSlider(1.0); setShowCustomForm(false);
       };
 
       const handleCsvImport = (e) => {
@@ -891,30 +870,18 @@ Return ONLY valid JSON: {"name":"Dish","cuisine":"Cuisine","sourceType":"Hawker/
         const reader = new FileReader();
         reader.onload = (ev) => {
           const lines = ev.target.result.split(/\r?\n/).filter((l) => l.trim());
-          if (lines.length < 2) {
-            setCsvMsg("CSV appears empty.");
-            return;
-          }
+          if (lines.length < 2) { setCsvMsg("CSV appears empty."); return; }
           const imported = [];
           for (let i = 1; i < lines.length; i++) {
             const cols = lines[i].split(",").map((c) => c.replace(/^"|"$/g, "").trim());
             if (!cols[0] || isNaN(Number(cols[3]))) continue;
             imported.push({
-              id: `hpb_${Date.now()}_${i}`,
-              name: cols[0],
-              cuisine: cols[1] || "HPB SG FoodID",
-              sourceType: cols[2] || "SG FoodID",
-              calories: Math.round(Number(cols[3])),
-              protein: Math.round(Number(cols[4]) || 0),
-              carbs: Math.round(Number(cols[5]) || 0),
-              fat: Math.round(Number(cols[6]) || 0),
-              notes: cols[7] || "Imported from HPB SG FoodID CSV"
+              id: `hpb_${Date.now()}_${i}`, name: cols[0], cuisine: cols[1] || "Custom", sourceType: cols[2] || "Saved",
+              calories: Math.round(Number(cols[3])), protein: Math.round(Number(cols[4]) || 0),
+              carbs: Math.round(Number(cols[5]) || 0), fat: Math.round(Number(cols[6]) || 0), notes: cols[7] || "Imported from CSV"
             });
           }
-          if (imported.length === 0) {
-            setCsvMsg("No valid rows found.");
-            return;
-          }
+          if (imported.length === 0) { setCsvMsg("No valid rows found."); return; }
           setState((prev) => ({ ...prev, foodDb: [...imported, ...prev.foodDb] }));
           setCsvMsg(`✅ Imported ${imported.length} dishes!`);
         };
@@ -924,15 +891,13 @@ Return ONLY valid JSON: {"name":"Dish","cuisine":"Cuisine","sourceType":"Hawker/
       const downloadSampleCsv = () => {
         const sample = [
           "name,cuisine,sourceType,calories,protein,carbs,fat,notes",
-          "Prawn Noodle Soup (Clear),Chinese,Hawker,395,22,52,10,HPB SG FoodID style entry",
+          "Prawn Noodle Soup (Clear),Chinese,Hawker,395,22,52,10,Clear soup option",
           "Popiah (1 Roll),Singaporean,Hawker,190,6,26,7,Light snack portion",
           "Tteokbokki (1 Serving),Korean,Street/Store,480,10,96,6,Sweet spicy rice cakes"
         ].join("\n");
-        const blob = new Blob([sample], { type: "text/csv" });
-        const url = URL.createObjectURL(blob);
         const a = document.createElement("a");
-        a.href = url;
-        a.download = "sg_foodid_template.csv";
+        a.href = URL.createObjectURL(new Blob([sample], { type: "text/csv" }));
+        a.download = "my_sg_meals_template.csv";
         a.click();
       };
 
@@ -941,15 +906,14 @@ Return ONLY valid JSON: {"name":"Dish","cuisine":"Cuisine","sourceType":"Hawker/
         const w = Number(weightInputKg);
         if (!w || w < 30 || w > 250) return;
         setState((prev) => {
-          const filtered = prev.weightLogs.filter((l) => l.date !== weightInputDate);
-          const nextLogs = [...filtered, { date: weightInputDate, weightKg: w }].sort((a, b) => a.date.localeCompare(b.date));
-          const latest = nextLogs[nextLogs.length - 1];
-          return {
-            ...prev,
-            weightLogs: nextLogs,
-            profile: { ...prev.profile, currentWeightKg: latest.weightKg }
-          };
+          const nextLogs = [...prev.weightLogs.filter((l) => l.date !== weightInputDate), { date: weightInputDate, weightKg: w }].sort((a, b) => a.date.localeCompare(b.date));
+          return { ...prev, weightLogs: nextLogs, profile: { ...prev.profile, currentWeightKg: nextLogs[nextLogs.length - 1].weightKg } };
         });
+      };
+
+      const updateTodaySteps = (val) => {
+        const clean = Math.max(0, Math.min(100000, Math.round(Number(val) || 0)));
+        setState((prev) => ({ ...prev, stepLogs: { ...prev.stepLogs, [todayISO]: clean } }));
       };
 
       const toggleTodayExercise = (workout) => {
@@ -960,61 +924,34 @@ Return ONLY valid JSON: {"name":"Dish","cuisine":"Cuisine","sourceType":"Hawker/
           ...prev,
           exerciseLogs: {
             ...prev.exerciseLogs,
-            [todayISO]: current
-              ? { completed: false, workoutId: null, burnKcal: 0 }
-              : { completed: true, workoutId: w.id, title: w.title, burnKcal: burn }
+            [todayISO]: current ? { completed: false, workoutId: null, burnKcal: 0 } : { completed: true, workoutId: w.id, title: w.title, burnKcal: burn }
           }
         }));
       };
 
       const formatSec = (s) => `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
+      const sgFoodIdDirectUrl = `https://pphtpc.hpb.gov.sg/web/sgfoodid/tools/food-search${foodSearch.trim() ? `?searchText=${encodeURIComponent(foodSearch.trim())}` : ""}`;
 
-      // ================= ONBOARDING / SETUP TAB =================
       if (!state.profile.onboarded || activeTab === "onboarding") {
         return (
           <div className="min-h-screen bg-slate-100 pb-24 pt-4 px-3">
             <div className="max-w-xl mx-auto bg-white rounded-2xl shadow-sm border border-slate-200 p-5">
               <div className="flex justify-between items-start mb-4">
                 <div>
-                  <span className="px-2.5 py-0.5 text-[11px] font-bold bg-teal-100 text-teal-800 rounded-full">
-                    📱 SG FitTrack • Handphone App
-                  </span>
+                  <span className="px-2.5 py-0.5 text-[11px] font-bold bg-teal-100 text-teal-800 rounded-full">📱 SG FitTrack • Handphone App</span>
                   <h1 className="text-xl font-bold text-slate-900 mt-1.5">Your Body & Goal Setup</h1>
                   <p className="text-xs text-slate-500">All measurements in metrics (cm, kg, weeks).</p>
                 </div>
-                {state.profile.onboarded && (
-                  <button onClick={() => setActiveTab("meals")} className="text-xs font-bold text-teal-700">Done ✕</button>
-                )}
+                {state.profile.onboarded && <button onClick={() => setActiveTab("meals")} className="text-xs font-bold text-teal-700">Done ✕</button>}
               </div>
 
               <div className="grid grid-cols-2 gap-3 text-sm">
-                <div>
-                  <label className="block text-[11px] font-semibold text-slate-600 mb-1">Age</label>
-                  <NumberInput allowDecimal={false} value={state.profile.age} onChange={(val) => updateProfile({ age: val })} className="w-full border border-slate-300 rounded-xl px-3 py-2" />
-                </div>
-                <div>
-                  <label className="block text-[11px] font-semibold text-slate-600 mb-1">Sex (BMR)</label>
-                  <select value={state.profile.sex} onChange={(e) => updateProfile({ sex: e.target.value })} className="w-full border border-slate-300 rounded-xl px-3 py-2">
-                    <option value="female">Female</option>
-                    <option value="male">Male</option>
-                  </select>
-                </div>
-                <div>
-                  <label className="block text-[11px] font-semibold text-slate-600 mb-1">Height (cm)</label>
-                  <NumberInput value={state.profile.heightCm} onChange={(val) => updateProfile({ heightCm: val })} className="w-full border border-slate-300 rounded-xl px-3 py-2" />
-                </div>
-                <div>
-                  <label className="block text-[11px] font-semibold text-slate-600 mb-1">Current Weight (kg)</label>
-                  <NumberInput value={state.profile.currentWeightKg} onChange={(val) => updateProfile({ currentWeightKg: val })} className="w-full border border-slate-300 rounded-xl px-3 py-2" />
-                </div>
-                <div>
-                  <label className="block text-[11px] font-semibold text-slate-600 mb-1">Ideal Weight (kg)</label>
-                  <NumberInput value={state.profile.idealWeightKg} onChange={(val) => updateProfile({ idealWeightKg: val })} className="w-full border border-slate-300 rounded-xl px-3 py-2" />
-                </div>
-                <div>
-                  <label className="block text-[11px] font-semibold text-slate-600 mb-1">Timeframe (weeks)</label>
-                  <NumberInput allowDecimal={false} value={state.profile.timeframeWeeks} onChange={(val) => updateProfile({ timeframeWeeks: val })} className="w-full border border-slate-300 rounded-xl px-3 py-2" />
-                </div>
+                <div><label className="block text-[11px] font-semibold text-slate-600 mb-1">Age</label><NumberInput allowDecimal={false} value={state.profile.age} onChange={(val) => updateProfile({ age: val })} className="w-full border border-slate-300 rounded-xl px-3 py-2" /></div>
+                <div><label className="block text-[11px] font-semibold text-slate-600 mb-1">Sex (BMR)</label><select value={state.profile.sex} onChange={(e) => updateProfile({ sex: e.target.value })} className="w-full border border-slate-300 rounded-xl px-3 py-2"><option value="female">Female</option><option value="male">Male</option></select></div>
+                <div><label className="block text-[11px] font-semibold text-slate-600 mb-1">Height (cm)</label><NumberInput value={state.profile.heightCm} onChange={(val) => updateProfile({ heightCm: val })} className="w-full border border-slate-300 rounded-xl px-3 py-2" /></div>
+                <div><label className="block text-[11px] font-semibold text-slate-600 mb-1">Current Weight (kg)</label><NumberInput value={state.profile.currentWeightKg} onChange={(val) => updateProfile({ currentWeightKg: val })} className="w-full border border-slate-300 rounded-xl px-3 py-2" /></div>
+                <div><label className="block text-[11px] font-semibold text-slate-600 mb-1">Ideal Weight (kg)</label><NumberInput value={state.profile.idealWeightKg} onChange={(val) => updateProfile({ idealWeightKg: val })} className="w-full border border-slate-300 rounded-xl px-3 py-2" /></div>
+                <div><label className="block text-[11px] font-semibold text-slate-600 mb-1">Timeframe (weeks)</label><NumberInput allowDecimal={false} value={state.profile.timeframeWeeks} onChange={(val) => updateProfile({ timeframeWeeks: val })} className="w-full border border-slate-300 rounded-xl px-3 py-2" /></div>
               </div>
 
               <div className="mt-3">
@@ -1028,8 +965,7 @@ Return ONLY valid JSON: {"name":"Dish","cuisine":"Cuisine","sourceType":"Hawker/
 
               <div className="mt-4 p-3.5 bg-slate-50 rounded-xl border border-slate-200">
                 <div className="flex justify-between text-xs font-bold text-slate-800 mb-1">
-                  <span>Home Workouts / Week</span>
-                  <span className="text-teal-700">{state.profile.workoutsPerWeek} days/wk</span>
+                  <span>Home Workouts / Week</span><span className="text-teal-700">{state.profile.workoutsPerWeek} days/wk</span>
                 </div>
                 <input type="range" min="1" max="7" value={state.profile.workoutsPerWeek} onChange={(e) => updateProfile({ workoutsPerWeek: Number(e.target.value) })} className="w-full" />
               </div>
@@ -1049,22 +985,48 @@ Return ONLY valid JSON: {"name":"Dish","cuisine":"Cuisine","sourceType":"Hawker/
                 </div>
               )}
 
-              <div className="mt-5 pt-4 border-t border-slate-200">
-                <h2 className="text-sm font-bold text-slate-900 mb-1">Photo Meal Recognition Mode</h2>
-                <select
-                  value={state.apiSettings.provider}
-                  onChange={(e) => setState((prev) => ({ ...prev, apiSettings: { ...prev.apiSettings, provider: e.target.value } }))}
-                  className="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs font-semibold"
-                >
+              <div className="mt-5 pt-4 border-t border-slate-200 space-y-2.5">
+                <div className="flex justify-between items-center">
+                  <h2 className="text-sm font-bold text-slate-900">Photo Meal AI & Free-Tier Safeguards</h2>
+                  <span className="text-[10px] font-bold px-2 py-0.5 bg-emerald-100 text-emerald-800 rounded-full">🛡️ Protected</span>
+                </div>
+                <select value={state.apiSettings.provider} onChange={(e) => setState((prev) => ({ ...prev, apiSettings: { ...prev.apiSettings, provider: e.target.value } }))} className="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs font-semibold">
                   <option value="offline">Offline Photo Diary + SG FoodID Lookup ($0, No Key Needed)</option>
-                  <option value="gemini">Google AI Studio Free Tier ($0, No Card — Optional Key)</option>
-                  <option value="openrouter">OpenRouter Free Vision ($0, No Card — Optional Key)</option>
+                  <option value="gemini">Google AI Studio Free Tier ($0, No Card — Paste AIza... Key)</option>
+                  <option value="openrouter">OpenRouter Free Vision ($0, No Card — Paste sk-or-... Key)</option>
                 </select>
+
                 {state.apiSettings.provider === "gemini" && (
-                  <input type="password" placeholder="Paste free Google AI Studio key (AIza...)" value={state.apiSettings.geminiKey} onChange={(e) => setState((prev) => ({ ...prev, apiSettings: { ...prev.apiSettings, geminiKey: e.target.value } }))} className="mt-2 w-full border border-slate-300 rounded-xl px-3 py-2 text-xs" />
+                  <div className="space-y-2 bg-slate-50 p-3 rounded-xl border border-slate-200 text-xs">
+                    <input type="password" placeholder="Paste Google AI Studio key (starts with AIza...)" value={state.apiSettings.geminiKey} onChange={(e) => setState((prev) => ({ ...prev, apiSettings: { ...prev.apiSettings, geminiKey: e.target.value } }))} className="w-full border border-slate-300 rounded-xl px-3 py-2 bg-white text-xs" />
+                    <div className="grid grid-cols-2 gap-2">
+                      <div>
+                        <label className="block text-[10px] font-semibold text-slate-600 mb-0.5">Free-Tier Model</label>
+                        <select value={state.apiSettings.geminiModel} onChange={(e) => {
+                          const m = e.target.value;
+                          setState((prev) => ({ ...prev, apiSettings: { ...prev.apiSettings, geminiModel: m, dailyCap: m === "gemini-3.5-flash-lite" ? 50 : 15 } }));
+                        }} className="w-full border border-slate-300 rounded-lg px-2 py-1.5 bg-white text-[11px]">
+                          <option value="gemini-3.8-flash">Gemini 3.8 Flash (20/day free)</option>
+                          <option value="gemini-3.5-flash-lite">Gemini 3.5 Flash-Lite (500/day free)</option>
+                        </select>
+                      </div>
+                      <div>
+                        <label className="block text-[10px] font-semibold text-slate-600 mb-0.5">Daily Safeguard Cap</label>
+                        <NumberInput allowDecimal={false} value={state.apiSettings.dailyCap} onChange={(val) => setState((prev) => ({ ...prev, apiSettings: { ...prev.apiSettings, dailyCap: Math.min(100, Math.max(1, Number(val) || 15)) } }))} className="w-full border border-slate-300 rounded-lg px-2 py-1.5 bg-white text-[11px]" />
+                      </div>
+                    </div>
+                    <p className="text-[10px] text-slate-500">🛡️ Key stays only on your phone. Built-in <strong>{COOLDOWN_SECONDS}s cooldown</strong> + daily cap keeps you strictly inside Free Tier limits ($0).</p>
+                  </div>
                 )}
+
                 {state.apiSettings.provider === "openrouter" && (
-                  <input type="password" placeholder="Paste free OpenRouter key (sk-or-...)" value={state.apiSettings.openrouterKey} onChange={(e) => setState((prev) => ({ ...prev, apiSettings: { ...prev.apiSettings, openrouterKey: e.target.value } }))} className="mt-2 w-full border border-slate-300 rounded-xl px-3 py-2 text-xs" />
+                  <div className="space-y-2 bg-slate-50 p-3 rounded-xl border border-slate-200 text-xs">
+                    <input type="password" placeholder="Paste OpenRouter key (starts with sk-or-...)" value={state.apiSettings.openrouterKey} onChange={(e) => setState((prev) => ({ ...prev, apiSettings: { ...prev.apiSettings, openrouterKey: e.target.value } }))} className="w-full border border-slate-300 rounded-xl px-3 py-2 bg-white text-xs" />
+                    <div className="flex items-center justify-between text-[11px]">
+                      <span className="text-slate-600">Daily Safeguard Cap (max 50/day free):</span>
+                      <NumberInput allowDecimal={false} value={state.apiSettings.dailyCap} onChange={(val) => setState((prev) => ({ ...prev, apiSettings: { ...prev.apiSettings, dailyCap: Math.min(45, Math.max(1, Number(val) || 40)) } }))} className="w-16 border border-slate-300 rounded-lg px-2 py-1 bg-white text-center font-bold" />
+                    </div>
+                  </div>
                 )}
               </div>
 
@@ -1074,16 +1036,11 @@ Return ONLY valid JSON: {"name":"Dish","cuisine":"Cuisine","sourceType":"Hawker/
                     const safeW = Number(state.profile.currentWeightKg) || 70;
                     setState((prev) => {
                       const safeProfile = {
-                        ...prev.profile,
-                        age: Number(prev.profile.age) || 32,
-                        heightCm: Number(prev.profile.heightCm) || 165,
-                        currentWeightKg: safeW,
-                        idealWeightKg: Number(prev.profile.idealWeightKg) || 60,
-                        timeframeWeeks: Math.max(1, Number(prev.profile.timeframeWeeks) || 20),
-                        onboarded: true
+                        ...prev.profile, age: Number(prev.profile.age) || 32, heightCm: Number(prev.profile.heightCm) || 165,
+                        currentWeightKg: safeW, idealWeightKg: Number(prev.profile.idealWeightKg) || 60,
+                        timeframeWeeks: Math.max(1, Number(prev.profile.timeframeWeeks) || 20), onboarded: true
                       };
-                      const hasTodayWeight = prev.weightLogs.some((l) => l.date === todayISO);
-                      const wLogs = hasTodayWeight ? prev.weightLogs : [...prev.weightLogs, { date: todayISO, weightKg: safeW }];
+                      const wLogs = prev.weightLogs.some((l) => l.date === todayISO) ? prev.weightLogs : [...prev.weightLogs, { date: todayISO, weightKg: safeW }];
                       return { ...prev, weightLogs: wLogs, profile: safeProfile };
                     });
                     setWeightInputKg(safeW);
@@ -1093,18 +1050,14 @@ Return ONLY valid JSON: {"name":"Dish","cuisine":"Cuisine","sourceType":"Hawker/
                 >
                   Save & Open App
                 </button>
-                <button onClick={() => setShowInstallModal(true)} className="px-3 py-3 bg-slate-100 text-slate-700 font-bold rounded-xl text-xs">
-                  📲 Make Phone App
-                </button>
+                <button onClick={() => setShowInstallModal(true)} className="px-3 py-3 bg-slate-100 text-slate-700 font-bold rounded-xl text-xs">📲 Make Phone App</button>
               </div>
             </div>
           </div>
         );
       }
 
-      const estimatedWorkoutBurn = Math.round(
-        ((selectedWorkout.met * 3.5 * (Number(state.profile.currentWeightKg) || 70)) / 200) * selectedWorkout.durationMin
-      );
+      const estimatedWorkoutBurn = Math.round(((selectedWorkout.met * 3.5 * (Number(state.profile.currentWeightKg) || 70)) / 200) * selectedWorkout.durationMin);
       const currentInterval = selectedWorkout.intervals[activeIntervalIdx] || selectedWorkout.intervals[0];
       const aiPromptText = `8-second instructional fitness video of a person safely performing "${currentInterval.name}" at home in a bright living room, seated/knee-safe form, clear side-front camera angle, steady smooth pace.`;
       const savedClipUrl = state.customVideoClips?.[selectedWorkout.id] || "";
@@ -1113,7 +1066,8 @@ Return ONLY valid JSON: {"name":"Dish","cuisine":"Cuisine","sourceType":"Hawker/
         const dayMeals = state.mealLogs.filter((m) => m.date === d.iso);
         const kcal = dayMeals.reduce((s, m) => s + m.calories, 0);
         const ex = state.exerciseLogs[d.iso];
-        return { ...d, mealsCount: dayMeals.length, kcal, exDone: Boolean(ex?.completed), exBurn: ex?.burnKcal || 0 };
+        const steps = Number(state.stepLogs?.[d.iso] || 0);
+        return { ...d, mealsCount: dayMeals.length, kcal, exDone: Boolean(ex?.completed), exBurn: ex?.burnKcal || 0, steps };
       });
 
       return (
@@ -1125,11 +1079,20 @@ Return ONLY valid JSON: {"name":"Dish","cuisine":"Cuisine","sourceType":"Hawker/
                 <p className="text-[11px] text-teal-200">{state.profile.currentWeightKg}kg → {state.profile.idealWeightKg}kg • Knee-Safe</p>
               </div>
               <div className="flex gap-1.5">
-                <button onClick={() => setShowHpbModal(true)} className="px-2.5 py-1 bg-teal-700 rounded-lg text-[11px] font-semibold">📚 SG FoodID ({state.foodDb.length})</button>
+                <button onClick={() => setShowHpbModal(true)} className="px-2.5 py-1 bg-teal-700 rounded-lg text-[11px] font-semibold">📚 SG FoodID</button>
                 <button onClick={() => setShowInstallModal(true)} className="px-2.5 py-1 bg-teal-700 rounded-lg text-[11px] font-semibold">📲 Phone App</button>
               </div>
             </div>
           </header>
+
+          {stepBannerMsg && (
+            <div className="max-w-2xl mx-auto px-3 mt-2">
+              <div className="bg-emerald-50 border border-emerald-300 text-emerald-900 text-xs font-semibold px-3 py-2 rounded-xl flex justify-between items-center">
+                <span>{stepBannerMsg}</span>
+                <button onClick={() => setStepBannerMsg("")} className="text-emerald-700 font-bold ml-2">✕</button>
+              </div>
+            </div>
+          )}
 
           <div className="max-w-2xl mx-auto px-3 mt-3">
             <div className="bg-white rounded-2xl p-3.5 shadow-sm border border-slate-200">
@@ -1143,7 +1106,7 @@ Return ONLY valid JSON: {"name":"Dish","cuisine":"Cuisine","sourceType":"Hawker/
                 <div className="text-right text-[11px] text-slate-500">
                   <div>{consumedToday.calories} / {effectiveBudget} kcal</div>
                   <div className="text-emerald-700 font-semibold">
-                    {todayEx.completed ? `✅ Workout +${todayEx.burnKcal} kcal` : `🏋️ ${completedThisWeek}/${state.profile.workoutsPerWeek} wkly workouts`}
+                    {todaySteps > 0 ? `👟 ${todaySteps.toLocaleString()} steps (+${stepBurnKcal})` : todayEx.completed ? `✅ Workout +${todayEx.burnKcal} kcal` : `🏋️ ${completedThisWeek}/${state.profile.workoutsPerWeek} wkly workouts`}
                   </div>
                 </div>
               </div>
@@ -1159,15 +1122,18 @@ Return ONLY valid JSON: {"name":"Dish","cuisine":"Cuisine","sourceType":"Hawker/
           </div>
 
           <main className="max-w-2xl mx-auto px-3 mt-3 space-y-4">
-            {/* ================= TAB 1: MEALS ================= */}
             {activeTab === "meals" && (
               <>
                 <div className="bg-white rounded-2xl p-4 shadow-sm border border-slate-200">
-                  <div className="flex justify-between items-center mb-2">
+                  <div className="flex justify-between items-center mb-2 gap-2">
                     <h2 className="font-bold text-slate-900 text-sm">1. Snap or Upload Meal Photo</h2>
-                    <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">
-                      {state.apiSettings.provider === "offline" ? "Offline Mode ($0)" : "Free Cloud AI Active"}
-                    </span>
+                    {state.apiSettings.provider === "offline" ? (
+                      <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">Offline Mode ($0)</span>
+                    ) : (
+                      <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${aiQuotaRemaining > 0 ? "bg-teal-100 text-teal-800" : "bg-amber-100 text-amber-800"}`}>
+                        🛡️ Free AI: {aiUsedToday}/{aiDailyCap} today
+                      </span>
+                    )}
                   </div>
 
                   <div className="grid grid-cols-2 gap-2">
@@ -1185,9 +1151,17 @@ Return ONLY valid JSON: {"name":"Dish","cuisine":"Cuisine","sourceType":"Hawker/
                     <div className="mt-3 text-center">
                       <img src={uploadedImage.dataUrl} alt="Meal" className="max-h-48 mx-auto rounded-xl object-cover shadow-sm" />
                       <div className="mt-2 flex justify-center gap-2">
-                        {state.apiSettings.provider !== "offline" && (
-                          <button onClick={runOptionalFreeAI} disabled={analyzing} className="px-3 py-1.5 bg-amber-500 text-white rounded-lg text-xs font-bold">
-                            {analyzing ? "Scanning..." : "✨ Auto-Estimate with Free AI"}
+                        {state.apiSettings.provider !== "offline" ? (
+                          <button
+                            onClick={runOptionalFreeAI}
+                            disabled={analyzing || aiQuotaRemaining === 0 || cooldownLeft > 0}
+                            className={`px-3 py-1.5 rounded-lg text-xs font-bold text-white ${analyzing || aiQuotaRemaining === 0 || cooldownLeft > 0 ? "bg-slate-400 cursor-not-allowed" : "bg-amber-500"}`}
+                          >
+                            {analyzing ? "Scanning..." : aiQuotaRemaining === 0 ? "Daily Safeguard Reached" : cooldownLeft > 0 ? `Wait ${cooldownLeft}s...` : "✨ Auto-Estimate with Free AI"}
+                          </button>
+                        ) : (
+                          <button onClick={() => setActiveTab("onboarding")} className="px-3 py-1.5 bg-amber-100 text-amber-900 rounded-lg text-xs font-bold">
+                            ⚙️ Turn On Free AI in Setup
                           </button>
                         )}
                         <button onClick={() => setUploadedImage(null)} className="px-3 py-1.5 bg-slate-100 text-slate-600 rounded-lg text-xs">Remove Photo</button>
@@ -1197,12 +1171,46 @@ Return ONLY valid JSON: {"name":"Dish","cuisine":"Cuisine","sourceType":"Hawker/
 
                   {aiError && <div className="mt-2 p-2.5 bg-rose-50 text-rose-800 text-xs rounded-lg">{aiError}</div>}
 
+                  {draftMeal && (
+                    <div className="mt-4 bg-teal-50/40 rounded-2xl p-4 shadow-md border-2 border-teal-500">
+                      {draftMeal.fromAi && (
+                        <div className="text-[10px] font-bold text-amber-700 mb-1">✨ AI Identified This Meal — Adjust Portion & Log Below</div>
+                      )}
+                      <div className="flex justify-between items-start gap-2">
+                        <div>
+                          <span className="text-[10px] font-bold px-2 py-0.5 bg-teal-100 text-teal-800 rounded">{draftMeal.cuisine} • {draftMeal.sourceType}</span>
+                          <h3 className="font-bold text-slate-900 text-base mt-1">{draftMeal.name}</h3>
+                        </div>
+                        <div className="text-right shrink-0">
+                          <div className="text-xl font-extrabold text-teal-700">{Math.round(draftMeal.calories * portionSlider)} kcal</div>
+                          <div className="text-[10px] text-slate-400">1.0x = {draftMeal.calories} kcal</div>
+                        </div>
+                      </div>
+                      {draftMeal.notes && <p className="text-[11px] text-slate-600 bg-white p-2 rounded-lg mt-2">💡 {draftMeal.notes}</p>}
+
+                      <div className="mt-3 p-3 bg-white rounded-xl border border-teal-100">
+                        <div className="flex justify-between text-xs font-bold text-teal-900 mb-1"><span>Portion Size Slider</span><span>{portionSlider.toFixed(2)}x</span></div>
+                        <input type="range" min="0.25" max="2.5" step="0.25" value={portionSlider} onChange={(e) => setPortionSlider(Number(e.target.value))} className="w-full" />
+                        <div className="flex justify-between text-[10px] text-teal-800 mt-0.5"><span>0.25x</span><span>0.5x Half</span><span>1.0x Std</span><span>1.5x Large</span><span>2.5x</span></div>
+                      </div>
+
+                      <div className="grid grid-cols-3 gap-2 mt-3 text-center text-xs">
+                        <div className="bg-white p-1.5 rounded-lg">Prot: <strong>{Math.round(draftMeal.protein * portionSlider)}g</strong></div>
+                        <div className="bg-white p-1.5 rounded-lg">Carb: <strong>{Math.round(draftMeal.carbs * portionSlider)}g</strong></div>
+                        <div className="bg-white p-1.5 rounded-lg">Fat: <strong>{Math.round(draftMeal.fat * portionSlider)}g</strong></div>
+                      </div>
+
+                      <div className="mt-3 flex gap-2">
+                        <button onClick={logDraftMeal} className="flex-1 py-2.5 bg-teal-600 text-white font-bold rounded-xl text-sm">✅ Log Meal</button>
+                        <button onClick={() => setDraftMeal(null)} className="px-4 py-2.5 bg-slate-100 text-slate-700 font-semibold rounded-xl text-xs">Cancel</button>
+                      </div>
+                    </div>
+                  )}
+
                   <div className="mt-4 pt-3 border-t border-slate-100">
                     <div className="flex justify-between items-center mb-2">
-                      <h3 className="font-bold text-slate-900 text-sm">2. Match Dish (SG & Multi-Cuisine Database)</h3>
-                      <button onClick={() => setShowCustomForm((v) => !v)} className="text-xs font-bold text-teal-700">
-                        {showCustomForm ? "Close" : "+ Custom / Home Meal"}
-                      </button>
+                      <h3 className="font-bold text-slate-900 text-sm">2. Match Dish (SG & Multi-Cuisine)</h3>
+                      <button onClick={() => setShowCustomForm((v) => !v)} className="text-xs font-bold text-teal-700">{showCustomForm ? "Close" : "+ Custom / Home Meal"}</button>
                     </div>
 
                     {showCustomForm && (
@@ -1211,10 +1219,8 @@ Return ONLY valid JSON: {"name":"Dish","cuisine":"Cuisine","sourceType":"Hawker/
                         <div className="grid grid-cols-2 gap-2">
                           <input placeholder="Cuisine" value={customDish.cuisine} onChange={(e) => setCustomDish({ ...customDish, cuisine: e.target.value })} className="border border-slate-300 rounded-lg px-2.5 py-1.5" />
                           <select value={customDish.sourceType} onChange={(e) => setCustomDish({ ...customDish, sourceType: e.target.value })} className="border border-slate-300 rounded-lg px-2.5 py-1.5">
-                            <option value="Home-cooked">Home-cooked</option>
-                            <option value="Hawker">Hawker</option>
-                            <option value="Store-bought">Store-bought</option>
-                            <option value="Restaurant">Restaurant</option>
+                            <option value="Home-cooked">Home-cooked</option><option value="Hawker">Hawker</option>
+                            <option value="Store-bought">Store-bought</option><option value="Restaurant">Restaurant</option>
                           </select>
                         </div>
                         <div className="grid grid-cols-4 gap-1.5">
@@ -1225,7 +1231,7 @@ Return ONLY valid JSON: {"name":"Dish","cuisine":"Cuisine","sourceType":"Hawker/
                         </div>
                         <label className="flex items-center gap-1.5 text-[11px] text-slate-700">
                           <input type="checkbox" checked={customDish.saveToDb} onChange={(e) => setCustomDish({ ...customDish, saveToDb: e.target.checked })} />
-                          Save to my offline database for future photos
+                          Save to my offline database for future meals
                         </label>
                         <button type="submit" className="w-full py-2 bg-teal-600 text-white font-bold rounded-lg">Use This Meal</button>
                       </form>
@@ -1250,59 +1256,23 @@ Return ONLY valid JSON: {"name":"Dish","cuisine":"Cuisine","sourceType":"Hawker/
                         </button>
                       ))}
                     </div>
+
+                    <a href={sgFoodIdDirectUrl} target="_blank" rel="noreferrer" className="mt-2.5 flex items-center justify-center gap-1.5 w-full py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-[11px] font-bold border border-slate-200">
+                      🔍 Look up {foodSearch.trim() ? `"${foodSearch.trim()}"` : "more dishes"} on Official HPB SG FoodID ↗
+                    </a>
                   </div>
                 </div>
 
-                {draftMeal && (
-                  <div className="bg-white rounded-2xl p-4 shadow-md border-2 border-teal-500">
-                    <div className="flex justify-between items-start gap-2">
-                      <div>
-                        <span className="text-[10px] font-bold px-2 py-0.5 bg-teal-100 text-teal-800 rounded">{draftMeal.cuisine} • {draftMeal.sourceType}</span>
-                        <h3 className="font-bold text-slate-900 text-base mt-1">{draftMeal.name}</h3>
-                      </div>
-                      <div className="text-right shrink-0">
-                        <div className="text-xl font-extrabold text-teal-700">{Math.round(draftMeal.calories * portionSlider)} kcal</div>
-                        <div className="text-[10px] text-slate-400">1.0x = {draftMeal.calories} kcal</div>
-                      </div>
-                    </div>
-                    {draftMeal.notes && <p className="text-[11px] text-slate-600 bg-slate-50 p-2 rounded-lg mt-2">💡 {draftMeal.notes}</p>}
-
-                    <div className="mt-3 p-3 bg-teal-50 rounded-xl border border-teal-100">
-                      <div className="flex justify-between text-xs font-bold text-teal-900 mb-1">
-                        <span>Portion Size Slider</span><span>{portionSlider.toFixed(2)}x</span>
-                      </div>
-                      <input type="range" min="0.25" max="2.5" step="0.25" value={portionSlider} onChange={(e) => setPortionSlider(Number(e.target.value))} className="w-full" />
-                      <div className="flex justify-between text-[10px] text-teal-800 mt-0.5">
-                        <span>0.25x</span><span>0.5x Half</span><span>1.0x Std</span><span>1.5x Large</span><span>2.5x</span>
-                      </div>
-                    </div>
-
-                    <div className="grid grid-cols-3 gap-2 mt-3 text-center text-xs">
-                      <div className="bg-slate-50 p-1.5 rounded-lg">Prot: <strong>{Math.round(draftMeal.protein * portionSlider)}g</strong></div>
-                      <div className="bg-slate-50 p-1.5 rounded-lg">Carb: <strong>{Math.round(draftMeal.carbs * portionSlider)}g</strong></div>
-                      <div className="bg-slate-50 p-1.5 rounded-lg">Fat: <strong>{Math.round(draftMeal.fat * portionSlider)}g</strong></div>
-                    </div>
-
-                    <div className="mt-3 flex gap-2">
-                      <button onClick={logDraftMeal} className="flex-1 py-2.5 bg-teal-600 text-white font-bold rounded-xl text-sm">✅ Log Meal</button>
-                      <button onClick={() => setDraftMeal(null)} className="px-4 py-2.5 bg-slate-100 text-slate-700 font-semibold rounded-xl text-xs">Cancel</button>
-                    </div>
-                  </div>
-                )}
-
                 <div className="bg-white rounded-2xl p-4 shadow-sm border border-slate-200">
                   <h3 className="font-bold text-sm text-slate-900 mb-2">Today’s Food Diary ({todaysMeals.length})</h3>
-                  {todaysMeals.length === 0 ? (
-                    <p className="text-xs text-slate-400 text-center py-4">No meals logged today yet.</p>
-                  ) : (
+                  {todaysMeals.length === 0 ? <p className="text-xs text-slate-400 text-center py-4">No meals logged today yet.</p> : (
                     <div className="space-y-2">
                       {todaysMeals.map((m) => (
                         <div key={m.id} className="flex items-center gap-2.5 p-2.5 bg-slate-50 rounded-xl border border-slate-100">
                           {m.imagePreview && <img src={m.imagePreview} alt={m.name} className="w-12 h-12 rounded-lg object-cover shrink-0" />}
                           <div className="flex-1 min-w-0">
                             <div className="flex justify-between text-xs font-bold text-slate-900">
-                              <span className="truncate">{m.name}</span>
-                              <span className="text-teal-700 shrink-0 ml-2">{m.calories} kcal</span>
+                              <span className="truncate">{m.name}</span><span className="text-teal-700 shrink-0 ml-2">{m.calories} kcal</span>
                             </div>
                             <div className="text-[10px] text-slate-500">{m.time} • {m.portionMultiplier}x • P:{m.protein}g C:{m.carbs}g F:{m.fat}g</div>
                           </div>
@@ -1315,15 +1285,12 @@ Return ONLY valid JSON: {"name":"Dish","cuisine":"Cuisine","sourceType":"Hawker/
               </>
             )}
 
-            {/* ================= TAB 2: PROGRESS ================= */}
             {activeTab === "progress" && (
               <>
                 <div className="bg-white rounded-2xl p-4 shadow-sm border border-slate-200">
                   <div className="flex justify-between items-center mb-2">
                     <h2 className="font-bold text-sm text-slate-900">📉 Weight Trend (kg)</h2>
-                    <span className="text-xs font-bold text-teal-700">
-                      To Goal: {Math.max(0, ((Number(state.profile.currentWeightKg) || 0) - (Number(state.profile.idealWeightKg) || 0))).toFixed(1)} kg
-                    </span>
+                    <span className="text-xs font-bold text-teal-700">To Goal: {Math.max(0, ((Number(state.profile.currentWeightKg) || 0) - (Number(state.profile.idealWeightKg) || 0))).toFixed(1)} kg</span>
                   </div>
                   <WeightTrendChart logs={state.weightLogs} idealWeight={state.profile.idealWeightKg} />
                   <form onSubmit={logWeightEntry} className="mt-3 pt-3 border-t border-slate-100 flex gap-2 items-center">
@@ -1348,7 +1315,9 @@ Return ONLY valid JSON: {"name":"Dish","cuisine":"Cuisine","sourceType":"Hawker/
                       <div key={day.iso} className="flex items-center justify-between p-2.5 bg-slate-50 rounded-xl text-xs">
                         <div>
                           <div className="font-bold text-slate-800">{day.isToday ? "Today" : `${day.weekday}, ${day.shortLabel}`}</div>
-                          <div className="text-[10px] text-slate-500">{day.mealsCount} meals • {day.exDone ? `✅ Exercised (-${day.exBurn} kcal)` : "Rest / No exercise logged"}</div>
+                          <div className="text-[10px] text-slate-500">
+                            {day.mealsCount} meals{day.steps > 0 ? ` • 👟 ${day.steps.toLocaleString()} steps` : ""}{day.exDone ? ` • ✅ Exercised (-${day.exBurn} kcal)` : ""}
+                          </div>
                         </div>
                         <div className={`font-bold ${day.kcal === 0 ? "text-slate-400" : day.kcal <= metrics.targetCalories ? "text-teal-700" : "text-rose-600"}`}>
                           {day.kcal > 0 ? `${day.kcal} kcal` : "—"}
@@ -1360,7 +1329,6 @@ Return ONLY valid JSON: {"name":"Dish","cuisine":"Cuisine","sourceType":"Hawker/
               </>
             )}
 
-            {/* ================= TAB 3: SG MEAL PLAN ================= */}
             {activeTab === "plan" && (
               <div className="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-3">
                 <h2 className="font-bold text-sm text-slate-900">🍜 Achievable SG & Asian Meal Plan (~{metrics.targetCalories} kcal/day)</h2>
@@ -1379,11 +1347,36 @@ Return ONLY valid JSON: {"name":"Dish","cuisine":"Cuisine","sourceType":"Hawker/
               </div>
             )}
 
-            {/* ================= TAB 4: HOME MICRO-WORKOUTS & 3-MODE VIDEO COACH ================= */}
             {activeTab === "exercise" && (
               <>
                 <div className="bg-amber-50 border border-amber-300 rounded-2xl p-3 text-xs text-amber-950">
                   <strong>🦵 Knee-Safe Home Workouts:</strong> Zero jumping, running, or deep knee bends. Designed for <strong>5–20 min pockets of time</strong> at home.
+                </div>
+
+                <div className="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-2.5">
+                  <div className="flex justify-between items-center">
+                    <div>
+                      <h2 className="font-bold text-sm text-slate-900">👟 Today’s Steps</h2>
+                      <p className="text-[11px] text-slate-500">Est. walking burn: <strong className="text-teal-700">+{stepBurnKcal} kcal</strong></p>
+                    </div>
+                    <button onClick={() => setShowStepSyncGuide((v) => !v)} className="text-[11px] font-bold text-teal-700 underline">
+                      {showStepSyncGuide ? "Hide Sync Info" : "📱 Phone Health Sync"}
+                    </button>
+                  </div>
+
+                  <div className="flex gap-2 items-center">
+                    <NumberInput allowDecimal={false} value={todaySteps} onChange={updateTodaySteps} placeholder="0" className="flex-1 border border-slate-300 rounded-xl px-3 py-2 text-sm font-bold text-slate-900" />
+                    <button onClick={() => updateTodaySteps(todaySteps + 1000)} className="px-2.5 py-2 bg-teal-50 border border-teal-200 text-teal-800 rounded-xl text-xs font-bold">+1k</button>
+                    <button onClick={() => updateTodaySteps(todaySteps + 2500)} className="px-2.5 py-2 bg-teal-50 border border-teal-200 text-teal-800 rounded-xl text-xs font-bold">+2.5k</button>
+                  </div>
+
+                  {showStepSyncGuide && (
+                    <div className="p-3 bg-slate-50 rounded-xl border border-slate-200 text-[11px] text-slate-700 space-y-1.5">
+                      <p><strong>Why not automatic?</strong> Web browsers (Safari/Chrome) cannot read Apple Health or Android Health Connect directly in the background for privacy.</p>
+                      <p><strong>🍏 iPhone 1-Tap Shortcut Sync:</strong> Create an Apple Shortcut: <em>Find Health Samples (Steps, Today, Sum)</em> → <em>Open URL</em> <code>{window.location.origin + window.location.pathname}?steps=[Sum]</code>.</p>
+                      <p><strong>🤖 Android:</strong> Check Samsung Health / Google Fit and tap <strong>+1k / +2.5k</strong> or type your step total above.</p>
+                    </div>
+                  )}
                 </div>
 
                 <div className="bg-white rounded-2xl p-4 shadow-sm border border-slate-200">
@@ -1398,29 +1391,21 @@ Return ONLY valid JSON: {"name":"Dish","cuisine":"Cuisine","sourceType":"Hawker/
                       const done = state.exerciseLogs[d.iso]?.completed;
                       return (
                         <div key={d.iso} className={`py-1.5 rounded-lg border text-[10px] ${done ? "bg-emerald-600 text-white border-emerald-600 font-bold" : d.isToday ? "bg-teal-50 border-teal-400 font-bold" : "bg-slate-50 border-slate-200 text-slate-400"}`}>
-                          <div>{d.weekday}</div>
-                          <div>{done ? "✓" : "—"}</div>
+                          <div>{d.weekday}</div><div>{done ? "✓" : "—"}</div>
                         </div>
                       );
                     })}
                   </div>
 
-                  <button
-                    onClick={() => toggleTodayExercise(selectedWorkout)}
-                    className={`mt-3 w-full py-2.5 rounded-xl font-bold text-xs transition ${
-                      todayEx.completed ? "bg-emerald-100 text-emerald-900 border border-emerald-300" : "bg-teal-600 text-white shadow"
-                    }`}
-                  >
+                  <button onClick={() => toggleTodayExercise(selectedWorkout)} className={`mt-3 w-full py-2.5 rounded-xl font-bold text-xs transition ${todayEx.completed ? "bg-emerald-100 text-emerald-900 border border-emerald-300" : "bg-teal-600 text-white shadow"}`}>
                     {todayEx.completed ? `✅ Logged Today (+${todayEx.burnKcal} kcal) — Tap to Undo` : `Log "${selectedWorkout.title}" Done (+${estimatedWorkoutBurn} kcal)`}
                   </button>
                 </div>
 
                 <div className="flex gap-1.5 overflow-x-auto pb-1">
                   {[
-                    { id: "all", label: "All Home Routines" },
-                    { id: "bands", label: "🎗️ Exercise Bands" },
-                    { id: "weights", label: "🏋️ Light Weights" },
-                    { id: "calisthenics", label: "🤸 Calisthenics" }
+                    { id: "all", label: "All Home Routines" }, { id: "bands", label: "🎗️ Exercise Bands" },
+                    { id: "weights", label: "🏋️ Light Weights" }, { id: "calisthenics", label: "🤸 Calisthenics" }
                   ].map((f) => (
                     <button key={f.id} onClick={() => setEquipFilter(f.id)} className={`px-3 py-1.5 rounded-full text-xs font-semibold shrink-0 ${equipFilter === f.id ? "bg-teal-700 text-white" : "bg-white border border-slate-200 text-slate-700"}`}>
                       {f.label}
@@ -1440,136 +1425,71 @@ Return ONLY valid JSON: {"name":"Dish","cuisine":"Cuisine","sourceType":"Hawker/
                   ))}
                 </div>
 
-                {/* 3-Mode Exercise Video & Timer Player */}
                 <div className="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-3">
                   <div>
                     <h3 className="font-bold text-sm text-slate-900">{selectedWorkout.title}</h3>
                     <p className="text-[11px] text-slate-500">{selectedWorkout.equipment} • Est. Burn: <strong>~{estimatedWorkoutBurn} kcal</strong></p>
                   </div>
 
-                  {/* Mode Switcher */}
                   <div className="grid grid-cols-3 gap-1 bg-slate-100 p-1 rounded-xl text-[11px] font-bold">
-                    <button onClick={() => setVideoMode("animated")} className={`py-1.5 rounded-lg transition ${videoMode === "animated" ? "bg-white text-teal-800 shadow-sm" : "text-slate-500"}`}>
-                      🤖 Animated Coach
-                    </button>
-                    <button onClick={() => setVideoMode("youtube")} className={`py-1.5 rounded-lg transition ${videoMode === "youtube" ? "bg-white text-rose-700 shadow-sm" : "text-slate-500"}`}>
-                      ▶️ YouTube Video
-                    </button>
-                    <button onClick={() => setVideoMode("ai_clip")} className={`py-1.5 rounded-lg transition ${videoMode === "ai_clip" ? "bg-white text-amber-700 shadow-sm" : "text-slate-500"}`}>
-                      ✨ AI / Custom Clip
-                    </button>
+                    <button onClick={() => setVideoMode("animated")} className={`py-1.5 rounded-lg transition ${videoMode === "animated" ? "bg-white text-teal-800 shadow-sm" : "text-slate-500"}`}>🤖 Animated Coach</button>
+                    <button onClick={() => setVideoMode("youtube")} className={`py-1.5 rounded-lg transition ${videoMode === "youtube" ? "bg-white text-rose-700 shadow-sm" : "text-slate-500"}`}>▶️ YouTube Video</button>
+                    <button onClick={() => setVideoMode("ai_clip")} className={`py-1.5 rounded-lg transition ${videoMode === "ai_clip" ? "bg-white text-amber-700 shadow-sm" : "text-slate-500"}`}>✨ AI / Custom Clip</button>
                   </div>
 
-                  {/* Mode 1: Built-in Animated Motion Coach */}
                   {videoMode === "animated" && (
-                    <AnimatedExerciseCoach
-                      animType={currentInterval.anim}
-                      label={currentInterval.name}
-                      isPlaying={timerRunning}
-                    />
+                    <AnimatedExerciseCoach animType={currentInterval.anim} label={currentInterval.name} cue={currentInterval.cue} isPlaying={timerRunning} />
                   )}
 
-                  {/* Mode 2: YouTube Video */}
                   {videoMode === "youtube" && (
                     selectedWorkout.youtubeId ? (
                       <div>
                         <div className="aspect-video w-full rounded-xl overflow-hidden bg-slate-900">
                           <iframe className="w-full h-full" src={`https://www.youtube.com/embed/${selectedWorkout.youtubeId}`} title={selectedWorkout.title} allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowFullScreen></iframe>
                         </div>
-                        <a href={`https://www.youtube.com/watch?v=${selectedWorkout.youtubeId}`} target="_blank" rel="noreferrer" className="block text-center mt-2 py-2 bg-rose-50 text-rose-700 font-bold rounded-xl text-xs">
-                          ▶ Open Video in YouTube App
-                        </a>
+                        <a href={`https://www.youtube.com/watch?v=${selectedWorkout.youtubeId}`} target="_blank" rel="noreferrer" className="block text-center mt-2 py-2 bg-rose-50 text-rose-700 font-bold rounded-xl text-xs">▶ Open Video in YouTube App</a>
                       </div>
                     ) : (
                       <div className="p-4 bg-rose-50 border border-rose-200 rounded-xl text-center space-y-2">
-                        <p className="text-xs text-rose-900">This 5–7 min pocket routine uses our built-in Animated Coach by default, or you can open matching YouTube routines below:</p>
-                        <a href={`https://www.youtube.com/results?search_query=${selectedWorkout.youtubeSearch}`} target="_blank" rel="noreferrer" className="inline-block px-4 py-2 bg-rose-600 text-white font-bold rounded-xl text-xs">
-                          ▶ Search Routine on YouTube
-                        </a>
+                        <p className="text-xs text-rose-900">This 5–7 min pocket routine uses our built-in Animated Coach by default, or open matching YouTube routines:</p>
+                        <a href={`https://www.youtube.com/results?search_query=${selectedWorkout.youtubeSearch}`} target="_blank" rel="noreferrer" className="inline-block px-4 py-2 bg-rose-600 text-white font-bold rounded-xl text-xs">▶ Search Routine on YouTube</a>
                       </div>
                     )
                   )}
 
-                  {/* Mode 3: Optional Cloud AI / Custom MP4 Video Clip */}
                   {videoMode === "ai_clip" && (
                     <div className="p-3 bg-amber-50 border border-amber-200 rounded-xl space-y-2 text-xs">
                       <div className="font-bold text-amber-950">✨ AI Video Clip / Custom MP4 Loop</div>
-                      <p className="text-[11px] text-amber-900">
-                        Cloud AI video generators (like Google Gemini Omni Flash / Veo or Runway) require a paid tier and generate 5–15s demo loops. Copy this knee-safe prompt to generate a clip, then paste the MP4 URL below to loop it during your workout:
-                      </p>
-                      <div className="p-2 bg-white rounded-lg border border-amber-200 text-[11px] text-slate-700 italic">
-                        "{aiPromptText}"
-                      </div>
-                      <button
-                        onClick={() => {
-                          navigator.clipboard?.writeText(aiPromptText);
-                          setCopiedPrompt(true);
-                          setTimeout(() => setCopiedPrompt(false), 2000);
-                        }}
-                        className="px-3 py-1.5 bg-amber-600 text-white font-bold rounded-lg text-[11px]"
-                      >
+                      <p className="text-[11px] text-amber-900">Paste an MP4 video URL below to loop your own workout clip cleanly during your timer:</p>
+                      <div className="p-2 bg-white rounded-lg border border-amber-200 text-[11px] text-slate-700 italic">"{aiPromptText}"</div>
+                      <button onClick={() => { navigator.clipboard?.writeText(aiPromptText); setCopiedPrompt(true); setTimeout(() => setCopiedPrompt(false), 2000); }} className="px-3 py-1.5 bg-amber-600 text-white font-bold rounded-lg text-[11px]">
                         {copiedPrompt ? "✅ Prompt Copied!" : "📋 Copy AI Video Prompt"}
                       </button>
-
                       <div className="flex gap-1.5 pt-1">
-                        <input
-                          type="url"
-                          placeholder="Paste .mp4 video URL..."
-                          value={aiClipUrlInput || savedClipUrl}
-                          onChange={(e) => setAiClipUrlInput(e.target.value)}
-                          className="flex-1 border border-amber-300 rounded-lg px-2.5 py-1.5 bg-white text-xs"
-                        />
-                        <button
-                          onClick={() => {
-                            if (!aiClipUrlInput.trim()) return;
-                            setState((prev) => ({
-                              ...prev,
-                              customVideoClips: { ...prev.customVideoClips, [selectedWorkout.id]: aiClipUrlInput.trim() }
-                            }));
-                          }}
-                          className="px-3 py-1.5 bg-teal-700 text-white font-bold rounded-lg text-xs"
-                        >
-                          Save
-                        </button>
+                        <input type="url" placeholder="Paste .mp4 video URL..." value={aiClipUrlInput || savedClipUrl} onChange={(e) => setAiClipUrlInput(e.target.value)} className="flex-1 border border-amber-300 rounded-lg px-2.5 py-1.5 bg-white text-xs" />
+                        <button onClick={() => {
+                          if (!aiClipUrlInput.trim()) return;
+                          setState((prev) => ({ ...prev, customVideoClips: { ...prev.customVideoClips, [selectedWorkout.id]: aiClipUrlInput.trim() } }));
+                        }} className="px-3 py-1.5 bg-teal-700 text-white font-bold rounded-lg text-xs">Save</button>
                       </div>
-
-                      {savedClipUrl && (
-                        <video src={savedClipUrl} controls loop autoPlay muted playsInline className="w-full rounded-xl bg-black max-h-48 mt-2" />
-                      )}
+                      {savedClipUrl && <video src={savedClipUrl} controls loop autoPlay muted playsInline className="w-full rounded-xl bg-black max-h-48 mt-2" />}
                     </div>
                   )}
 
-                  {/* Interval Timer Controls */}
                   <div className="p-3.5 bg-teal-900 text-white rounded-xl text-center">
                     <div className="flex justify-between items-center text-[10px] text-teal-200 mb-1">
                       <span>Step {activeIntervalIdx + 1} / {selectedWorkout.intervals.length}</span>
-                      <button onClick={() => setVoiceEnabled((v) => !v)} className="underline">
-                        {voiceEnabled ? "🔊 Voice Coach ON" : "🔇 Voice OFF"}
-                      </button>
+                      <button onClick={() => setVoiceEnabled((v) => !v)} className="underline">{voiceEnabled ? "🔊 Voice Coach ON" : "🔇 Voice OFF"}</button>
                     </div>
                     <div className="text-sm font-bold text-amber-300">{currentInterval.name}</div>
                     <div className="text-4xl font-mono font-extrabold my-1.5">{formatSec(intervalSecLeft)}</div>
                     <div className="flex justify-center gap-2">
-                      <button
-                        onClick={() => {
-                          playBeep(660, 120);
-                          if (!timerRunning && voiceEnabled) speakCue(currentInterval.name);
-                          setTimerRunning((r) => !r);
-                        }}
-                        className="px-5 py-1.5 bg-amber-400 text-slate-950 font-bold rounded-lg text-xs"
-                      >
-                        {timerRunning ? "⏸ Pause" : "▶ Start"}
-                      </button>
-                      <button
-                        onClick={() => {
-                          setTimerRunning(false);
-                          setActiveIntervalIdx(0);
-                          setIntervalSecLeft(selectedWorkout.intervals[0].sec);
-                        }}
-                        className="px-3 py-1.5 bg-teal-700 text-white rounded-lg text-xs"
-                      >
-                        Reset
-                      </button>
+                      <button onClick={() => {
+                        playBeep(660, 120);
+                        if (!timerRunning && voiceEnabled) speakCue(currentInterval.name);
+                        setTimerRunning((r) => !r);
+                      }} className="px-5 py-1.5 bg-amber-400 text-slate-950 font-bold rounded-lg text-xs">{timerRunning ? "⏸ Pause" : "▶ Start"}</button>
+                      <button onClick={() => { setTimerRunning(false); setActiveIntervalIdx(0); setIntervalSecLeft(selectedWorkout.intervals[0].sec); }} className="px-3 py-1.5 bg-teal-700 text-white rounded-lg text-xs">Reset</button>
                     </div>
                   </div>
 
@@ -1584,55 +1504,47 @@ Return ONLY valid JSON: {"name":"Dish","cuisine":"Cuisine","sourceType":"Hawker/
           <nav className="fixed bottom-0 inset-x-0 bg-white border-t border-slate-200 z-40 safe-pb">
             <div className="max-w-2xl mx-auto grid grid-cols-5 text-center">
               {[
-                { id: "meals", icon: "📸", label: "Meals" },
-                { id: "progress", icon: "📊", label: "Progress" },
-                { id: "plan", icon: "🍜", label: "Plan" },
-                { id: "exercise", icon: "💪", label: "Move" },
+                { id: "meals", icon: "📸", label: "Meals" }, { id: "progress", icon: "📊", label: "Progress" },
+                { id: "plan", icon: "🍜", label: "Plan" }, { id: "exercise", icon: "💪", label: "Move" },
                 { id: "onboarding", icon: "⚙️", label: "Setup" }
               ].map((t) => (
                 <button key={t.id} onClick={() => setActiveTab(t.id)} className={`py-2 flex flex-col items-center justify-center ${activeTab === t.id ? "text-teal-700 font-bold" : "text-slate-400"}`}>
-                  <span className="text-lg leading-none">{t.icon}</span>
-                  <span className="text-[10px] mt-0.5">{t.label}</span>
+                  <span className="text-lg leading-none">{t.icon}</span><span className="text-[10px] mt-0.5">{t.label}</span>
                 </button>
               ))}
             </div>
           </nav>
 
-          {/* HPB SG FoodID CSV Import Modal */}
           {showHpbModal && (
             <div className="fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50">
-              <div className="bg-white rounded-2xl max-w-md w-full p-5 shadow-xl">
-                <h3 className="font-bold text-base text-slate-900">Connect HPB SG FoodID Data</h3>
-                <p className="text-xs text-slate-600 mt-1">
-                  HPB’s database is hosted at <strong>SG FoodID</strong> (<code>pphtpc.hpb.gov.sg/web/sgfoodid/</code>). Export dishes to CSV and import them below:
-                </p>
-                <div className="mt-3 p-3 bg-slate-50 rounded-xl border border-slate-200 text-[11px] text-slate-700">
-                  <strong>CSV Columns:</strong><br /><code>name, cuisine, sourceType, calories, protein, carbs, fat, notes</code>
+              <div className="bg-white rounded-2xl max-w-md w-full p-5 shadow-xl space-y-3">
+                <h3 className="font-bold text-base text-slate-900">Official HPB SG FoodID Lookup</h3>
+                <p className="text-xs text-slate-600">HPB SG FoodID does not offer a bulk CSV download or open API. Use the official search page below to check any Singapore dish, then add it once under <strong>+ Custom / Home Meal</strong>:</p>
+                <div className="space-y-1.5 text-xs">
+                  <a href="https://pphtpc.hpb.gov.sg/web/sgfoodid/tools/food-search" target="_blank" rel="noreferrer" className="block w-full py-2 px-3 bg-teal-50 border border-teal-200 text-teal-800 font-bold rounded-xl">🔍 Open SG FoodID Food Search Tool ↗</a>
+                  <a href="https://www.hpb.gov.sg/healthy-living/food-and-beverage/sgfoodid/" target="_blank" rel="noreferrer" className="block w-full py-2 px-3 bg-slate-50 border border-slate-200 text-slate-700 font-semibold rounded-xl">📄 HPB SG FoodID Official Guide ↗</a>
                 </div>
-                <div className="mt-3 flex gap-2">
-                  <button onClick={downloadSampleCsv} className="flex-1 py-2 bg-slate-100 text-slate-800 rounded-xl text-xs font-bold">⬇ Sample CSV</button>
-                  <label className="flex-1 py-2 bg-teal-600 text-white rounded-xl text-xs font-bold text-center cursor-pointer">
-                    <input type="file" accept=".csv" onChange={handleCsvImport} className="hidden" />
-                    ⬆ Import CSV
-                  </label>
+                <div className="pt-2 border-t border-slate-100">
+                  <div className="text-[11px] font-bold text-slate-700 mb-1.5">Optional: Import Your Own Personal Meal CSV</div>
+                  <div className="flex gap-2">
+                    <button onClick={downloadSampleCsv} className="flex-1 py-2 bg-slate-100 text-slate-800 rounded-xl text-xs font-bold">⬇ Sample CSV</button>
+                    <label className="flex-1 py-2 bg-teal-600 text-white rounded-xl text-xs font-bold text-center cursor-pointer">
+                      <input type="file" accept=".csv" onChange={handleCsvImport} className="hidden" />⬆ Import CSV
+                    </label>
+                  </div>
+                  {csvMsg && <p className="text-xs font-semibold text-teal-700 mt-1.5">{csvMsg}</p>}
                 </div>
-                {csvMsg && <p className="mt-2 text-xs font-semibold text-teal-700">{csvMsg}</p>}
-                <button onClick={() => setShowHpbModal(false)} className="mt-4 w-full py-2 bg-slate-900 text-white rounded-xl text-xs font-bold">Close</button>
+                <button onClick={() => setShowHpbModal(false)} className="w-full py-2 bg-slate-900 text-white rounded-xl text-xs font-bold">Close</button>
               </div>
             </div>
           )}
 
-          {/* Install as Phone App Modal */}
           {showInstallModal && (
             <div className="fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50">
               <div className="bg-white rounded-2xl max-w-md w-full p-5 shadow-xl text-xs text-slate-700 space-y-2.5">
                 <h3 className="font-bold text-base text-slate-900">📲 Turn Into a Handphone App</h3>
-                <div className="p-2.5 bg-slate-50 rounded-xl border">
-                  <strong>Option 1 (Fastest — 1 min):</strong> Upload <code>index.html</code> to <strong>tiiny.host</strong> or Netlify Drop, open the <code>https://</code> link on your phone, and tap <strong>Add to Home Screen</strong>.
-                </div>
-                <div className="p-2.5 bg-slate-50 rounded-xl border">
-                  <strong>Option 2 (Android .apk file):</strong> Put your hosted URL into Microsoft’s free <strong>pwabuilder.com</strong> to generate an installable Android <code>.apk</code> file, or wrap <code>index.html</code> with <strong>Capacitor</strong>.
-                </div>
+                <div className="p-2.5 bg-slate-50 rounded-xl border"><strong>GitHub Pages (Recommended):</strong> Push <code>index.html</code> to GitHub, enable <strong>Settings → Pages</strong>, open your <code>https://username.github.io/repo/</code> link on your phone, and tap <strong>Add to Home Screen</strong>.</div>
+                <div className="p-2.5 bg-slate-50 rounded-xl border"><strong>Android .apk option:</strong> Put your hosted URL into Microsoft’s free <strong>pwabuilder.com</strong> to generate an installable Android <code>.apk</code> file.</div>
                 <button onClick={() => setShowInstallModal(false)} className="w-full py-2.5 bg-teal-600 text-white rounded-xl font-bold">Got It</button>
               </div>
             </div>
