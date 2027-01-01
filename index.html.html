@@ -1,0 +1,1647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#0f766e" />
+  <title>SG FitTrack — Handphone Diet & Home Fitness</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <style>
+    body {
+      background-color: #f1f5f9;
+      font-family: Inter, system-ui, -apple-system, sans-serif;
+      padding-bottom: env(safe-area-inset-bottom);
+      -webkit-tap-highlight-color: transparent;
+    }
+    input[type="range"] { accent-color: #0f766e; }
+    .safe-pb { padding-bottom: calc(0.5rem + env(safe-area-inset-bottom)); }
+
+    /* Animated Motion Coach Keyframes */
+    @keyframes curlArm {
+      0%, 100% { transform: rotate(15deg); }
+      50% { transform: rotate(-75deg); }
+    }
+    @keyframes pressUp {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-28px); }
+    }
+    @keyframes pullWide {
+      0%, 100% { transform: scaleX(0.45); }
+      50% { transform: scaleX(1.15); }
+    }
+    @keyframes wallPush {
+      0%, 100% { transform: rotate(4deg); }
+      50% { transform: rotate(14deg); }
+    }
+    @keyframes punchLeft {
+      0%, 100% { transform: translateX(0px); }
+      50% { transform: translateX(26px); }
+    }
+    @keyframes punchRight {
+      0%, 100% { transform: translateX(26px); }
+      50% { transform: translateX(0px); }
+    }
+    @keyframes lateralRaise {
+      0%, 100% { transform: rotate(70deg); }
+      50% { transform: rotate(-10deg); }
+    }
+    @keyframes torsoTwist {
+      0%, 100% { transform: translateX(-8px); }
+      50% { transform: translateX(8px); }
+    }
+    @keyframes breatheRing {
+      0%, 100% { transform: scale(0.85); opacity: 0.35; }
+      50% { transform: scale(1.15); opacity: 0.7; }
+    }
+
+    .anim-curl { transform-origin: 105px 86px; animation: curlArm 1.8s ease-in-out infinite; }
+    .anim-press { animation: pressUp 2s ease-in-out infinite; }
+    .anim-pull { transform-origin: 110px 70px; animation: pullWide 2s ease-in-out infinite; }
+    .anim-wall { transform-origin: 90px 144px; animation: wallPush 2.2s ease-in-out infinite; }
+    .anim-punch-l { animation: punchLeft 0.9s ease-in-out infinite; }
+    .anim-punch-r { animation: punchRight 0.9s ease-in-out infinite; }
+    .anim-raise { transform-origin: 100px 64px; animation: lateralRaise 2.2s ease-in-out infinite; }
+    .anim-twist { animation: torsoTwist 1.8s ease-in-out infinite; }
+    .anim-breathe { transform-origin: 110px 80px; animation: breatheRing 3.5s ease-in-out infinite; }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const { useState, useEffect, useMemo } = React;
+
+    const STORAGE_KEY = "sg_fittrack_pwa_v3";
+
+    const getTodayISO = () => {
+      const d = new Date();
+      const offset = d.getTimezoneOffset() * 60000;
+      return new Date(d - offset).toISOString().split("T")[0];
+    };
+
+    const getPastDaysISO = (count) => {
+      const arr = [];
+      for (let i = count - 1; i >= 0; i--) {
+        const d = new Date();
+        d.setDate(d.getDate() - i);
+        const offset = d.getTimezoneOffset() * 60000;
+        const iso = new Date(d - offset).toISOString().split("T")[0];
+        const shortLabel = d.toLocaleDateString("en-SG", { day: "numeric", month: "short" });
+        const weekday = d.toLocaleDateString("en-SG", { weekday: "short" });
+        arr.push({ iso, shortLabel, weekday, isToday: i === 0 });
+      }
+      return arr;
+    };
+
+    const STARTER_SG_FOODS = [
+      { id: "sg1", name: "Hainanese Chicken Rice (Steamed)", cuisine: "Singaporean / Chinese", sourceType: "Hawker", calories: 610, protein: 28, carbs: 68, fat: 24, notes: "Oil-cooked rice drives ~350 kcal; remove skin to save ~80 kcal." },
+      { id: "sg2", name: "Roasted Chicken Rice", cuisine: "Singaporean / Chinese", sourceType: "Hawker", calories: 660, protein: 27, carbs: 69, fat: 29, notes: "Roasted skin + sweet dark soy adds slightly more fat & sugar." },
+      { id: "sg3", name: "Sliced Fish Bee Hoon (Clear Soup)", cuisine: "Chinese", sourceType: "Hawker", calories: 380, protein: 26, carbs: 54, fat: 6, notes: "High-protein, low-fat hawker staple. Avoid fried fish & milk." },
+      { id: "sg4", name: "Yong Tau Foo (6 Non-Fried Items + Soup + Half Bee Hoon)", cuisine: "Chinese", sourceType: "Hawker", calories: 420, protein: 24, carbs: 52, fat: 11, notes: "Watch sweet sauce & chili oil; clear broth keeps calories low." },
+      { id: "sg5", name: "Economical Cai Fan (2 Veg, 1 Steamed Meat, Less Rice)", cuisine: "Chinese", sourceType: "Hawker", calories: 480, protein: 24, carbs: 56, fat: 16, notes: "Ask for no braised/curry gravy on rice to save ~90 kcal." },
+      { id: "sg6", name: "Economical Cai Fan (2 Meat, 1 Veg, Standard Rice + Gravy)", cuisine: "Chinese", sourceType: "Hawker", calories: 690, protein: 30, carbs: 72, fat: 29, notes: "Stir-fry oil and sweet/sour batters add significant calories." },
+      { id: "sg7", name: "Bak Chor Mee (Dry, Standard)", cuisine: "Chinese", sourceType: "Hawker", calories: 560, protein: 23, carbs: 64, fat: 23, notes: "Pork lard and chili oil coat noodles; ask for less oil." },
+      { id: "sg8", name: "Wanton Mee (Dry)", cuisine: "Chinese", sourceType: "Hawker", calories: 470, protein: 20, carbs: 62, fat: 15, notes: "Soup version drops ~70 kcal compared to oil-tossed dry." },
+      { id: "sg9", name: "Katong Laksa (Standard Bowl)", cuisine: "Peranakan / SG", sourceType: "Hawker", calories: 690, protein: 22, carbs: 66, fat: 36, notes: "Coconut milk broth is dense; leaving half the soup saves ~160 kcal." },
+      { id: "sg10", name: "Char Kway Teow (Standard Plate)", cuisine: "Chinese", sourceType: "Hawker", calories: 745, protein: 21, carbs: 82, fat: 37, notes: "High oil/lard content. Best shared or eaten as 0.5x portion." },
+      { id: "sg11", name: "Nasi Lemak (Chicken Wing + Egg + Ikan Bilis)", cuisine: "Malay / SG", sourceType: "Hawker", calories: 710, protein: 26, carbs: 74, fat: 34, notes: "Coconut rice + fried wing + sambal oil make this calorie-dense." },
+      { id: "sg12", name: "Mee Soto / Soto Ayam (Clear Broth)", cuisine: "Malay", sourceType: "Hawker", calories: 440, protein: 25, carbs: 54, fat: 13, notes: "Flavorful spiced clear broth; skip bergedil to save ~130 kcal." },
+      { id: "sg13", name: "Thosai Masala with Dhal & Chutney", cuisine: "Indian", sourceType: "Hawker", calories: 390, protein: 11, carbs: 62, fat: 11, notes: "Fermented batter is light; ghee adds calories if brushed heavily." },
+      { id: "sg14", name: "Roti Prata (1 Plain + 1 Egg) with Fish Curry", cuisine: "Indian", sourceType: "Hawker", calories: 560, protein: 15, carbs: 64, fat: 26, notes: "Layered dough fried in ghee/oil." },
+      { id: "sg15", name: "Kimchi Jjigae with Steamed White Rice", cuisine: "Korean", sourceType: "Restaurant / Home", calories: 520, protein: 26, carbs: 62, fat: 18, notes: "Tofu/pork stew + 1 bowl rice; high sodium so hydrate well." },
+      { id: "sg16", name: "Bibimbap (Beef/Chicken, Sauce on Side)", cuisine: "Korean", sourceType: "Restaurant", calories: 560, protein: 26, carbs: 74, fat: 16, notes: "Rich in veggies; gochujang and sesame oil drive extra kcal." },
+      { id: "sg17", name: "Korean Fried Chicken (4 pcs Soy Garlic) + Radish", cuisine: "Korean", sourceType: "Restaurant", calories: 640, protein: 32, carbs: 46, fat: 36, notes: "Double-fried batter + sweet glaze." },
+      { id: "sg18", name: "Samgyetang (Korean Ginseng Chicken Soup, Half)", cuisine: "Korean", sourceType: "Restaurant / Home", calories: 490, protein: 38, carbs: 36, fat: 20, notes: "Clean protein + glutinous rice inside." },
+      { id: "sg19", name: "Salmon Teriyaki Bento (with Rice & Salad)", cuisine: "Japanese", sourceType: "Restaurant / Store", calories: 640, protein: 34, carbs: 74, fat: 22, notes: "Teriyaki glaze & mayo sides add sugar/fat." },
+      { id: "sg20", name: "Saba Shioyaki Set (Grilled Mackerel + Rice + Miso)", cuisine: "Japanese", sourceType: "Restaurant", calories: 580, protein: 32, carbs: 64, fat: 21, notes: "Healthy omega-3 fats; ask for half rice to cut ~110 kcal." },
+      { id: "sg21", name: "Chicken Katsu Don", cuisine: "Japanese", sourceType: "Restaurant", calories: 760, protein: 31, carbs: 86, fat: 31, notes: "Deep-fried breaded cutlet + sweet egg sauce over full rice." },
+      { id: "sg22", name: "Fresh Salmon Sashimi (8 pcs) + Edamame + Miso", cuisine: "Japanese", sourceType: "Restaurant / Store", calories: 360, protein: 32, carbs: 14, fat: 19, notes: "High-protein, low-carb option." },
+      { id: "sg23", name: "Home-Cooked Steamed Fish, Chye Sim & Brown Rice", cuisine: "Home-Cooked", sourceType: "Home-cooked", calories: 410, protein: 32, carbs: 48, fat: 9, notes: "Steaming with ginger/light soy keeps oil minimal." },
+      { id: "sg24", name: "Home-Cooked Stir-Fry Chicken Breast, Broccoli & Rice", cuisine: "Home-Cooked", sourceType: "Home-cooked", calories: 440, protein: 36, carbs: 50, fat: 10, notes: "Assumes 1 tsp cooking oil per serving." },
+      { id: "sg25", name: "Home-Cooked Tomato Egg Stir-Fry + 1 Bowl Rice", cuisine: "Home-Cooked", sourceType: "Home-cooked", calories: 430, protein: 16, carbs: 56, fat: 15, notes: "Classic home comfort dish; oil in scrambling eggs varies kcal." },
+      { id: "sg26", name: "2 Soft-Boiled Eggs + Kaya Toast (1 Set) + Kopi O Kosong", cuisine: "Kopitiam", sourceType: "Hawker", calories: 360, protein: 16, carbs: 42, fat: 14, notes: "Kopi O Kosong (0 kcal) vs Kopi C (~110 kcal)." },
+      { id: "sg27", name: "7-Eleven / Store-Bought Teriyaki Chicken Onigiri + Soy Milk", cuisine: "Store-Bought", sourceType: "Store-bought", calories: 310, protein: 14, carbs: 46, fat: 7, notes: "Convenient portion-controlled grab-and-go meal." },
+      { id: "sg28", name: "Subway 6-Inch Roasted Chicken (Wholemeal, Sweet Onion, No Mayo)", cuisine: "Western", sourceType: "Store-bought", calories: 350, protein: 24, carbs: 48, fat: 6, notes: "Skipping mayo/cheese keeps fat very low." }
+    ];
+
+    const WORKOUT_LIBRARY = [
+      {
+        id: "pocket-band-5",
+        title: "5-Min Desk/Home Resistance Band Upper Body",
+        category: "bands",
+        pocketLabel: "5 min • Quick Pocket",
+        durationMin: 5,
+        met: 3.3,
+        equipment: "1 Light/Medium Exercise Band",
+        youtubeId: null,
+        youtubeSearch: "10+minute+upper+body+resistance+band+workout+seated",
+        kneeNote: "100% seated or static standing. Zero bending or loading on knees.",
+        intervals: [
+          { name: "Band Pull-Aparts (Posture & Upper Back)", sec: 45, anim: "pull" },
+          { name: "Rest & Shake Out Arms", sec: 15, anim: "rest" },
+          { name: "Seated Band Bicep Curls", sec: 45, anim: "curl" },
+          { name: "Rest", sec: 15, anim: "rest" },
+          { name: "Overhead Band Shoulder Press", sec: 45, anim: "press" },
+          { name: "Rest", sec: 15, anim: "rest" },
+          { name: "Seated Band Rows (Anchor Under Feet)", sec: 45, anim: "pull" },
+          { name: "Rest", sec: 15, anim: "rest" },
+          { name: "Tricep Band Extensions + Chest Stretch", sec: 60, anim: "press" }
+        ]
+      },
+      {
+        id: "pocket-calisthenics-6",
+        title: "6-Min Home Calisthenics: Wall Push-Ups & Seated Core",
+        category: "calisthenics",
+        pocketLabel: "6 min • Quick Pocket",
+        durationMin: 6,
+        met: 3.4,
+        equipment: "No Equipment (Chair + Wall)",
+        youtubeId: null,
+        youtubeSearch: "seated+core+and+arm+calisthenics+no+knee+pain",
+        kneeNote: "Uses wall/counter push-ups instead of floor kneeling so your knees never touch the floor.",
+        intervals: [
+          { name: "Wall Push-Ups (Slow & Controlled)", sec: 45, anim: "wall" },
+          { name: "Rest", sec: 15, anim: "rest" },
+          { name: "Seated Chair Flutter Punches", sec: 45, anim: "punches" },
+          { name: "Rest", sec: 15, anim: "rest" },
+          { name: "Seated Torso Twists (Core)", sec: 45, anim: "twist" },
+          { name: "Rest", sec: 15, anim: "rest" },
+          { name: "Wall Push-Ups (Round 2)", sec: 45, anim: "wall" },
+          { name: "Rest", sec: 15, anim: "rest" },
+          { name: "Seated Overhead Reaches + Deep Breathing", sec: 60, anim: "press" },
+          { name: "Seated Shadow Boxing Finish", sec: 45, anim: "punches" },
+          { name: "Cool Down Shoulder Rolls", sec: 15, anim: "rest" }
+        ]
+      },
+      {
+        id: "pocket-weights-7",
+        title: "7-Min Light Weights / Water Bottles Seated Arm Sculpt",
+        category: "weights",
+        pocketLabel: "7 min • Quick Pocket",
+        durationMin: 7,
+        met: 3.5,
+        equipment: "Light Dumbbells (1–3kg) or 2 Filled Water Bottles",
+        youtubeId: null,
+        youtubeSearch: "seated+dumbbell+upper+body+workout+10+min",
+        kneeNote: "Performed completely seated on a dining chair or edge of bed—zero knee strain.",
+        intervals: [
+          { name: "Seated Shoulder Lateral Raises", sec: 45, anim: "raise" },
+          { name: "Rest", sec: 15, anim: "rest" },
+          { name: "Seated Hammer Bicep Curls", sec: 45, anim: "curl" },
+          { name: "Rest", sec: 15, anim: "rest" },
+          { name: "Seated Bent-Over Back Rows", sec: 45, anim: "pull" },
+          { name: "Rest", sec: 15, anim: "rest" },
+          { name: "Seated Overhead Press", sec: 45, anim: "press" },
+          { name: "Rest", sec: 15, anim: "rest" },
+          { name: "Seated Punches with Light Weights", sec: 45, anim: "punches" },
+          { name: "Rest & Arm Stretch", sec: 15, anim: "rest" }
+        ]
+      },
+      {
+        id: "video-weights-10",
+        title: "10-Min Upper Body Dumbbell Rep-Drop",
+        category: "weights",
+        pocketLabel: "10 min • Video + Coach",
+        durationMin: 10,
+        met: 3.8,
+        equipment: "Light/Medium Dumbbells (or Water Bottles)",
+        youtubeId: "war5qwhorI4",
+        kneeNote: "Do bicep curls, rows & presses seated if knees ache, and perform push-ups against a wall instead of kneeling.",
+        intervals: [
+          { name: "Dumbbell Curls & Rows (Seated/Standing)", sec: 180, anim: "curl" },
+          { name: "Overhead Shoulder Presses", sec: 180, anim: "press" },
+          { name: "Wall Push-Ups & Lateral Raises", sec: 180, anim: "wall" },
+          { name: "Cool Down Stretch", sec: 60, anim: "rest" }
+        ]
+      },
+      {
+        id: "video-calisthenics-14",
+        title: "14-Min Seated Cardio & Calisthenics Mobility",
+        category: "calisthenics",
+        pocketLabel: "14 min • Video + Coach",
+        durationMin: 14,
+        met: 3.4,
+        equipment: "Sturdy Chair Only (Calisthenics)",
+        youtubeId: "fbPPtOcBjZY",
+        kneeNote: "100% seated calisthenics cardio—zero impact on knees.",
+        intervals: [
+          { name: "Warm-Up Arm Circles & Reaches", sec: 120, anim: "raise" },
+          { name: "Seated Shadow Boxing Punches", sec: 300, anim: "punches" },
+          { name: "Seated Torso Twists & Overhead Presses", sec: 300, anim: "twist" },
+          { name: "Deep Breathing Cool-Down", sec: 120, anim: "rest" }
+        ]
+      },
+      {
+        id: "video-chair-20",
+        title: "20-Min Total Body Chair Workout",
+        category: "calisthenics",
+        pocketLabel: "20 min • Video + Coach",
+        durationMin: 20,
+        met: 3.6,
+        equipment: "Chair + Optional Light Dumbbells",
+        youtubeId: "azv8eJgoGLk",
+        kneeNote: "Full-body calorie burner from a chair. Skip seated leg kicks if knee feels sensitive.",
+        intervals: [
+          { name: "Seated Cardio Warm-Up", sec: 240, anim: "punches" },
+          { name: "Seated Upper Body Strength", sec: 480, anim: "press" },
+          { name: "Seated Core & Posture Finisher", sec: 360, anim: "twist" },
+          { name: "Seated Stretch", sec: 120, anim: "rest" }
+        ]
+      },
+      {
+        id: "video-rehab-28",
+        title: "Gentle Knee Mobility & Rehab Stretches",
+        category: "calisthenics",
+        pocketLabel: "Rehab • Video + Coach",
+        durationMin: 15,
+        met: 2.5,
+        equipment: "Mat or Bed + Towel/Band",
+        youtubeId: "Ci9IwxLP5RE",
+        kneeNote: "Do lying heel slides and seated hamstring/calf stretches; skip standing step-ups & wall sits if pain is active.",
+        intervals: [
+          { name: "Gentle Mobility & Breathwork", sec: 900, anim: "rest" }
+        ]
+      }
+    ];
+
+    const DEFAULT_PROFILE = {
+      age: 32,
+      sex: "female",
+      heightCm: 165,
+      currentWeightKg: 72,
+      idealWeightKg: 60,
+      timeframeWeeks: 20,
+      baseActivity: 1.2,
+      workoutsPerWeek: 4,
+      kneePainLevel: "moderate",
+      onboarded: false
+    };
+
+    // Animated SVG Motion Coach (Zero-Cost, Offline, Joint-Safe Visual Demo)
+    function AnimatedExerciseCoach({ animType, label, isPlaying }) {
+      const pausedStyle = isPlaying ? {} : { animationPlayState: "paused" };
+
+      return (
+        <div className="bg-gradient-to-b from-teal-950 to-slate-900 rounded-xl p-3 text-center relative overflow-hidden">
+          <div className="text-[10px] font-bold uppercase tracking-wider text-teal-300 mb-1">
+            🤖 Built-in Animated Form Coach (Offline)
+          </div>
+          <svg viewBox="0 0 220 160" className="w-56 h-40 mx-auto">
+            {/* Floor */}
+            <line x1="25" y1="145" x2="195" y2="145" stroke="#334155" strokeWidth="2" strokeLinecap="round" />
+
+            {animType === "wall" ? (
+              <>
+                {/* Wall */}
+                <line x1="168" y1="22" x2="168" y2="145" stroke="#64748b" strokeWidth="4" strokeLinecap="round" />
+                {/* Standing straight-knee body leaning into wall */}
+                <g className="anim-wall" style={pausedStyle}>
+                  {/* Straight Legs (Safe knees!) */}
+                  <line x1="90" y1="144" x2="96" y2="96" stroke="#cbd5e1" strokeWidth="7" strokeLinecap="round" />
+                  {/* Torso */}
+                  <line x1="96" y1="96" x2="104" y2="56" stroke="#14b8a6" strokeWidth="10" strokeLinecap="round" />
+                  {/* Head */}
+                  <circle cx="106" cy="40" r="11" fill="#fde68a" />
+                  {/* Arms reaching to wall */}
+                  <line x1="104" y1="60" x2="155" y2="62" stroke="#5eead4" strokeWidth="6" strokeLinecap="round" />
+                </g>
+              </>
+            ) : (
+              <>
+                {/* Chair */}
+                <path d="M 76 68 L 76 108 L 122 108 M 82 108 L 82 144 M 116 108 L 116 144" fill="none" stroke="#64748b" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
+
+                {/* Breathing aura for rest */}
+                {animType === "rest" && (
+                  <circle cx="110" cy="80" r="42" fill="#14b8a6" className="anim-breathe" style={pausedStyle} />
+                )}
+
+                {/* Seated Legs (90 deg relaxed knees) */}
+                <path d="M 96 102 L 132 102 L 132 143" fill="none" stroke="#cbd5e1" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" />
+
+                {/* Torso & Head */}
+                <g className={animType === "twist" ? "anim-twist" : ""} style={pausedStyle}>
+                  <line x1="96" y1="102" x2="98" y2="60" stroke="#14b8a6" strokeWidth="11" strokeLinecap="round" />
+                  <circle cx="98" cy="42" r="11" fill="#fde68a" />
+
+                  {/* Exercise-specific animated arms */}
+                  {animType === "curl" && (
+                    <g>
+                      <line x1="100" y1="62" x2="105" y2="86" stroke="#5eead4" strokeWidth="6" strokeLinecap="round" />
+                      <g className="anim-curl" style={pausedStyle}>
+                        <line x1="105" y1="86" x2="132" y2="86" stroke="#2dd4bf" strokeWidth="6" strokeLinecap="round" />
+                        <rect x="128" y="80" width="10" height="12" rx="2" fill="#f59e0b" />
+                      </g>
+                    </g>
+                  )}
+
+                  {animType === "press" && (
+                    <g className="anim-press" style={pausedStyle}>
+                      <line x1="84" y1="64" x2="84" y2="42" stroke="#5eead4" strokeWidth="6" strokeLinecap="round" />
+                      <line x1="112" y1="64" x2="112" y2="42" stroke="#5eead4" strokeWidth="6" strokeLinecap="round" />
+                      <line x1="76" y1="42" x2="120" y2="42" stroke="#f59e0b" strokeWidth="4" strokeLinecap="round" />
+                    </g>
+                  )}
+
+                  {animType === "pull" && (
+                    <g className="anim-pull" style={pausedStyle}>
+                      <line x1="74" y1="66" x2="146" y2="66" stroke="#f43f5e" strokeWidth="4" strokeLinecap="round" />
+                      <circle cx="74" cy="66" r="5" fill="#5eead4" />
+                      <circle cx="146" cy="66" r="5" fill="#5eead4" />
+                    </g>
+                  )}
+
+                  {animType === "punches" && (
+                    <g>
+                      <g className="anim-punch-l" style={pausedStyle}>
+                        <line x1="100" y1="64" x2="136" y2="64" stroke="#5eead4" strokeWidth="6" strokeLinecap="round" />
+                        <circle cx="139" cy="64" r="5" fill="#f59e0b" />
+                      </g>
+                      <g className="anim-punch-r" style={pausedStyle}>
+                        <line x1="100" y1="70" x2="128" y2="70" stroke="#2dd4bf" strokeWidth="6" strokeLinecap="round" />
+                        <circle cx="131" cy="70" r="5" fill="#fbbf24" />
+                      </g>
+                    </g>
+                  )}
+
+                  {animType === "raise" && (
+                    <g className="anim-raise" style={pausedStyle}>
+                      <line x1="100" y1="64" x2="144" y2="64" stroke="#5eead4" strokeWidth="6" strokeLinecap="round" />
+                      <circle cx="146" cy="64" r="4.5" fill="#f59e0b" />
+                    </g>
+                  )}
+
+                  {(animType === "twist" || animType === "rest") && (
+                    <g>
+                      <line x1="86" y1="64" x2="118" y2="76" stroke="#5eead4" strokeWidth="6" strokeLinecap="round" />
+                    </g>
+                  )}
+                </g>
+              </>
+            )}
+          </svg>
+          <div className="text-xs font-semibold text-teal-100 mt-1">{label}</div>
+        </div>
+      );
+    }
+
+    function NumberInput({ value, onChange, className, placeholder, allowDecimal = true }) {
+      const [text, setText] = useState(value === "" || value == null ? "" : String(value));
+      const [focused, setFocused] = useState(false);
+
+      useEffect(() => {
+        if (!focused) {
+          setText(value === "" || value == null ? "" : String(value));
+        }
+      }, [value, focused]);
+
+      return (
+        <input
+          type="text"
+          inputMode={allowDecimal ? "decimal" : "numeric"}
+          placeholder={placeholder}
+          className={className}
+          value={text}
+          onFocus={(e) => {
+            setFocused(true);
+            e.target.select();
+          }}
+          onBlur={() => {
+            setFocused(false);
+            if (text === "" || text === ".") {
+              setText("");
+              onChange("");
+            } else {
+              const num = Number(text);
+              setText(String(num));
+              onChange(num);
+            }
+          }}
+          onChange={(e) => {
+            let v = e.target.value.replace(allowDecimal ? /[^0-9.]/g : /[^0-9]/g, "");
+            if (allowDecimal) {
+              const parts = v.split(".");
+              if (parts.length > 2) v = parts[0] + "." + parts.slice(1).join("");
+            }
+            v = v.replace(/^0+(?=\d)/, "");
+            setText(v);
+            onChange(v === "" || v === "." ? "" : Number(v));
+          }}
+        />
+      );
+    }
+
+    function playBeep(freq = 660, durationMs = 140) {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.value = freq;
+        gain.gain.value = 0.08;
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        setTimeout(() => {
+          osc.stop();
+          ctx.close();
+        }, durationMs);
+      } catch (e) {}
+    }
+
+    function speakCue(text) {
+      try {
+        if ("speechSynthesis" in window) {
+          window.speechSynthesis.cancel();
+          const u = new SpeechSynthesisUtterance(text);
+          u.rate = 1.0;
+          window.speechSynthesis.speak(u);
+        }
+      } catch (e) {}
+    }
+
+    function resizeImageToBase64(file, maxDim = 800) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onload = () => {
+            const canvas = document.createElement("canvas");
+            let { width, height } = img;
+            if (width > height && width > maxDim) {
+              height = Math.round((height * maxDim) / width);
+              width = maxDim;
+            } else if (height > maxDim) {
+              width = Math.round((width * maxDim) / height);
+              height = maxDim;
+            }
+            canvas.width = width;
+            canvas.height = height;
+            canvas.getContext("2d").drawImage(img, 0, 0, width, height);
+            const dataUrl = canvas.toDataURL("image/jpeg", 0.78);
+            resolve({ dataUrl, base64Data: dataUrl.split(",")[1], mimeType: "image/jpeg" });
+          };
+          img.onerror = reject;
+          img.src = e.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function calculatePlanMetrics(profile) {
+      const h = Number(profile.heightCm) || 165;
+      const w = Number(profile.currentWeightKg) || 70;
+      const goalW = Number(profile.idealWeightKg) || 60;
+      const age = Number(profile.age) || 30;
+      const weeks = Math.max(1, Number(profile.timeframeWeeks) || 12);
+      const workouts = Math.max(0, Math.min(7, Number(profile.workoutsPerWeek) || 0));
+
+      const bmi = w / Math.pow(h / 100, 2);
+      const bmr =
+        profile.sex === "male"
+          ? 10 * w + 6.25 * h - 5 * age + 5
+          : 10 * w + 6.25 * h - 5 * age - 161;
+
+      const sessionBurn = Math.round(((3.5 * 3.5 * w) / 200) * 15);
+      const avgDailyExerciseBurn = Math.round((workouts * sessionBurn) / 7);
+      const tdee = Math.round(bmr * Number(profile.baseActivity) + avgDailyExerciseBurn);
+
+      const weightDeltaKg = w - goalW;
+      const totalKcalDelta = weightDeltaKg * 7700;
+      const rawDailyDeficit = Math.round(totalKcalDelta / (weeks * 7));
+
+      const safeFloor = profile.sex === "male" ? 1500 : 1200;
+      const maxSafeDeficit = 1000;
+
+      let targetCalories = tdee - rawDailyDeficit;
+      let isTooAggressive = false;
+      let recommendedWeeks = weeks;
+
+      if (weightDeltaKg > 0 && (rawDailyDeficit > maxSafeDeficit || targetCalories < safeFloor)) {
+        isTooAggressive = true;
+        const maxPossibleDeficit = Math.max(250, Math.min(750, tdee - safeFloor));
+        recommendedWeeks = Math.max(1, Math.ceil(totalKcalDelta / (maxPossibleDeficit * 7)));
+        targetCalories = Math.max(safeFloor, tdee - maxSafeDeficit);
+      } else if (weightDeltaKg < 0) {
+        targetCalories = Math.min(tdee + 500, tdee - rawDailyDeficit);
+      }
+
+      const actualDailyDeficit = tdee - targetCalories;
+      const projectedWeeks =
+        weightDeltaKg > 0 && actualDailyDeficit > 0
+          ? (totalKcalDelta / (actualDailyDeficit * 7)).toFixed(1)
+          : weeks;
+
+      return {
+        bmi: bmi.toFixed(1),
+        bmr: Math.round(bmr),
+        sessionBurn,
+        avgDailyExerciseBurn,
+        tdee,
+        weightDeltaKg: Number(weightDeltaKg.toFixed(1)),
+        targetCalories: Math.round(targetCalories),
+        safeFloor,
+        isTooAggressive,
+        recommendedWeeks,
+        projectedWeeks,
+        proteinTarget: Math.round((targetCalories * 0.3) / 4),
+        carbsTarget: Math.round((targetCalories * 0.4) / 4),
+        fatTarget: Math.round((targetCalories * 0.3) / 9)
+      };
+    }
+
+    function WeightTrendChart({ logs, idealWeight }) {
+      const sorted = [...logs].sort((a, b) => a.date.localeCompare(b.date)).slice(-20);
+      if (sorted.length === 0) {
+        return <div className="text-center py-8 text-xs text-slate-400">Log your weight below to see your trend line.</div>;
+      }
+      const goalNum = Number(idealWeight) || 60;
+      const weights = sorted.map((l) => l.weightKg).concat([goalNum]);
+      const minW = Math.floor(Math.min(...weights) - 2);
+      const maxW = Math.ceil(Math.max(...weights) + 2);
+      const range = Math.max(1, maxW - minW);
+
+      const W = 340, H = 170, padL = 34, padR = 14, padT = 16, padB = 26;
+      const chartW = W - padL - padR, chartH = H - padT - padB;
+      const getY = (val) => padT + ((maxW - val) / range) * chartH;
+      const getX = (idx) => (sorted.length === 1 ? padL + chartW / 2 : padL + (idx / (sorted.length - 1)) * chartW);
+      const points = sorted.map((l, i) => `${getX(i)},${getY(l.weightKg)}`).join(" ");
+      const goalY = getY(goalNum);
+
+      return (
+        <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto overflow-visible">
+          {[minW, Math.round((minW + maxW) / 2), maxW].map((v, idx) => (
+            <g key={idx}>
+              <line x1={padL} y1={getY(v)} x2={W - padR} y2={getY(v)} stroke="#e2e8f0" strokeWidth="1" />
+              <text x={padL - 5} y={getY(v) + 3} textAnchor="end" fontSize="9" fill="#64748b">{v}kg</text>
+            </g>
+          ))}
+          <line x1={padL} y1={goalY} x2={W - padR} y2={goalY} stroke="#10b981" strokeWidth="1.5" strokeDasharray="4 3" />
+          <text x={W - padR} y={goalY - 4} textAnchor="end" fontSize="9" fontWeight="bold" fill="#059669">Goal: {goalNum}kg</text>
+          {sorted.length > 1 && <polyline fill="none" stroke="#0f766e" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" points={points} />}
+          {sorted.map((l, i) => (
+            <g key={l.date}>
+              <circle cx={getX(i)} cy={getY(l.weightKg)} r="4" fill="#0f766e" stroke="#ffffff" strokeWidth="1.5" />
+              {(i === 0 || i === sorted.length - 1 || sorted.length <= 7) && (
+                <text x={getX(i)} y={H - 6} textAnchor="middle" fontSize="8" fill="#64748b">{l.date.slice(5)}</text>
+              )}
+            </g>
+          ))}
+        </svg>
+      );
+    }
+
+    function CalorieHistoryChart({ mealLogs, daysCount, budget }) {
+      const days = getPastDaysISO(daysCount);
+      const dailyTotals = days.map((d) => ({
+        ...d,
+        kcal: mealLogs.filter((m) => m.date === d.iso).reduce((sum, m) => sum + m.calories, 0)
+      }));
+
+      const maxVal = Math.max(budget * 1.25, ...dailyTotals.map((d) => d.kcal), 1000);
+      const W = 340, H = 160, padL = 36, padR = 10, padT = 16, padB = 24;
+      const chartW = W - padL - padR, chartH = H - padT - padB;
+      const barW = Math.max(4, Math.min(22, chartW / days.length - 3));
+      const budgetY = padT + (1 - budget / maxVal) * chartH;
+
+      return (
+        <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto">
+          <line x1={padL} y1={padT + chartH} x2={W - padR} y2={padT + chartH} stroke="#cbd5e1" strokeWidth="1" />
+          <line x1={padL} y1={budgetY} x2={W - padR} y2={budgetY} stroke="#f59e0b" strokeWidth="1.5" strokeDasharray="4 3" />
+          <text x={padL - 4} y={budgetY + 3} textAnchor="end" fontSize="8.5" fontWeight="bold" fill="#d97706">{budget}</text>
+          {dailyTotals.map((d, idx) => {
+            const x = padL + (idx + 0.5) * (chartW / days.length) - barW / 2;
+            const h = (d.kcal / maxVal) * chartH;
+            const y = padT + chartH - h;
+            return (
+              <g key={d.iso}>
+                <rect x={x} y={d.kcal > 0 ? y : padT + chartH - 2} width={barW} height={d.kcal > 0 ? h : 2} rx="2" fill={d.kcal === 0 ? "#e2e8f0" : d.kcal > budget ? "#f43f5e" : "#0d9488"} />
+                {(daysCount <= 7 || idx % Math.ceil(daysCount / 6) === 0 || d.isToday) && (
+                  <text x={x + barW / 2} y={H - 6} textAnchor="middle" fontSize="8" fill="#64748b">
+                    {daysCount <= 7 ? d.weekday : d.shortLabel}
+                  </text>
+                )}
+              </g>
+            );
+          })}
+        </svg>
+      );
+    }
+
+    function App() {
+      const [state, setState] = useState(() => {
+        try {
+          const saved = localStorage.getItem(STORAGE_KEY);
+          if (saved) return JSON.parse(saved);
+        } catch (e) {}
+        return {
+          profile: DEFAULT_PROFILE,
+          apiSettings: { provider: "offline", geminiKey: "", geminiModel: "gemini-3.8-flash", openrouterKey: "" },
+          foodDb: STARTER_SG_FOODS,
+          mealLogs: [],
+          exerciseLogs: {},
+          weightLogs: [{ date: getTodayISO(), weightKg: DEFAULT_PROFILE.currentWeightKg }],
+          customVideoClips: {}
+        };
+      });
+
+      const [activeTab, setActiveTab] = useState(state.profile.onboarded ? "meals" : "onboarding");
+
+      // Meal Photo + SG FoodID State
+      const [uploadedImage, setUploadedImage] = useState(null);
+      const [foodSearch, setFoodSearch] = useState("");
+      const [cuisineFilter, setCuisineFilter] = useState("All");
+      const [analyzing, setAnalyzing] = useState(false);
+      const [aiError, setAiError] = useState("");
+      const [draftMeal, setDraftMeal] = useState(null);
+      const [portionSlider, setPortionSlider] = useState(1.0);
+      const [showCustomForm, setShowCustomForm] = useState(false);
+      const [customDish, setCustomDish] = useState({ name: "", cuisine: "Home-Cooked", sourceType: "Home-cooked", calories: 450, protein: 22, carbs: 50, fat: 15, saveToDb: true });
+      const [showHpbModal, setShowHpbModal] = useState(false);
+      const [csvMsg, setCsvMsg] = useState("");
+
+      // Progress Tab State
+      const [historyDays, setHistoryDays] = useState(14);
+      const [weightInputDate, setWeightInputDate] = useState(getTodayISO());
+      const [weightInputKg, setWeightInputKg] = useState(state.profile.currentWeightKg);
+
+      // Exercise Tab State
+      const [equipFilter, setEquipFilter] = useState("all");
+      const [selectedWorkoutId, setSelectedWorkoutId] = useState(WORKOUT_LIBRARY[0].id);
+      const [videoMode, setVideoMode] = useState("animated"); // animated | youtube | ai_clip
+      const [voiceEnabled, setVoiceEnabled] = useState(true);
+      const [activeIntervalIdx, setActiveIntervalIdx] = useState(0);
+      const [intervalSecLeft, setIntervalSecLeft] = useState(WORKOUT_LIBRARY[0].intervals[0].sec);
+      const [timerRunning, setTimerRunning] = useState(false);
+      const [aiClipUrlInput, setAiClipUrlInput] = useState("");
+      const [copiedPrompt, setCopiedPrompt] = useState(false);
+
+      // Install Modal
+      const [showInstallModal, setShowInstallModal] = useState(false);
+
+      useEffect(() => {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {}
+      }, [state]);
+
+      const selectedWorkout = useMemo(
+        () => WORKOUT_LIBRARY.find((w) => w.id === selectedWorkoutId) || WORKOUT_LIBRARY[0],
+        [selectedWorkoutId]
+      );
+
+      useEffect(() => {
+        setTimerRunning(false);
+        setActiveIntervalIdx(0);
+        setIntervalSecLeft(selectedWorkout.intervals[0].sec);
+      }, [selectedWorkoutId]);
+
+      useEffect(() => {
+        if (!timerRunning) return;
+        const t = setInterval(() => {
+          setIntervalSecLeft((prev) => {
+            if (prev > 1) return prev - 1;
+            const nextIdx = activeIntervalIdx + 1;
+            if (nextIdx < selectedWorkout.intervals.length) {
+              playBeep(880, 180);
+              if (voiceEnabled) speakCue(selectedWorkout.intervals[nextIdx].name);
+              setActiveIntervalIdx(nextIdx);
+              return selectedWorkout.intervals[nextIdx].sec;
+            } else {
+              playBeep(1046, 350);
+              if (voiceEnabled) speakCue("Workout complete! Great job.");
+              setTimerRunning(false);
+              return 0;
+            }
+          });
+        }, 1000);
+        return () => clearInterval(t);
+      }, [timerRunning, activeIntervalIdx, selectedWorkout, voiceEnabled]);
+
+      const todayISO = getTodayISO();
+      const metrics = useMemo(() => calculatePlanMetrics(state.profile), [state.profile]);
+      const todaysMeals = useMemo(() => state.mealLogs.filter((m) => m.date === todayISO), [state.mealLogs, todayISO]);
+
+      const consumedToday = useMemo(() => {
+        return todaysMeals.reduce(
+          (acc, m) => ({
+            calories: acc.calories + m.calories,
+            protein: acc.protein + m.protein,
+            carbs: acc.carbs + m.carbs,
+            fat: acc.fat + m.fat
+          }),
+          { calories: 0, protein: 0, carbs: 0, fat: 0 }
+        );
+      }, [todaysMeals]);
+
+      const todayEx = state.exerciseLogs[todayISO] || { completed: false, burnKcal: 0 };
+      const last7Days = useMemo(() => getPastDaysISO(7), []);
+      const completedThisWeek = last7Days.filter((d) => state.exerciseLogs[d.iso]?.completed).length;
+
+      const effectiveBudget = metrics.targetCalories + (todayEx.completed ? Math.round(todayEx.burnKcal * 0.5) : 0);
+      const remainingCalories = effectiveBudget - consumedToday.calories;
+      const caloriePct = Math.min(100, Math.round((consumedToday.calories / Math.max(1, effectiveBudget)) * 100));
+
+      const filteredFoods = useMemo(() => {
+        return state.foodDb.filter((f) => {
+          const matchesSearch =
+            !foodSearch.trim() ||
+            f.name.toLowerCase().includes(foodSearch.toLowerCase()) ||
+            f.cuisine.toLowerCase().includes(foodSearch.toLowerCase());
+          const matchesCuisine =
+            cuisineFilter === "All" ||
+            f.cuisine.toLowerCase().includes(cuisineFilter.toLowerCase()) ||
+            f.sourceType.toLowerCase().includes(cuisineFilter.toLowerCase());
+          return matchesSearch && matchesCuisine;
+        });
+      }, [state.foodDb, foodSearch, cuisineFilter]);
+
+      const updateProfile = (patch) => {
+        setState((prev) => ({ ...prev, profile: { ...prev.profile, ...patch } }));
+      };
+
+      const handlePhotoPick = async (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        setAiError("");
+        try {
+          const resized = await resizeImageToBase64(file);
+          setUploadedImage(resized);
+        } catch (err) {
+          setAiError("Could not load photo.");
+        }
+      };
+
+      const runOptionalFreeAI = async () => {
+        if (!uploadedImage) return;
+        const { provider, geminiKey, geminiModel, openrouterKey } = state.apiSettings;
+        if (provider === "offline") return;
+
+        const prompt = `You are a Singapore nutritionist. Analyze the meal photo for 1 standard portion (SG hawker, Chinese, Korean, Japanese, Western, store-bought, or home-cooked). Account for cooking oil, gravy, coconut milk, and rice/noodle volume.
+Return ONLY valid JSON: {"name":"Dish","cuisine":"Cuisine","sourceType":"Hawker/Home-cooked/Restaurant/Store-bought","calories":500,"protein":25,"carbs":55,"fat":18,"notes":"Short note"}`;
+
+        setAnalyzing(true);
+        setAiError("");
+        try {
+          let rawText = "";
+          if (provider === "gemini") {
+            if (!geminiKey.trim()) throw new Error("Paste your free Google AI Studio key in Setup first.");
+            const res = await fetch(
+              `https://generativelanguage.googleapis.com/v1beta/models/${geminiModel || "gemini-3.8-flash"}:generateContent`,
+              {
+                method: "POST",
+                headers: { "Content-Type": "application/json", "x-goog-api-key": geminiKey.trim() },
+                body: JSON.stringify({
+                  contents: [{ parts: [{ text: prompt }, { inline_data: { mime_type: uploadedImage.mimeType, data: uploadedImage.base64Data } }] }],
+                  generationConfig: { temperature: 0.2, responseMimeType: "application/json" }
+                })
+              }
+            );
+            const data = await res.json();
+            if (!res.ok) throw new Error(data.error?.message || "Gemini API error");
+            rawText = data.candidates?.[0]?.content?.parts?.[0]?.text || "";
+          } else if (provider === "openrouter") {
+            if (!openrouterKey.trim()) throw new Error("Paste your free OpenRouter key in Setup first.");
+            const res = await fetch("https://openrouter.ai/api/v1/chat/completions", {
+              method: "POST",
+              headers: { "Content-Type": "application/json", Authorization: `Bearer ${openrouterKey.trim()}` },
+              body: JSON.stringify({
+                model: "openrouter/free",
+                messages: [{ role: "user", content: [{ type: "text", text: prompt }, { type: "image_url", image_url: { url: uploadedImage.dataUrl } }] }]
+              })
+            });
+            const data = await res.json();
+            if (!res.ok) throw new Error(data.error?.message || "OpenRouter error");
+            rawText = data.choices?.[0]?.message?.content || "";
+          }
+          const parsed = JSON.parse(rawText.replace(/```json|```/gi, "").trim());
+          setDraftMeal({
+            name: parsed.name || "Detected Meal",
+            cuisine: parsed.cuisine || "Mixed",
+            sourceType: parsed.sourceType || "Meal",
+            calories: Number(parsed.calories) || 450,
+            protein: Number(parsed.protein) || 20,
+            carbs: Number(parsed.carbs) || 50,
+            fat: Number(parsed.fat) || 15,
+            notes: parsed.notes || "AI estimate for 1 portion."
+          });
+          setPortionSlider(1.0);
+        } catch (err) {
+          setAiError(`${err.message} — You can still pick the dish manually below for $0!`);
+        } finally {
+          setAnalyzing(false);
+        }
+      };
+
+      const logDraftMeal = () => {
+        if (!draftMeal) return;
+        const entry = {
+          id: Date.now().toString(),
+          date: todayISO,
+          time: new Date().toLocaleTimeString("en-SG", { hour: "2-digit", minute: "2-digit" }),
+          name: draftMeal.name,
+          cuisine: draftMeal.cuisine,
+          sourceType: draftMeal.sourceType,
+          portionMultiplier: portionSlider,
+          calories: Math.round(draftMeal.calories * portionSlider),
+          protein: Math.round(draftMeal.protein * portionSlider),
+          carbs: Math.round(draftMeal.carbs * portionSlider),
+          fat: Math.round(draftMeal.fat * portionSlider),
+          imagePreview: uploadedImage?.dataUrl || null
+        };
+        setState((prev) => ({ ...prev, mealLogs: [entry, ...prev.mealLogs] }));
+        setDraftMeal(null);
+        setUploadedImage(null);
+        setPortionSlider(1.0);
+      };
+
+      const saveCustomMealToDraft = (e) => {
+        e.preventDefault();
+        if (!customDish.name.trim()) return;
+        const dishObj = {
+          id: "custom_" + Date.now(),
+          name: customDish.name.trim(),
+          cuisine: customDish.cuisine,
+          sourceType: customDish.sourceType,
+          calories: Number(customDish.calories) || 0,
+          protein: Number(customDish.protein) || 0,
+          carbs: Number(customDish.carbs) || 0,
+          fat: Number(customDish.fat) || 0,
+          notes: "Custom / Home-cooked meal entry"
+        };
+        if (customDish.saveToDb) {
+          setState((prev) => ({ ...prev, foodDb: [dishObj, ...prev.foodDb] }));
+        }
+        setDraftMeal(dishObj);
+        setPortionSlider(1.0);
+        setShowCustomForm(false);
+      };
+
+      const handleCsvImport = (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const lines = ev.target.result.split(/\r?\n/).filter((l) => l.trim());
+          if (lines.length < 2) {
+            setCsvMsg("CSV appears empty.");
+            return;
+          }
+          const imported = [];
+          for (let i = 1; i < lines.length; i++) {
+            const cols = lines[i].split(",").map((c) => c.replace(/^"|"$/g, "").trim());
+            if (!cols[0] || isNaN(Number(cols[3]))) continue;
+            imported.push({
+              id: `hpb_${Date.now()}_${i}`,
+              name: cols[0],
+              cuisine: cols[1] || "HPB SG FoodID",
+              sourceType: cols[2] || "SG FoodID",
+              calories: Math.round(Number(cols[3])),
+              protein: Math.round(Number(cols[4]) || 0),
+              carbs: Math.round(Number(cols[5]) || 0),
+              fat: Math.round(Number(cols[6]) || 0),
+              notes: cols[7] || "Imported from HPB SG FoodID CSV"
+            });
+          }
+          if (imported.length === 0) {
+            setCsvMsg("No valid rows found.");
+            return;
+          }
+          setState((prev) => ({ ...prev, foodDb: [...imported, ...prev.foodDb] }));
+          setCsvMsg(`✅ Imported ${imported.length} dishes!`);
+        };
+        reader.readAsText(file);
+      };
+
+      const downloadSampleCsv = () => {
+        const sample = [
+          "name,cuisine,sourceType,calories,protein,carbs,fat,notes",
+          "Prawn Noodle Soup (Clear),Chinese,Hawker,395,22,52,10,HPB SG FoodID style entry",
+          "Popiah (1 Roll),Singaporean,Hawker,190,6,26,7,Light snack portion",
+          "Tteokbokki (1 Serving),Korean,Street/Store,480,10,96,6,Sweet spicy rice cakes"
+        ].join("\n");
+        const blob = new Blob([sample], { type: "text/csv" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "sg_foodid_template.csv";
+        a.click();
+      };
+
+      const logWeightEntry = (e) => {
+        e.preventDefault();
+        const w = Number(weightInputKg);
+        if (!w || w < 30 || w > 250) return;
+        setState((prev) => {
+          const filtered = prev.weightLogs.filter((l) => l.date !== weightInputDate);
+          const nextLogs = [...filtered, { date: weightInputDate, weightKg: w }].sort((a, b) => a.date.localeCompare(b.date));
+          const latest = nextLogs[nextLogs.length - 1];
+          return {
+            ...prev,
+            weightLogs: nextLogs,
+            profile: { ...prev.profile, currentWeightKg: latest.weightKg }
+          };
+        });
+      };
+
+      const toggleTodayExercise = (workout) => {
+        const current = state.exerciseLogs[todayISO]?.completed;
+        const w = workout || selectedWorkout;
+        const burn = Math.round(((w.met * 3.5 * (Number(state.profile.currentWeightKg) || 70)) / 200) * w.durationMin);
+        setState((prev) => ({
+          ...prev,
+          exerciseLogs: {
+            ...prev.exerciseLogs,
+            [todayISO]: current
+              ? { completed: false, workoutId: null, burnKcal: 0 }
+              : { completed: true, workoutId: w.id, title: w.title, burnKcal: burn }
+          }
+        }));
+      };
+
+      const formatSec = (s) => `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
+
+      // ================= ONBOARDING / SETUP TAB =================
+      if (!state.profile.onboarded || activeTab === "onboarding") {
+        return (
+          <div className="min-h-screen bg-slate-100 pb-24 pt-4 px-3">
+            <div className="max-w-xl mx-auto bg-white rounded-2xl shadow-sm border border-slate-200 p-5">
+              <div className="flex justify-between items-start mb-4">
+                <div>
+                  <span className="px-2.5 py-0.5 text-[11px] font-bold bg-teal-100 text-teal-800 rounded-full">
+                    📱 SG FitTrack • Handphone App
+                  </span>
+                  <h1 className="text-xl font-bold text-slate-900 mt-1.5">Your Body & Goal Setup</h1>
+                  <p className="text-xs text-slate-500">All measurements in metrics (cm, kg, weeks).</p>
+                </div>
+                {state.profile.onboarded && (
+                  <button onClick={() => setActiveTab("meals")} className="text-xs font-bold text-teal-700">Done ✕</button>
+                )}
+              </div>
+
+              <div className="grid grid-cols-2 gap-3 text-sm">
+                <div>
+                  <label className="block text-[11px] font-semibold text-slate-600 mb-1">Age</label>
+                  <NumberInput allowDecimal={false} value={state.profile.age} onChange={(val) => updateProfile({ age: val })} className="w-full border border-slate-300 rounded-xl px-3 py-2" />
+                </div>
+                <div>
+                  <label className="block text-[11px] font-semibold text-slate-600 mb-1">Sex (BMR)</label>
+                  <select value={state.profile.sex} onChange={(e) => updateProfile({ sex: e.target.value })} className="w-full border border-slate-300 rounded-xl px-3 py-2">
+                    <option value="female">Female</option>
+                    <option value="male">Male</option>
+                  </select>
+                </div>
+                <div>
+                  <label className="block text-[11px] font-semibold text-slate-600 mb-1">Height (cm)</label>
+                  <NumberInput value={state.profile.heightCm} onChange={(val) => updateProfile({ heightCm: val })} className="w-full border border-slate-300 rounded-xl px-3 py-2" />
+                </div>
+                <div>
+                  <label className="block text-[11px] font-semibold text-slate-600 mb-1">Current Weight (kg)</label>
+                  <NumberInput value={state.profile.currentWeightKg} onChange={(val) => updateProfile({ currentWeightKg: val })} className="w-full border border-slate-300 rounded-xl px-3 py-2" />
+                </div>
+                <div>
+                  <label className="block text-[11px] font-semibold text-slate-600 mb-1">Ideal Weight (kg)</label>
+                  <NumberInput value={state.profile.idealWeightKg} onChange={(val) => updateProfile({ idealWeightKg: val })} className="w-full border border-slate-300 rounded-xl px-3 py-2" />
+                </div>
+                <div>
+                  <label className="block text-[11px] font-semibold text-slate-600 mb-1">Timeframe (weeks)</label>
+                  <NumberInput allowDecimal={false} value={state.profile.timeframeWeeks} onChange={(val) => updateProfile({ timeframeWeeks: val })} className="w-full border border-slate-300 rounded-xl px-3 py-2" />
+                </div>
+              </div>
+
+              <div className="mt-3">
+                <label className="block text-[11px] font-semibold text-slate-600 mb-1">Knee Pain / Injury Protection</label>
+                <select value={state.profile.kneePainLevel} onChange={(e) => updateProfile({ kneePainLevel: e.target.value })} className="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm">
+                  <option value="mild">Mild Ache (Low-Impact Home Exercises)</option>
+                  <option value="moderate">Moderate Pain (Seated + Upper Body Focus)</option>
+                  <option value="severe">Active Injury (Zero Knee Load Only)</option>
+                </select>
+              </div>
+
+              <div className="mt-4 p-3.5 bg-slate-50 rounded-xl border border-slate-200">
+                <div className="flex justify-between text-xs font-bold text-slate-800 mb-1">
+                  <span>Home Workouts / Week</span>
+                  <span className="text-teal-700">{state.profile.workoutsPerWeek} days/wk</span>
+                </div>
+                <input type="range" min="1" max="7" value={state.profile.workoutsPerWeek} onChange={(e) => updateProfile({ workoutsPerWeek: Number(e.target.value) })} className="w-full" />
+              </div>
+
+              <div className="mt-4 p-4 bg-teal-900 text-white rounded-xl grid grid-cols-3 gap-2 text-center">
+                <div><div className="text-[10px] text-teal-200">BMI</div><div className="text-lg font-bold">{metrics.bmi}</div></div>
+                <div><div className="text-[10px] text-teal-200">Daily Budget</div><div className="text-lg font-bold text-amber-300">{metrics.targetCalories} kcal</div></div>
+                <div><div className="text-[10px] text-teal-200">Est. Time</div><div className="text-lg font-bold">{metrics.projectedWeeks} wks</div></div>
+              </div>
+
+              {metrics.isTooAggressive && (
+                <div className="mt-3 p-3 bg-amber-50 border border-amber-300 rounded-xl text-xs text-amber-900">
+                  <strong>⚠️ Safety Cap:</strong> Calories floored at {metrics.targetCalories} kcal/day (recommended: <strong>{metrics.recommendedWeeks} weeks</strong>).
+                  <button onClick={() => updateProfile({ timeframeWeeks: metrics.recommendedWeeks })} className="block mt-1.5 px-2.5 py-1 bg-amber-600 text-white rounded-lg font-bold">
+                    Use Recommended {metrics.recommendedWeeks} Weeks
+                  </button>
+                </div>
+              )}
+
+              <div className="mt-5 pt-4 border-t border-slate-200">
+                <h2 className="text-sm font-bold text-slate-900 mb-1">Photo Meal Recognition Mode</h2>
+                <select
+                  value={state.apiSettings.provider}
+                  onChange={(e) => setState((prev) => ({ ...prev, apiSettings: { ...prev.apiSettings, provider: e.target.value } }))}
+                  className="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs font-semibold"
+                >
+                  <option value="offline">Offline Photo Diary + SG FoodID Lookup ($0, No Key Needed)</option>
+                  <option value="gemini">Google AI Studio Free Tier ($0, No Card — Optional Key)</option>
+                  <option value="openrouter">OpenRouter Free Vision ($0, No Card — Optional Key)</option>
+                </select>
+                {state.apiSettings.provider === "gemini" && (
+                  <input type="password" placeholder="Paste free Google AI Studio key (AIza...)" value={state.apiSettings.geminiKey} onChange={(e) => setState((prev) => ({ ...prev, apiSettings: { ...prev.apiSettings, geminiKey: e.target.value } }))} className="mt-2 w-full border border-slate-300 rounded-xl px-3 py-2 text-xs" />
+                )}
+                {state.apiSettings.provider === "openrouter" && (
+                  <input type="password" placeholder="Paste free OpenRouter key (sk-or-...)" value={state.apiSettings.openrouterKey} onChange={(e) => setState((prev) => ({ ...prev, apiSettings: { ...prev.apiSettings, openrouterKey: e.target.value } }))} className="mt-2 w-full border border-slate-300 rounded-xl px-3 py-2 text-xs" />
+                )}
+              </div>
+
+              <div className="mt-4 flex gap-2">
+                <button
+                  onClick={() => {
+                    const safeW = Number(state.profile.currentWeightKg) || 70;
+                    setState((prev) => {
+                      const safeProfile = {
+                        ...prev.profile,
+                        age: Number(prev.profile.age) || 32,
+                        heightCm: Number(prev.profile.heightCm) || 165,
+                        currentWeightKg: safeW,
+                        idealWeightKg: Number(prev.profile.idealWeightKg) || 60,
+                        timeframeWeeks: Math.max(1, Number(prev.profile.timeframeWeeks) || 20),
+                        onboarded: true
+                      };
+                      const hasTodayWeight = prev.weightLogs.some((l) => l.date === todayISO);
+                      const wLogs = hasTodayWeight ? prev.weightLogs : [...prev.weightLogs, { date: todayISO, weightKg: safeW }];
+                      return { ...prev, weightLogs: wLogs, profile: safeProfile };
+                    });
+                    setWeightInputKg(safeW);
+                    setActiveTab("meals");
+                  }}
+                  className="flex-1 py-3 bg-teal-600 hover:bg-teal-700 text-white font-bold rounded-xl text-sm shadow"
+                >
+                  Save & Open App
+                </button>
+                <button onClick={() => setShowInstallModal(true)} className="px-3 py-3 bg-slate-100 text-slate-700 font-bold rounded-xl text-xs">
+                  📲 Make Phone App
+                </button>
+              </div>
+            </div>
+          </div>
+        );
+      }
+
+      const estimatedWorkoutBurn = Math.round(
+        ((selectedWorkout.met * 3.5 * (Number(state.profile.currentWeightKg) || 70)) / 200) * selectedWorkout.durationMin
+      );
+      const currentInterval = selectedWorkout.intervals[activeIntervalIdx] || selectedWorkout.intervals[0];
+      const aiPromptText = `8-second instructional fitness video of a person safely performing "${currentInterval.name}" at home in a bright living room, seated/knee-safe form, clear side-front camera angle, steady smooth pace.`;
+      const savedClipUrl = state.customVideoClips?.[selectedWorkout.id] || "";
+
+      const historyList = getPastDaysISO(historyDays).reverse().map((d) => {
+        const dayMeals = state.mealLogs.filter((m) => m.date === d.iso);
+        const kcal = dayMeals.reduce((s, m) => s + m.calories, 0);
+        const ex = state.exerciseLogs[d.iso];
+        return { ...d, mealsCount: dayMeals.length, kcal, exDone: Boolean(ex?.completed), exBurn: ex?.burnKcal || 0 };
+      });
+
+      return (
+        <div className="min-h-screen pb-24">
+          <header className="bg-teal-800 text-white px-4 py-3 sticky top-0 z-30 shadow-sm">
+            <div className="max-w-2xl mx-auto flex items-center justify-between">
+              <div>
+                <h1 className="font-bold text-base leading-tight">SG FitTrack</h1>
+                <p className="text-[11px] text-teal-200">{state.profile.currentWeightKg}kg → {state.profile.idealWeightKg}kg • Knee-Safe</p>
+              </div>
+              <div className="flex gap-1.5">
+                <button onClick={() => setShowHpbModal(true)} className="px-2.5 py-1 bg-teal-700 rounded-lg text-[11px] font-semibold">📚 SG FoodID ({state.foodDb.length})</button>
+                <button onClick={() => setShowInstallModal(true)} className="px-2.5 py-1 bg-teal-700 rounded-lg text-[11px] font-semibold">📲 Phone App</button>
+              </div>
+            </div>
+          </header>
+
+          <div className="max-w-2xl mx-auto px-3 mt-3">
+            <div className="bg-white rounded-2xl p-3.5 shadow-sm border border-slate-200">
+              <div className="flex justify-between items-baseline">
+                <div>
+                  <span className="text-[11px] font-semibold text-slate-400 uppercase">Today’s Remaining</span>
+                  <div className={`text-xl font-extrabold ${remainingCalories >= 0 ? "text-teal-700" : "text-rose-600"}`}>
+                    {remainingCalories >= 0 ? `${remainingCalories} kcal left` : `${Math.abs(remainingCalories)} kcal over`}
+                  </div>
+                </div>
+                <div className="text-right text-[11px] text-slate-500">
+                  <div>{consumedToday.calories} / {effectiveBudget} kcal</div>
+                  <div className="text-emerald-700 font-semibold">
+                    {todayEx.completed ? `✅ Workout +${todayEx.burnKcal} kcal` : `🏋️ ${completedThisWeek}/${state.profile.workoutsPerWeek} wkly workouts`}
+                  </div>
+                </div>
+              </div>
+              <div className="w-full bg-slate-100 h-2 rounded-full mt-2 overflow-hidden">
+                <div className={`h-full transition-all ${remainingCalories >= 0 ? "bg-teal-600" : "bg-rose-500"}`} style={{ width: `${caloriePct}%` }} />
+              </div>
+              <div className="flex justify-between text-[11px] text-slate-500 mt-1.5">
+                <span>P: <strong>{consumedToday.protein}</strong>/{metrics.proteinTarget}g</span>
+                <span>C: <strong>{consumedToday.carbs}</strong>/{metrics.carbsTarget}g</span>
+                <span>F: <strong>{consumedToday.fat}</strong>/{metrics.fatTarget}g</span>
+              </div>
+            </div>
+          </div>
+
+          <main className="max-w-2xl mx-auto px-3 mt-3 space-y-4">
+            {/* ================= TAB 1: MEALS ================= */}
+            {activeTab === "meals" && (
+              <>
+                <div className="bg-white rounded-2xl p-4 shadow-sm border border-slate-200">
+                  <div className="flex justify-between items-center mb-2">
+                    <h2 className="font-bold text-slate-900 text-sm">1. Snap or Upload Meal Photo</h2>
+                    <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">
+                      {state.apiSettings.provider === "offline" ? "Offline Mode ($0)" : "Free Cloud AI Active"}
+                    </span>
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-2">
+                    <label className="flex items-center justify-center gap-1.5 py-2.5 bg-teal-600 text-white rounded-xl text-xs font-bold cursor-pointer active:scale-95 transition">
+                      <input type="file" accept="image/*" capture="environment" onChange={handlePhotoPick} className="hidden" />
+                      📷 Take Photo
+                    </label>
+                    <label className="flex items-center justify-center gap-1.5 py-2.5 bg-teal-50 text-teal-800 border border-teal-200 rounded-xl text-xs font-bold cursor-pointer active:scale-95 transition">
+                      <input type="file" accept="image/*" onChange={handlePhotoPick} className="hidden" />
+                      🖼️ Upload Photo
+                    </label>
+                  </div>
+
+                  {uploadedImage && (
+                    <div className="mt-3 text-center">
+                      <img src={uploadedImage.dataUrl} alt="Meal" className="max-h-48 mx-auto rounded-xl object-cover shadow-sm" />
+                      <div className="mt-2 flex justify-center gap-2">
+                        {state.apiSettings.provider !== "offline" && (
+                          <button onClick={runOptionalFreeAI} disabled={analyzing} className="px-3 py-1.5 bg-amber-500 text-white rounded-lg text-xs font-bold">
+                            {analyzing ? "Scanning..." : "✨ Auto-Estimate with Free AI"}
+                          </button>
+                        )}
+                        <button onClick={() => setUploadedImage(null)} className="px-3 py-1.5 bg-slate-100 text-slate-600 rounded-lg text-xs">Remove Photo</button>
+                      </div>
+                    </div>
+                  )}
+
+                  {aiError && <div className="mt-2 p-2.5 bg-rose-50 text-rose-800 text-xs rounded-lg">{aiError}</div>}
+
+                  <div className="mt-4 pt-3 border-t border-slate-100">
+                    <div className="flex justify-between items-center mb-2">
+                      <h3 className="font-bold text-slate-900 text-sm">2. Match Dish (SG & Multi-Cuisine Database)</h3>
+                      <button onClick={() => setShowCustomForm((v) => !v)} className="text-xs font-bold text-teal-700">
+                        {showCustomForm ? "Close" : "+ Custom / Home Meal"}
+                      </button>
+                    </div>
+
+                    {showCustomForm && (
+                      <form onSubmit={saveCustomMealToDraft} className="mb-3 p-3 bg-slate-50 rounded-xl border border-slate-200 space-y-2 text-xs">
+                        <input required placeholder="Dish name (e.g. Mom's Braised Pork)" value={customDish.name} onChange={(e) => setCustomDish({ ...customDish, name: e.target.value })} className="w-full border border-slate-300 rounded-lg px-2.5 py-1.5" />
+                        <div className="grid grid-cols-2 gap-2">
+                          <input placeholder="Cuisine" value={customDish.cuisine} onChange={(e) => setCustomDish({ ...customDish, cuisine: e.target.value })} className="border border-slate-300 rounded-lg px-2.5 py-1.5" />
+                          <select value={customDish.sourceType} onChange={(e) => setCustomDish({ ...customDish, sourceType: e.target.value })} className="border border-slate-300 rounded-lg px-2.5 py-1.5">
+                            <option value="Home-cooked">Home-cooked</option>
+                            <option value="Hawker">Hawker</option>
+                            <option value="Store-bought">Store-bought</option>
+                            <option value="Restaurant">Restaurant</option>
+                          </select>
+                        </div>
+                        <div className="grid grid-cols-4 gap-1.5">
+                          <div><label className="text-[10px] text-slate-500">kcal</label><NumberInput allowDecimal={false} value={customDish.calories} onChange={(val) => setCustomDish({ ...customDish, calories: val })} className="w-full border rounded px-2 py-1 bg-white" /></div>
+                          <div><label className="text-[10px] text-slate-500">Prot(g)</label><NumberInput allowDecimal={false} value={customDish.protein} onChange={(val) => setCustomDish({ ...customDish, protein: val })} className="w-full border rounded px-2 py-1 bg-white" /></div>
+                          <div><label className="text-[10px] text-slate-500">Carb(g)</label><NumberInput allowDecimal={false} value={customDish.carbs} onChange={(val) => setCustomDish({ ...customDish, carbs: val })} className="w-full border rounded px-2 py-1 bg-white" /></div>
+                          <div><label className="text-[10px] text-slate-500">Fat(g)</label><NumberInput allowDecimal={false} value={customDish.fat} onChange={(val) => setCustomDish({ ...customDish, fat: val })} className="w-full border rounded px-2 py-1 bg-white" /></div>
+                        </div>
+                        <label className="flex items-center gap-1.5 text-[11px] text-slate-700">
+                          <input type="checkbox" checked={customDish.saveToDb} onChange={(e) => setCustomDish({ ...customDish, saveToDb: e.target.checked })} />
+                          Save to my offline database for future photos
+                        </label>
+                        <button type="submit" className="w-full py-2 bg-teal-600 text-white font-bold rounded-lg">Use This Meal</button>
+                      </form>
+                    )}
+
+                    <input type="text" placeholder="Search e.g. chicken rice, kimchi, salmon, cai fan..." value={foodSearch} onChange={(e) => setFoodSearch(e.target.value)} className="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs mb-2" />
+
+                    <div className="flex gap-1.5 overflow-x-auto pb-1.5">
+                      {["All", "Hawker", "Chinese", "Korean", "Japanese", "Home-cooked", "Store-bought"].map((c) => (
+                        <button key={c} onClick={() => setCuisineFilter(c)} className={`px-2.5 py-1 rounded-full text-[11px] font-semibold shrink-0 ${cuisineFilter === c ? "bg-teal-700 text-white" : "bg-slate-100 text-slate-600"}`}>{c}</button>
+                      ))}
+                    </div>
+
+                    <div className="max-h-48 overflow-y-auto mt-2 space-y-1.5 pr-1">
+                      {filteredFoods.map((f) => (
+                        <button key={f.id} onClick={() => { setDraftMeal(f); setPortionSlider(1.0); }} className="w-full text-left p-2.5 rounded-xl border border-slate-100 bg-slate-50 hover:bg-teal-50 flex justify-between items-center gap-2">
+                          <div className="min-w-0">
+                            <div className="text-xs font-bold text-slate-900 truncate">{f.name}</div>
+                            <div className="text-[10px] text-slate-500">{f.cuisine} • {f.sourceType}</div>
+                          </div>
+                          <span className="text-xs font-bold text-teal-700 shrink-0">{f.calories} kcal</span>
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+
+                {draftMeal && (
+                  <div className="bg-white rounded-2xl p-4 shadow-md border-2 border-teal-500">
+                    <div className="flex justify-between items-start gap-2">
+                      <div>
+                        <span className="text-[10px] font-bold px-2 py-0.5 bg-teal-100 text-teal-800 rounded">{draftMeal.cuisine} • {draftMeal.sourceType}</span>
+                        <h3 className="font-bold text-slate-900 text-base mt-1">{draftMeal.name}</h3>
+                      </div>
+                      <div className="text-right shrink-0">
+                        <div className="text-xl font-extrabold text-teal-700">{Math.round(draftMeal.calories * portionSlider)} kcal</div>
+                        <div className="text-[10px] text-slate-400">1.0x = {draftMeal.calories} kcal</div>
+                      </div>
+                    </div>
+                    {draftMeal.notes && <p className="text-[11px] text-slate-600 bg-slate-50 p-2 rounded-lg mt-2">💡 {draftMeal.notes}</p>}
+
+                    <div className="mt-3 p-3 bg-teal-50 rounded-xl border border-teal-100">
+                      <div className="flex justify-between text-xs font-bold text-teal-900 mb-1">
+                        <span>Portion Size Slider</span><span>{portionSlider.toFixed(2)}x</span>
+                      </div>
+                      <input type="range" min="0.25" max="2.5" step="0.25" value={portionSlider} onChange={(e) => setPortionSlider(Number(e.target.value))} className="w-full" />
+                      <div className="flex justify-between text-[10px] text-teal-800 mt-0.5">
+                        <span>0.25x</span><span>0.5x Half</span><span>1.0x Std</span><span>1.5x Large</span><span>2.5x</span>
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-3 gap-2 mt-3 text-center text-xs">
+                      <div className="bg-slate-50 p-1.5 rounded-lg">Prot: <strong>{Math.round(draftMeal.protein * portionSlider)}g</strong></div>
+                      <div className="bg-slate-50 p-1.5 rounded-lg">Carb: <strong>{Math.round(draftMeal.carbs * portionSlider)}g</strong></div>
+                      <div className="bg-slate-50 p-1.5 rounded-lg">Fat: <strong>{Math.round(draftMeal.fat * portionSlider)}g</strong></div>
+                    </div>
+
+                    <div className="mt-3 flex gap-2">
+                      <button onClick={logDraftMeal} className="flex-1 py-2.5 bg-teal-600 text-white font-bold rounded-xl text-sm">✅ Log Meal</button>
+                      <button onClick={() => setDraftMeal(null)} className="px-4 py-2.5 bg-slate-100 text-slate-700 font-semibold rounded-xl text-xs">Cancel</button>
+                    </div>
+                  </div>
+                )}
+
+                <div className="bg-white rounded-2xl p-4 shadow-sm border border-slate-200">
+                  <h3 className="font-bold text-sm text-slate-900 mb-2">Today’s Food Diary ({todaysMeals.length})</h3>
+                  {todaysMeals.length === 0 ? (
+                    <p className="text-xs text-slate-400 text-center py-4">No meals logged today yet.</p>
+                  ) : (
+                    <div className="space-y-2">
+                      {todaysMeals.map((m) => (
+                        <div key={m.id} className="flex items-center gap-2.5 p-2.5 bg-slate-50 rounded-xl border border-slate-100">
+                          {m.imagePreview && <img src={m.imagePreview} alt={m.name} className="w-12 h-12 rounded-lg object-cover shrink-0" />}
+                          <div className="flex-1 min-w-0">
+                            <div className="flex justify-between text-xs font-bold text-slate-900">
+                              <span className="truncate">{m.name}</span>
+                              <span className="text-teal-700 shrink-0 ml-2">{m.calories} kcal</span>
+                            </div>
+                            <div className="text-[10px] text-slate-500">{m.time} • {m.portionMultiplier}x • P:{m.protein}g C:{m.carbs}g F:{m.fat}g</div>
+                          </div>
+                          <button onClick={() => setState((p) => ({ ...p, mealLogs: p.mealLogs.filter((x) => x.id !== m.id) }))} className="text-slate-400 text-xs px-1">✕</button>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              </>
+            )}
+
+            {/* ================= TAB 2: PROGRESS ================= */}
+            {activeTab === "progress" && (
+              <>
+                <div className="bg-white rounded-2xl p-4 shadow-sm border border-slate-200">
+                  <div className="flex justify-between items-center mb-2">
+                    <h2 className="font-bold text-sm text-slate-900">📉 Weight Trend (kg)</h2>
+                    <span className="text-xs font-bold text-teal-700">
+                      To Goal: {Math.max(0, ((Number(state.profile.currentWeightKg) || 0) - (Number(state.profile.idealWeightKg) || 0))).toFixed(1)} kg
+                    </span>
+                  </div>
+                  <WeightTrendChart logs={state.weightLogs} idealWeight={state.profile.idealWeightKg} />
+                  <form onSubmit={logWeightEntry} className="mt-3 pt-3 border-t border-slate-100 flex gap-2 items-center">
+                    <input type="date" value={weightInputDate} onChange={(e) => setWeightInputDate(e.target.value)} className="border border-slate-300 rounded-xl px-2.5 py-2 text-xs" />
+                    <NumberInput value={weightInputKg} onChange={(val) => setWeightInputKg(val)} placeholder="kg" className="w-24 border border-slate-300 rounded-xl px-2.5 py-2 text-xs font-bold" />
+                    <button type="submit" className="flex-1 py-2 bg-teal-600 text-white rounded-xl text-xs font-bold">Log Weight</button>
+                  </form>
+                </div>
+
+                <div className="bg-white rounded-2xl p-4 shadow-sm border border-slate-200">
+                  <div className="flex justify-between items-center mb-2">
+                    <h2 className="font-bold text-sm text-slate-900">📅 Multi-Day Calorie History</h2>
+                    <div className="flex gap-1">
+                      {[7, 14, 30].map((d) => (
+                        <button key={d} onClick={() => setHistoryDays(d)} className={`px-2 py-0.5 rounded text-[11px] font-bold ${historyDays === d ? "bg-teal-700 text-white" : "bg-slate-100 text-slate-600"}`}>{d}d</button>
+                      ))}
+                    </div>
+                  </div>
+                  <CalorieHistoryChart mealLogs={state.mealLogs} daysCount={historyDays} budget={metrics.targetCalories} />
+                  <div className="mt-3 space-y-1.5 max-h-60 overflow-y-auto pr-1">
+                    {historyList.map((day) => (
+                      <div key={day.iso} className="flex items-center justify-between p-2.5 bg-slate-50 rounded-xl text-xs">
+                        <div>
+                          <div className="font-bold text-slate-800">{day.isToday ? "Today" : `${day.weekday}, ${day.shortLabel}`}</div>
+                          <div className="text-[10px] text-slate-500">{day.mealsCount} meals • {day.exDone ? `✅ Exercised (-${day.exBurn} kcal)` : "Rest / No exercise logged"}</div>
+                        </div>
+                        <div className={`font-bold ${day.kcal === 0 ? "text-slate-400" : day.kcal <= metrics.targetCalories ? "text-teal-700" : "text-rose-600"}`}>
+                          {day.kcal > 0 ? `${day.kcal} kcal` : "—"}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </>
+            )}
+
+            {/* ================= TAB 3: SG MEAL PLAN ================= */}
+            {activeTab === "plan" && (
+              <div className="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-3">
+                <h2 className="font-bold text-sm text-slate-900">🍜 Achievable SG & Asian Meal Plan (~{metrics.targetCalories} kcal/day)</h2>
+                <p className="text-xs text-slate-600">Balanced for Singapore hawker stalls, Korean/Japanese dining, and easy home cooking.</p>
+                {[
+                  { slot: "Breakfast (~25%)", cal: Math.round(metrics.targetCalories * 0.25), tip: "2 soft-boiled eggs + 1 slice kaya toast + Kopi O Kosong, OR overnight oats with soy milk." },
+                  { slot: "Lunch (~35%)", cal: Math.round(metrics.targetCalories * 0.35), tip: "Sliced fish bee hoon (clear soup, no milk), OR Yong Tau Foo (clear broth + half noodles), OR Korean Bibimbap (half rice, sauce on side)." },
+                  { slot: "Dinner (~30%)", cal: Math.round(metrics.targetCalories * 0.3), tip: "Home-cooked steamed fish/tofu + stir-fried leafy greens + 3/4 bowl brown rice, OR Japanese Grilled Saba set (half rice)." },
+                  { slot: "Snack (~10%)", cal: Math.round(metrics.targetCalories * 0.1), tip: "1 guava/apple, unsweetened soy milk, or 10–12 almonds." }
+                ].map((m, i) => (
+                  <div key={i} className="p-3 bg-slate-50 rounded-xl border border-slate-200">
+                    <div className="flex justify-between font-bold text-xs text-slate-900 mb-1"><span>{m.slot}</span><span className="text-teal-700">~{m.cal} kcal</span></div>
+                    <p className="text-xs text-slate-600">{m.tip}</p>
+                  </div>
+                ))}
+              </div>
+            )}
+
+            {/* ================= TAB 4: HOME MICRO-WORKOUTS & 3-MODE VIDEO COACH ================= */}
+            {activeTab === "exercise" && (
+              <>
+                <div className="bg-amber-50 border border-amber-300 rounded-2xl p-3 text-xs text-amber-950">
+                  <strong>🦵 Knee-Safe Home Workouts:</strong> Zero jumping, running, or deep knee bends. Designed for <strong>5–20 min pockets of time</strong> at home.
+                </div>
+
+                <div className="bg-white rounded-2xl p-4 shadow-sm border border-slate-200">
+                  <div className="flex justify-between items-center text-xs font-bold text-slate-900 mb-1">
+                    <span>Weekly Exercise Target</span>
+                    <span className="px-2.5 py-0.5 bg-teal-700 text-white rounded-full">{state.profile.workoutsPerWeek}x / week</span>
+                  </div>
+                  <input type="range" min="1" max="7" value={state.profile.workoutsPerWeek} onChange={(e) => updateProfile({ workoutsPerWeek: Number(e.target.value) })} className="w-full" />
+
+                  <div className="grid grid-cols-7 gap-1 mt-3 text-center">
+                    {last7Days.map((d) => {
+                      const done = state.exerciseLogs[d.iso]?.completed;
+                      return (
+                        <div key={d.iso} className={`py-1.5 rounded-lg border text-[10px] ${done ? "bg-emerald-600 text-white border-emerald-600 font-bold" : d.isToday ? "bg-teal-50 border-teal-400 font-bold" : "bg-slate-50 border-slate-200 text-slate-400"}`}>
+                          <div>{d.weekday}</div>
+                          <div>{done ? "✓" : "—"}</div>
+                        </div>
+                      );
+                    })}
+                  </div>
+
+                  <button
+                    onClick={() => toggleTodayExercise(selectedWorkout)}
+                    className={`mt-3 w-full py-2.5 rounded-xl font-bold text-xs transition ${
+                      todayEx.completed ? "bg-emerald-100 text-emerald-900 border border-emerald-300" : "bg-teal-600 text-white shadow"
+                    }`}
+                  >
+                    {todayEx.completed ? `✅ Logged Today (+${todayEx.burnKcal} kcal) — Tap to Undo` : `Log "${selectedWorkout.title}" Done (+${estimatedWorkoutBurn} kcal)`}
+                  </button>
+                </div>
+
+                <div className="flex gap-1.5 overflow-x-auto pb-1">
+                  {[
+                    { id: "all", label: "All Home Routines" },
+                    { id: "bands", label: "🎗️ Exercise Bands" },
+                    { id: "weights", label: "🏋️ Light Weights" },
+                    { id: "calisthenics", label: "🤸 Calisthenics" }
+                  ].map((f) => (
+                    <button key={f.id} onClick={() => setEquipFilter(f.id)} className={`px-3 py-1.5 rounded-full text-xs font-semibold shrink-0 ${equipFilter === f.id ? "bg-teal-700 text-white" : "bg-white border border-slate-200 text-slate-700"}`}>
+                      {f.label}
+                    </button>
+                  ))}
+                </div>
+
+                <div className="space-y-2">
+                  {WORKOUT_LIBRARY.filter((w) => equipFilter === "all" || w.category === equipFilter).map((w) => (
+                    <button key={w.id} onClick={() => setSelectedWorkoutId(w.id)} className={`w-full text-left p-3.5 rounded-2xl border transition ${selectedWorkoutId === w.id ? "bg-teal-50 border-teal-600 shadow-sm" : "bg-white border-slate-200"}`}>
+                      <div className="flex justify-between items-start gap-2">
+                        <div className="font-bold text-xs text-slate-900">{w.title}</div>
+                        <span className="text-[10px] font-bold px-2 py-0.5 bg-teal-100 text-teal-800 rounded-full shrink-0">{w.pocketLabel}</span>
+                      </div>
+                      <div className="text-[11px] text-slate-500 mt-0.5">Equipment: {w.equipment}</div>
+                    </button>
+                  ))}
+                </div>
+
+                {/* 3-Mode Exercise Video & Timer Player */}
+                <div className="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-3">
+                  <div>
+                    <h3 className="font-bold text-sm text-slate-900">{selectedWorkout.title}</h3>
+                    <p className="text-[11px] text-slate-500">{selectedWorkout.equipment} • Est. Burn: <strong>~{estimatedWorkoutBurn} kcal</strong></p>
+                  </div>
+
+                  {/* Mode Switcher */}
+                  <div className="grid grid-cols-3 gap-1 bg-slate-100 p-1 rounded-xl text-[11px] font-bold">
+                    <button onClick={() => setVideoMode("animated")} className={`py-1.5 rounded-lg transition ${videoMode === "animated" ? "bg-white text-teal-800 shadow-sm" : "text-slate-500"}`}>
+                      🤖 Animated Coach
+                    </button>
+                    <button onClick={() => setVideoMode("youtube")} className={`py-1.5 rounded-lg transition ${videoMode === "youtube" ? "bg-white text-rose-700 shadow-sm" : "text-slate-500"}`}>
+                      ▶️ YouTube Video
+                    </button>
+                    <button onClick={() => setVideoMode("ai_clip")} className={`py-1.5 rounded-lg transition ${videoMode === "ai_clip" ? "bg-white text-amber-700 shadow-sm" : "text-slate-500"}`}>
+                      ✨ AI / Custom Clip
+                    </button>
+                  </div>
+
+                  {/* Mode 1: Built-in Animated Motion Coach */}
+                  {videoMode === "animated" && (
+                    <AnimatedExerciseCoach
+                      animType={currentInterval.anim}
+                      label={currentInterval.name}
+                      isPlaying={timerRunning}
+                    />
+                  )}
+
+                  {/* Mode 2: YouTube Video */}
+                  {videoMode === "youtube" && (
+                    selectedWorkout.youtubeId ? (
+                      <div>
+                        <div className="aspect-video w-full rounded-xl overflow-hidden bg-slate-900">
+                          <iframe className="w-full h-full" src={`https://www.youtube.com/embed/${selectedWorkout.youtubeId}`} title={selectedWorkout.title} allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowFullScreen></iframe>
+                        </div>
+                        <a href={`https://www.youtube.com/watch?v=${selectedWorkout.youtubeId}`} target="_blank" rel="noreferrer" className="block text-center mt-2 py-2 bg-rose-50 text-rose-700 font-bold rounded-xl text-xs">
+                          ▶ Open Video in YouTube App
+                        </a>
+                      </div>
+                    ) : (
+                      <div className="p-4 bg-rose-50 border border-rose-200 rounded-xl text-center space-y-2">
+                        <p className="text-xs text-rose-900">This 5–7 min pocket routine uses our built-in Animated Coach by default, or you can open matching YouTube routines below:</p>
+                        <a href={`https://www.youtube.com/results?search_query=${selectedWorkout.youtubeSearch}`} target="_blank" rel="noreferrer" className="inline-block px-4 py-2 bg-rose-600 text-white font-bold rounded-xl text-xs">
+                          ▶ Search Routine on YouTube
+                        </a>
+                      </div>
+                    )
+                  )}
+
+                  {/* Mode 3: Optional Cloud AI / Custom MP4 Video Clip */}
+                  {videoMode === "ai_clip" && (
+                    <div className="p-3 bg-amber-50 border border-amber-200 rounded-xl space-y-2 text-xs">
+                      <div className="font-bold text-amber-950">✨ AI Video Clip / Custom MP4 Loop</div>
+                      <p className="text-[11px] text-amber-900">
+                        Cloud AI video generators (like Google Gemini Omni Flash / Veo or Runway) require a paid tier and generate 5–15s demo loops. Copy this knee-safe prompt to generate a clip, then paste the MP4 URL below to loop it during your workout:
+                      </p>
+                      <div className="p-2 bg-white rounded-lg border border-amber-200 text-[11px] text-slate-700 italic">
+                        "{aiPromptText}"
+                      </div>
+                      <button
+                        onClick={() => {
+                          navigator.clipboard?.writeText(aiPromptText);
+                          setCopiedPrompt(true);
+                          setTimeout(() => setCopiedPrompt(false), 2000);
+                        }}
+                        className="px-3 py-1.5 bg-amber-600 text-white font-bold rounded-lg text-[11px]"
+                      >
+                        {copiedPrompt ? "✅ Prompt Copied!" : "📋 Copy AI Video Prompt"}
+                      </button>
+
+                      <div className="flex gap-1.5 pt-1">
+                        <input
+                          type="url"
+                          placeholder="Paste .mp4 video URL..."
+                          value={aiClipUrlInput || savedClipUrl}
+                          onChange={(e) => setAiClipUrlInput(e.target.value)}
+                          className="flex-1 border border-amber-300 rounded-lg px-2.5 py-1.5 bg-white text-xs"
+                        />
+                        <button
+                          onClick={() => {
+                            if (!aiClipUrlInput.trim()) return;
+                            setState((prev) => ({
+                              ...prev,
+                              customVideoClips: { ...prev.customVideoClips, [selectedWorkout.id]: aiClipUrlInput.trim() }
+                            }));
+                          }}
+                          className="px-3 py-1.5 bg-teal-700 text-white font-bold rounded-lg text-xs"
+                        >
+                          Save
+                        </button>
+                      </div>
+
+                      {savedClipUrl && (
+                        <video src={savedClipUrl} controls loop autoPlay muted playsInline className="w-full rounded-xl bg-black max-h-48 mt-2" />
+                      )}
+                    </div>
+                  )}
+
+                  {/* Interval Timer Controls */}
+                  <div className="p-3.5 bg-teal-900 text-white rounded-xl text-center">
+                    <div className="flex justify-between items-center text-[10px] text-teal-200 mb-1">
+                      <span>Step {activeIntervalIdx + 1} / {selectedWorkout.intervals.length}</span>
+                      <button onClick={() => setVoiceEnabled((v) => !v)} className="underline">
+                        {voiceEnabled ? "🔊 Voice Coach ON" : "🔇 Voice OFF"}
+                      </button>
+                    </div>
+                    <div className="text-sm font-bold text-amber-300">{currentInterval.name}</div>
+                    <div className="text-4xl font-mono font-extrabold my-1.5">{formatSec(intervalSecLeft)}</div>
+                    <div className="flex justify-center gap-2">
+                      <button
+                        onClick={() => {
+                          playBeep(660, 120);
+                          if (!timerRunning && voiceEnabled) speakCue(currentInterval.name);
+                          setTimerRunning((r) => !r);
+                        }}
+                        className="px-5 py-1.5 bg-amber-400 text-slate-950 font-bold rounded-lg text-xs"
+                      >
+                        {timerRunning ? "⏸ Pause" : "▶ Start"}
+                      </button>
+                      <button
+                        onClick={() => {
+                          setTimerRunning(false);
+                          setActiveIntervalIdx(0);
+                          setIntervalSecLeft(selectedWorkout.intervals[0].sec);
+                        }}
+                        className="px-3 py-1.5 bg-teal-700 text-white rounded-lg text-xs"
+                      >
+                        Reset
+                      </button>
+                    </div>
+                  </div>
+
+                  <div className="p-2.5 bg-amber-50 border border-amber-200 rounded-xl text-[11px] text-amber-900">
+                    <strong>🦵 Knee Note:</strong> {selectedWorkout.kneeNote}
+                  </div>
+                </div>
+              </>
+            )}
+          </main>
+
+          <nav className="fixed bottom-0 inset-x-0 bg-white border-t border-slate-200 z-40 safe-pb">
+            <div className="max-w-2xl mx-auto grid grid-cols-5 text-center">
+              {[
+                { id: "meals", icon: "📸", label: "Meals" },
+                { id: "progress", icon: "📊", label: "Progress" },
+                { id: "plan", icon: "🍜", label: "Plan" },
+                { id: "exercise", icon: "💪", label: "Move" },
+                { id: "onboarding", icon: "⚙️", label: "Setup" }
+              ].map((t) => (
+                <button key={t.id} onClick={() => setActiveTab(t.id)} className={`py-2 flex flex-col items-center justify-center ${activeTab === t.id ? "text-teal-700 font-bold" : "text-slate-400"}`}>
+                  <span className="text-lg leading-none">{t.icon}</span>
+                  <span className="text-[10px] mt-0.5">{t.label}</span>
+                </button>
+              ))}
+            </div>
+          </nav>
+
+          {/* HPB SG FoodID CSV Import Modal */}
+          {showHpbModal && (
+            <div className="fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50">
+              <div className="bg-white rounded-2xl max-w-md w-full p-5 shadow-xl">
+                <h3 className="font-bold text-base text-slate-900">Connect HPB SG FoodID Data</h3>
+                <p className="text-xs text-slate-600 mt-1">
+                  HPB’s database is hosted at <strong>SG FoodID</strong> (<code>pphtpc.hpb.gov.sg/web/sgfoodid/</code>). Export dishes to CSV and import them below:
+                </p>
+                <div className="mt-3 p-3 bg-slate-50 rounded-xl border border-slate-200 text-[11px] text-slate-700">
+                  <strong>CSV Columns:</strong><br /><code>name, cuisine, sourceType, calories, protein, carbs, fat, notes</code>
+                </div>
+                <div className="mt-3 flex gap-2">
+                  <button onClick={downloadSampleCsv} className="flex-1 py-2 bg-slate-100 text-slate-800 rounded-xl text-xs font-bold">⬇ Sample CSV</button>
+                  <label className="flex-1 py-2 bg-teal-600 text-white rounded-xl text-xs font-bold text-center cursor-pointer">
+                    <input type="file" accept=".csv" onChange={handleCsvImport} className="hidden" />
+                    ⬆ Import CSV
+                  </label>
+                </div>
+                {csvMsg && <p className="mt-2 text-xs font-semibold text-teal-700">{csvMsg}</p>}
+                <button onClick={() => setShowHpbModal(false)} className="mt-4 w-full py-2 bg-slate-900 text-white rounded-xl text-xs font-bold">Close</button>
+              </div>
+            </div>
+          )}
+
+          {/* Install as Phone App Modal */}
+          {showInstallModal && (
+            <div className="fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50">
+              <div className="bg-white rounded-2xl max-w-md w-full p-5 shadow-xl text-xs text-slate-700 space-y-2.5">
+                <h3 className="font-bold text-base text-slate-900">📲 Turn Into a Handphone App</h3>
+                <div className="p-2.5 bg-slate-50 rounded-xl border">
+                  <strong>Option 1 (Fastest — 1 min):</strong> Upload <code>index.html</code> to <strong>tiiny.host</strong> or Netlify Drop, open the <code>https://</code> link on your phone, and tap <strong>Add to Home Screen</strong>.
+                </div>
+                <div className="p-2.5 bg-slate-50 rounded-xl border">
+                  <strong>Option 2 (Android .apk file):</strong> Put your hosted URL into Microsoft’s free <strong>pwabuilder.com</strong> to generate an installable Android <code>.apk</code> file, or wrap <code>index.html</code> with <strong>Capacitor</strong>.
+                </div>
+                <button onClick={() => setShowInstallModal(false)} className="w-full py-2.5 bg-teal-600 text-white rounded-xl font-bold">Got It</button>
+              </div>
+            </div>
+          )}
+        </div>
+      );
+    }
+
+    ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+  </script>
+</body>
+</html>
