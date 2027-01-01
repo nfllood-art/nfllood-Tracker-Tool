@@ -85,7 +85,71 @@
       return arr;
     };
 
+    function applyDrinkSweetness(meal, sweetness) {
+      if (!meal || sweetness === "regular") return meal;
+      const isIced = /iced/i.test(meal.name);
+      const isBlack = /\b(kopi o|teh o)\b/i.test(meal.name);
+      const isMilo = /milo/i.test(meal.name);
+      const isEvap = /\b(kopi c|teh c)\b/i.test(meal.name);
+
+      let calFactor = 1, carbFactor = 1, fatFactor = 1, tag = "";
+      if (sweetness === "siu_dai") {
+        tag = " (Siu Dai / Less Sweet)";
+        calFactor = isBlack ? 0.65 : 0.8;
+        carbFactor = isBlack ? 0.65 : 0.72;
+        fatFactor = isEvap || isBlack ? 1 : 0.88;
+      } else if (sweetness === "siu_siu_dai") {
+        tag = " (Siu Siu Dai / Less Less Sweet)";
+        calFactor = isBlack ? 0.42 : 0.65;
+        carbFactor = isBlack ? 0.42 : 0.5;
+        fatFactor = isEvap || isBlack ? 1 : 0.75;
+      } else if (sweetness === "kosong") {
+        tag = " (Kosong / No Sugar)";
+        if (isBlack) {
+          return { ...meal, name: meal.name + tag, calories: 10, protein: 0, carbs: 2, fat: 0 };
+        }
+        if (isMilo) {
+          calFactor = 0.62; carbFactor = 0.55; fatFactor = 0.85;
+        } else if (isEvap) {
+          calFactor = 0.52; carbFactor = 0.3; fatFactor = 1.0;
+        } else {
+          return {
+            ...meal,
+            name: meal.name + tag,
+            calories: isIced ? 95 : 65,
+            protein: meal.protein,
+            carbs: isIced ? 8 : 5,
+            fat: isIced ? 5 : 4
+          };
+        }
+      }
+      return {
+        ...meal,
+        name: meal.name + tag,
+        calories: Math.round(meal.calories * calFactor),
+        carbs: Math.round(meal.carbs * carbFactor),
+        fat: Math.round(meal.fat * fatFactor)
+      };
+    }
+
     const STARTER_SG_FOODS = [
+      // Local Coffee, Tea & Sweetness Variants (Kosong / Siu Dai / Siu Siu Dai)
+      { id: "sg270", name: "Kopi Siu Dai (Less Sweet, Condensed Milk)", cuisine: "Kopitiam", sourceType: "Drink", calories: 155, protein: 3, carbs: 20, fat: 6, notes: "Less condensed milk than standard Kopi; saves ~38 kcal." },
+      { id: "sg271", name: "Kopi Siu Siu Dai (Less Less Sweet, Condensed Milk)", cuisine: "Kopitiam", sourceType: "Drink", calories: 125, protein: 3, carbs: 14, fat: 5, notes: "Minimal condensed milk; saves ~68 kcal." },
+      { id: "sg272", name: "Kopi O (Black Coffee with Sugar, Hot/Iced)", cuisine: "Kopitiam", sourceType: "Drink", calories: 85, protein: 1, carbs: 20, fat: 0, notes: "Zero milk; calories come purely from sugar." },
+      { id: "sg273", name: "Kopi O Siu Dai / Teh O Siu Dai (Less Sweet)", cuisine: "Kopitiam", sourceType: "Drink", calories: 55, protein: 1, carbs: 13, fat: 0, notes: "Lightly sweetened black coffee or tea." },
+      { id: "sg274", name: "Kopi O Siu Siu Dai / Teh O Siu Siu Dai (Less Less Sweet)", cuisine: "Kopitiam", sourceType: "Drink", calories: 36, protein: 1, carbs: 8, fat: 0, notes: "Just a hint of sugar (~2 tsp saved vs regular)." },
+      { id: "sg275", name: "Kopi C Siu Dai / Teh C Siu Dai (Less Sweet)", cuisine: "Kopitiam", sourceType: "Drink", calories: 105, protein: 3, carbs: 13, fat: 4, notes: "Evaporated milk + less sugar." },
+      { id: "sg276", name: "Kopi C Siu Siu Dai / Teh C Siu Siu Dai (Less Less Sweet)", cuisine: "Kopitiam", sourceType: "Drink", calories: 85, protein: 3, carbs: 9, fat: 4, notes: "Evaporated milk + very light sugar." },
+      { id: "sg277", name: "Kopi C Kosong / Teh C Kosong (Evaporated Milk, No Sugar)", cuisine: "Kopitiam", sourceType: "Drink", calories: 65, protein: 3, carbs: 5, fat: 4, notes: "Creamy evaporated milk with zero added sugar." },
+      { id: "sg278", name: "Teh Siu Dai / Teh Tarik Siu Dai (Less Sweet)", cuisine: "Kopitiam", sourceType: "Drink", calories: 118, protein: 3, carbs: 16, fat: 5, notes: "Saves ~30-45 kcal vs regular teh tarik." },
+      { id: "sg279", name: "Teh Siu Siu Dai (Less Less Sweet)", cuisine: "Kopitiam", sourceType: "Drink", calories: 95, protein: 3, carbs: 11, fat: 4, notes: "Minimal condensed milk tea." },
+      { id: "sg280", name: "Ya Kun Kopi Siu Dai (Less Sweet, Hot)", cuisine: "Ya Kun / Kopitiam", sourceType: "Drink", calories: 115, protein: 3, carbs: 17, fat: 4, notes: "Ya Kun hot kopi with less condensed milk." },
+      { id: "sg281", name: "Ya Kun Kopi Siu Siu Dai (Less Less Sweet, Hot)", cuisine: "Ya Kun / Kopitiam", sourceType: "Drink", calories: 94, protein: 3, carbs: 12, fat: 4, notes: "Ya Kun hot kopi with very light sweetness." },
+      { id: "sg282", name: "Ya Kun Kopi C Kosong / Teh C Kosong (Hot)", cuisine: "Ya Kun / Kopitiam", sourceType: "Drink", calories: 60, protein: 3, carbs: 5, fat: 3, notes: "Ya Kun evaporated milk without added sugar." },
+      { id: "sg283", name: "Toast Box Kopi Siu Dai (Less Sweet, Hot)", cuisine: "Toast Box / Kopitiam", sourceType: "Drink", calories: 90, protein: 2, carbs: 11, fat: 4, notes: "Toast Box Nanyang kopi with less condensed milk." },
+      { id: "sg284", name: "Toast Box Kopi Siu Siu Dai (Less Less Sweet, Hot)", cuisine: "Toast Box / Kopitiam", sourceType: "Drink", calories: 73, protein: 2, carbs: 8, fat: 4, notes: "Toast Box Nanyang kopi with minimal sweetness." },
+
       // Gardenia Singapore Packaged Breads
       { id: "sg230", name: "Gardenia Enriched White Bread (2 Slices, ~57g)", cuisine: "Gardenia / Bread", sourceType: "Bread", calories: 148, protein: 5, carbs: 28, fat: 2, notes: "Classic soft white loaf (~74 kcal per slice)." },
       { id: "sg231", name: "Gardenia 100% Wholemeal Extra Soft & Fine Bread (2 Slices, 57g)", cuisine: "Gardenia / Bread", sourceType: "Bread", calories: 128, protein: 8, carbs: 20, fat: 2, notes: "Gardenia label: 8.3g protein, 3.5g fibre, 45% lower sugar." },
@@ -157,14 +221,14 @@
       { id: "sg205", name: "Myung Ga Yukgaejang (Spicy Shredded Beef Soup + Rice)", cuisine: "Korean / Myung Ga", sourceType: "Restaurant", calories: 550, protein: 30, carbs: 58, fat: 21, notes: "Hearty spicy beef & glass noodle soup + rice." },
 
       // Ya Kun Kaya Toast & Toast Box (Coffee, Tea & Toast)
-      { id: "sg206", name: "Ya Kun Hot Kopi (Regular 8oz, Condensed Milk)", cuisine: "Ya Kun / Kopitiam", sourceType: "Drink", calories: 144, protein: 3, carbs: 23, fat: 5, notes: "Official Ya Kun nutrition; ask for siew dai to trim sugar." },
-      { id: "sg207", name: "Ya Kun Iced Kopi (12oz, Condensed Milk)", cuisine: "Ya Kun / Kopitiam", sourceType: "Drink", calories: 317, protein: 6, carbs: 51, fat: 10, notes: "Official Ya Kun iced kopi; over 2x the calories of hot kopi." },
-      { id: "sg208", name: "Ya Kun Hot Kopi C or Teh C (Evaporated Milk)", cuisine: "Ya Kun / Kopitiam", sourceType: "Drink", calories: 115, protein: 3, carbs: 16, fat: 4, notes: "Order Kopi C Kosong to drop to ~60 kcal." },
+      { id: "sg206", name: "Ya Kun Hot Kopi (Regular 8oz, Condensed Milk)", cuisine: "Ya Kun / Kopitiam", sourceType: "Drink", calories: 144, protein: 3, carbs: 23, fat: 5, notes: "Official Ya Kun nutrition; tap Siu Dai / Kosong below to customize." },
+      { id: "sg207", name: "Ya Kun Iced Kopi (12oz, Condensed Milk)", cuisine: "Ya Kun / Kopitiam", sourceType: "Drink", calories: 317, protein: 6, carbs: 51, fat: 10, notes: "Official Ya Kun iced kopi; tap Siu Dai / Kosong below to trim sugar." },
+      { id: "sg208", name: "Ya Kun Hot Kopi C or Teh C (Evaporated Milk)", cuisine: "Ya Kun / Kopitiam", sourceType: "Drink", calories: 115, protein: 3, carbs: 16, fat: 4, notes: "Tap Siu Dai / Siu Siu Dai / Kosong below." },
       { id: "sg209", name: "Ya Kun Kopi O Kosong or Teh O Kosong (Hot / Iced)", cuisine: "Ya Kun / Kopitiam", sourceType: "Drink", calories: 10, protein: 0, carbs: 2, fat: 0, notes: "Zero milk, zero sugar; lowest calorie Ya Kun pick." },
       { id: "sg210", name: "Ya Kun Kaya Butter Steamed Bread + 2 Soft-Boiled Eggs", cuisine: "Ya Kun / Breakfast", sourceType: "Breakfast", calories: 430, protein: 16, carbs: 48, fat: 19, notes: "Fluffy steamed white bread with kaya & cold butter." },
       { id: "sg211", name: "Ya Kun Cheezy French Toast with Kaya", cuisine: "Ya Kun / Breakfast", sourceType: "Breakfast", calories: 450, protein: 14, carbs: 46, fat: 23, notes: "Pan-fried egg toast with melted cheese & kaya." },
-      { id: "sg212", name: "Toast Box Hot Nanyang Kopi (Regular)", cuisine: "Toast Box / Kopitiam", sourceType: "Drink", calories: 113, protein: 2, carbs: 15, fat: 5, notes: "Traditional Nanyang kopi with condensed milk." },
-      { id: "sg213", name: "Toast Box Iced Kopi or Iced Teh (Regular)", cuisine: "Toast Box / Kopitiam", sourceType: "Drink", calories: 235, protein: 4, carbs: 36, fat: 8, notes: "Ask for siew dai or kosong to save ~80-140 kcal." },
+      { id: "sg212", name: "Toast Box Hot Nanyang Kopi (Regular)", cuisine: "Toast Box / Kopitiam", sourceType: "Drink", calories: 113, protein: 2, carbs: 15, fat: 5, notes: "Traditional Nanyang kopi; tap Siu Dai / Kosong below." },
+      { id: "sg213", name: "Toast Box Iced Kopi or Iced Teh (Regular)", cuisine: "Toast Box / Kopitiam", sourceType: "Drink", calories: 235, protein: 4, carbs: 36, fat: 8, notes: "Tap Siu Dai / Siu Siu Dai / Kosong below." },
       { id: "sg214", name: "Toast Box Kopi C Kosong or Teh C Kosong", cuisine: "Toast Box / Kopitiam", sourceType: "Drink", calories: 65, protein: 2, carbs: 6, fat: 3, notes: "Evaporated milk, zero added sugar." },
       { id: "sg215", name: "Toast Box Traditional Kaya Butter Toast (2 Slices, No Eggs)", cuisine: "Toast Box / Breakfast", sourceType: "Breakfast", calories: 263, protein: 5, carbs: 36, fat: 11, notes: "Add 2 soft-boiled eggs for +140 kcal & +12g protein." },
       { id: "sg216", name: "Toast Box Pork Floss Thick Toast (1 Slice)", cuisine: "Toast Box / Breakfast", sourceType: "Breakfast", calories: 350, protein: 10, carbs: 42, fat: 15, notes: "Thick toast with condensed milk/mayo & pork floss." },
@@ -324,11 +388,11 @@
       { id: "sg120", name: "Iced Caramel Macchiato / Vanilla Latte (Sweetened)", cuisine: "Western Coffee", sourceType: "Drink", calories: 250, protein: 8, carbs: 34, fat: 9, notes: "Flavoured syrups add ~100 kcal of sugar." },
       { id: "sg121", name: "Cafe Mocha (Regular, Chocolate Sauce, No Whip)", cuisine: "Western Coffee", sourceType: "Drink", calories: 240, protein: 8, carbs: 31, fat: 9, notes: "Adding whipped cream adds another ~80 kcal." },
       { id: "sg122", name: "Matcha Latte (Cafe Style, Sweetened)", cuisine: "Western Coffee / Cafe", sourceType: "Drink", calories: 220, protein: 7, carbs: 30, fat: 8, notes: "Unsweetened ceremonial matcha + milk is ~130 kcal." },
-      { id: "sg69", name: "Kopi (Regular, Condensed Milk, 250ml)", cuisine: "Kopitiam", sourceType: "Drink", calories: 193, protein: 3, carbs: 28, fat: 7, notes: "HPB SG FoodID value; ~19g sugar." },
-      { id: "sg70", name: "Kopi C (Evaporated Milk + Sugar, 250ml)", cuisine: "Kopitiam", sourceType: "Drink", calories: 130, protein: 3, carbs: 19, fat: 4, notes: "HPB SG FoodID value; ask for Kopi C Kosong (~65 kcal)." },
+      { id: "sg69", name: "Kopi (Regular, Condensed Milk, 250ml)", cuisine: "Kopitiam", sourceType: "Drink", calories: 193, protein: 3, carbs: 28, fat: 7, notes: "HPB SG FoodID value; tap Siu Dai / Kosong below to customize." },
+      { id: "sg70", name: "Kopi C (Evaporated Milk + Sugar, 250ml)", cuisine: "Kopitiam", sourceType: "Drink", calories: 130, protein: 3, carbs: 19, fat: 4, notes: "HPB SG FoodID value; tap Siu Dai / Kosong below to customize." },
       { id: "sg71", name: "Kopi O Kosong / Teh O Kosong (No Sugar, No Milk)", cuisine: "Kopitiam", sourceType: "Drink", calories: 15, protein: 1, carbs: 2, fat: 0, notes: "Virtually zero sugar/fat—best daily kopitiam drink." },
-      { id: "sg72", name: "Teh Tarik (Regular Cup)", cuisine: "Kopitiam", sourceType: "Drink", calories: 148, protein: 3, carbs: 22, fat: 5, notes: "Made with condensed + evaporated milk." },
-      { id: "sg140", name: "Hot Milo (Kopitiam Style, 1 Cup)", cuisine: "Kopitiam", sourceType: "Drink", calories: 160, protein: 5, carbs: 26, fat: 4, notes: "Ask for Milo Kosong to cut condensed milk sugar." },
+      { id: "sg72", name: "Teh Tarik (Regular Cup)", cuisine: "Kopitiam", sourceType: "Drink", calories: 148, protein: 3, carbs: 22, fat: 5, notes: "Made with condensed + evaporated milk; tap Siu Dai / Kosong below." },
+      { id: "sg140", name: "Hot Milo (Kopitiam Style, 1 Cup)", cuisine: "Kopitiam", sourceType: "Drink", calories: 160, protein: 5, carbs: 26, fat: 4, notes: "Tap Kosong below to cut condensed milk sugar." },
       { id: "sg141", name: "Milo Dinosaur (Iced Milo + Milo Powder)", cuisine: "Kopitiam", sourceType: "Drink", calories: 265, protein: 7, carbs: 42, fat: 8, notes: "Extra Milo powder heap adds ~100 kcal." },
       { id: "sg73", name: "Bubble Milk Tea with Pearls (Medium, 50% Sugar)", cuisine: "Kopitiam / Cafe", sourceType: "Drink", calories: 340, protein: 3, carbs: 62, fat: 9, notes: "Pearls alone add ~120 kcal; 0% sugar without pearls saves ~180 kcal." },
 
@@ -971,6 +1035,7 @@
       const [aiError, setAiError] = useState("");
       const [cooldownLeft, setCooldownLeft] = useState(0);
       const [draftMeal, setDraftMeal] = useState(null);
+      const [sweetness, setSweetness] = useState("regular");
       const [portionSlider, setPortionSlider] = useState(1.0);
       const [showCustomForm, setShowCustomForm] = useState(false);
       const [customDish, setCustomDish] = useState({ name: "", cuisine: "Home-Cooked", sourceType: "Home-cooked", calories: 450, protein: 22, carbs: 50, fat: 15, saveToDb: true });
@@ -1105,6 +1170,18 @@
         return f.cuisine.toLowerCase().includes(cuisineFilter.toLowerCase()) || f.sourceType.toLowerCase().includes(cuisineFilter.toLowerCase());
       }), [state.foodDb, foodSearch, cuisineFilter]);
 
+      const canCustomizeLocalSweetness = Boolean(
+        draftMeal &&
+        draftMeal.sourceType === "Drink" &&
+        (draftMeal.cuisine.includes("Kopitiam") || /\b(kopi|teh|milo)\b/i.test(draftMeal.name)) &&
+        !/(kosong|siu dai|siu siu dai)/i.test(draftMeal.name)
+      );
+
+      const activeDraft = useMemo(() => {
+        if (!draftMeal) return null;
+        return canCustomizeLocalSweetness ? applyDrinkSweetness(draftMeal, sweetness) : draftMeal;
+      }, [draftMeal, sweetness, canCustomizeLocalSweetness]);
+
       const updateProfile = (patch) => setState((prev) => ({ ...prev, profile: { ...prev.profile, ...patch } }));
 
       const handlePhotoPick = async (e) => {
@@ -1185,6 +1262,7 @@ Return ONLY valid JSON: {"name":"Dish","cuisine":"Cuisine","sourceType":"Hawker/
             notes: parsed.notes || "AI estimate for 1 standard portion.",
             fromAi: true
           });
+          setSweetness("regular");
           setPortionSlider(1.0);
         } catch (err) {
           setAiError(`${err.message} — You can still pick the dish manually below for $0!`);
@@ -1194,17 +1272,17 @@ Return ONLY valid JSON: {"name":"Dish","cuisine":"Cuisine","sourceType":"Hawker/
       };
 
       const logDraftMeal = () => {
-        if (!draftMeal) return;
+        if (!activeDraft) return;
         const entry = {
           id: Date.now().toString(), date: todayISO,
           time: new Date().toLocaleTimeString("en-SG", { hour: "2-digit", minute: "2-digit" }),
-          name: draftMeal.name, cuisine: draftMeal.cuisine, sourceType: draftMeal.sourceType, portionMultiplier: portionSlider,
-          calories: Math.round(draftMeal.calories * portionSlider), protein: Math.round(draftMeal.protein * portionSlider),
-          carbs: Math.round(draftMeal.carbs * portionSlider), fat: Math.round(draftMeal.fat * portionSlider),
+          name: activeDraft.name, cuisine: activeDraft.cuisine, sourceType: activeDraft.sourceType, portionMultiplier: portionSlider,
+          calories: Math.round(activeDraft.calories * portionSlider), protein: Math.round(activeDraft.protein * portionSlider),
+          carbs: Math.round(activeDraft.carbs * portionSlider), fat: Math.round(activeDraft.fat * portionSlider),
           imagePreview: uploadedImage?.dataUrl || null
         };
         setState((prev) => ({ ...prev, mealLogs: [entry, ...prev.mealLogs] }));
-        setDraftMeal(null); setUploadedImage(null); setPortionSlider(1.0);
+        setDraftMeal(null); setSweetness("regular"); setUploadedImage(null); setPortionSlider(1.0);
       };
 
       const saveCustomMealToDraft = (e) => {
@@ -1216,7 +1294,7 @@ Return ONLY valid JSON: {"name":"Dish","cuisine":"Cuisine","sourceType":"Hawker/
           carbs: Number(customDish.carbs) || 0, fat: Number(customDish.fat) || 0, notes: "Custom / Home-cooked meal entry"
         };
         if (customDish.saveToDb) setState((prev) => ({ ...prev, foodDb: [dishObj, ...prev.foodDb] }));
-        setDraftMeal(dishObj); setPortionSlider(1.0); setShowCustomForm(false);
+        setDraftMeal(dishObj); setSweetness("regular"); setPortionSlider(1.0); setShowCustomForm(false);
       };
 
       const handleCsvImport = (e) => {
@@ -1526,22 +1604,45 @@ Return ONLY valid JSON: {"name":"Dish","cuisine":"Cuisine","sourceType":"Hawker/
 
                   {aiError && <div className="mt-2 p-2.5 bg-rose-50 text-rose-800 text-xs rounded-lg">{aiError}</div>}
 
-                  {draftMeal && (
+                  {activeDraft && (
                     <div className="mt-4 bg-teal-50/40 rounded-2xl p-4 shadow-md border-2 border-teal-500">
-                      {draftMeal.fromAi && (
+                      {activeDraft.fromAi && (
                         <div className="text-[10px] font-bold text-amber-700 mb-1">✨ AI Identified This Meal — Adjust Portion & Log Below</div>
                       )}
                       <div className="flex justify-between items-start gap-2">
                         <div>
-                          <span className="text-[10px] font-bold px-2 py-0.5 bg-teal-100 text-teal-800 rounded">{draftMeal.cuisine} • {draftMeal.sourceType}</span>
-                          <h3 className="font-bold text-slate-900 text-base mt-1">{draftMeal.name}</h3>
+                          <span className="text-[10px] font-bold px-2 py-0.5 bg-teal-100 text-teal-800 rounded">{activeDraft.cuisine} • {activeDraft.sourceType}</span>
+                          <h3 className="font-bold text-slate-900 text-base mt-1">{activeDraft.name}</h3>
                         </div>
                         <div className="text-right shrink-0">
-                          <div className="text-xl font-extrabold text-teal-700">{Math.round(draftMeal.calories * portionSlider)} kcal</div>
-                          <div className="text-[10px] text-slate-400">1.0x = {draftMeal.calories} kcal</div>
+                          <div className="text-xl font-extrabold text-teal-700">{Math.round(activeDraft.calories * portionSlider)} kcal</div>
+                          <div className="text-[10px] text-slate-400">1.0x = {activeDraft.calories} kcal</div>
                         </div>
                       </div>
-                      {draftMeal.notes && <p className="text-[11px] text-slate-600 bg-white p-2 rounded-lg mt-2">💡 {draftMeal.notes}</p>}
+                      {activeDraft.notes && <p className="text-[11px] text-slate-600 bg-white p-2 rounded-lg mt-2">💡 {activeDraft.notes}</p>}
+
+                      {canCustomizeLocalSweetness && (
+                        <div className="mt-3 p-2.5 bg-amber-50 rounded-xl border border-amber-200">
+                          <div className="text-[11px] font-bold text-amber-950 mb-1.5">☕ Local Sweetness Level (Kosong / Less Sweet):</div>
+                          <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 text-[11px] font-bold">
+                            {[
+                              { id: "regular", label: "Regular" },
+                              { id: "siu_dai", label: "Siu Dai (Less)" },
+                              { id: "siu_siu_dai", label: "Siu Siu Dai" },
+                              { id: "kosong", label: "Kosong (0 Sugar)" }
+                            ].map((opt) => (
+                              <button
+                                key={opt.id}
+                                type="button"
+                                onClick={() => setSweetness(opt.id)}
+                                className={`py-1.5 px-2 rounded-lg border transition ${sweetness === opt.id ? "bg-amber-500 text-white border-amber-600 shadow-sm" : "bg-white text-slate-700 border-amber-200"}`}
+                              >
+                                {opt.label}
+                              </button>
+                            ))}
+                          </div>
+                        </div>
+                      )}
 
                       <div className="mt-3 p-3 bg-white rounded-xl border border-teal-100">
                         <div className="flex justify-between text-xs font-bold text-teal-900 mb-1"><span>Portion Size Slider</span><span>{portionSlider.toFixed(2)}x</span></div>
@@ -1550,14 +1651,14 @@ Return ONLY valid JSON: {"name":"Dish","cuisine":"Cuisine","sourceType":"Hawker/
                       </div>
 
                       <div className="grid grid-cols-3 gap-2 mt-3 text-center text-xs">
-                        <div className="bg-white p-1.5 rounded-lg">Prot: <strong>{Math.round(draftMeal.protein * portionSlider)}g</strong></div>
-                        <div className="bg-white p-1.5 rounded-lg">Carb: <strong>{Math.round(draftMeal.carbs * portionSlider)}g</strong></div>
-                        <div className="bg-white p-1.5 rounded-lg">Fat: <strong>{Math.round(draftMeal.fat * portionSlider)}g</strong></div>
+                        <div className="bg-white p-1.5 rounded-lg">Prot: <strong>{Math.round(activeDraft.protein * portionSlider)}g</strong></div>
+                        <div className="bg-white p-1.5 rounded-lg">Carb: <strong>{Math.round(activeDraft.carbs * portionSlider)}g</strong></div>
+                        <div className="bg-white p-1.5 rounded-lg">Fat: <strong>{Math.round(activeDraft.fat * portionSlider)}g</strong></div>
                       </div>
 
                       <div className="mt-3 flex gap-2">
                         <button onClick={logDraftMeal} className="flex-1 py-2.5 bg-teal-600 text-white font-bold rounded-xl text-sm">✅ Log Meal</button>
-                        <button onClick={() => setDraftMeal(null)} className="px-4 py-2.5 bg-slate-100 text-slate-700 font-semibold rounded-xl text-xs">Cancel</button>
+                        <button onClick={() => { setDraftMeal(null); setSweetness("regular"); }} className="px-4 py-2.5 bg-slate-100 text-slate-700 font-semibold rounded-xl text-xs">Cancel</button>
                       </div>
                     </div>
                   )}
@@ -1600,7 +1701,7 @@ Return ONLY valid JSON: {"name":"Dish","cuisine":"Cuisine","sourceType":"Hawker/
                       </form>
                     )}
 
-                    <input type="text" placeholder="Search e.g. gardenia, gokoku, donq, polar, tiong bahru, paris baguette..." value={foodSearch} onChange={(e) => setFoodSearch(e.target.value)} className="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs mb-2" />
+                    <input type="text" placeholder="Search e.g. kopi kosong, siu dai, gardenia, gokoku, ya kun, wasabi tei..." value={foodSearch} onChange={(e) => setFoodSearch(e.target.value)} className="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs mb-2" />
 
                     <div className="flex gap-1.5 overflow-x-auto pb-1.5">
                       {["All", "Gardenia", "BreadTalk", "Gokoku", "DONQ", "Johan Paris", "Paris Baguette", "Tiong Bahru Bakery", "Polar Puffs", "Bread & Bakery", "Wasabi Tei", "Myung Ga", "Ya Kun / Toast Box", "Starbucks / Coffee Bean", "Breakfast / Brunch", "Coffee & Drinks", "Desserts", "Fruits", "Hawker", "Chinese", "Malay / Indian", "Korean", "Japanese", "Home-cooked", "Store-bought"].map((c) => (
@@ -1610,7 +1711,7 @@ Return ONLY valid JSON: {"name":"Dish","cuisine":"Cuisine","sourceType":"Hawker/
 
                     <div className="max-h-72 overflow-y-auto mt-2 space-y-1.5 pr-1">
                       {filteredFoods.map((f) => (
-                        <button key={f.id} onClick={() => { setDraftMeal(f); setPortionSlider(1.0); }} className="w-full text-left p-2.5 rounded-xl border border-slate-100 bg-slate-50 hover:bg-teal-50 flex justify-between items-center gap-2">
+                        <button key={f.id} onClick={() => { setDraftMeal(f); setSweetness("regular"); setPortionSlider(1.0); }} className="w-full text-left p-2.5 rounded-xl border border-slate-100 bg-slate-50 hover:bg-teal-50 flex justify-between items-center gap-2">
                           <div className="min-w-0">
                             <div className="text-xs font-bold text-slate-900 truncate">{f.name}</div>
                             <div className="text-[10px] text-slate-500">{f.cuisine} • {f.sourceType}</div>
@@ -1697,10 +1798,10 @@ Return ONLY valid JSON: {"name":"Dish","cuisine":"Cuisine","sourceType":"Hawker/
                 <h2 className="font-bold text-sm text-slate-900">🍜 Achievable SG & Favorite Spots Plan (~{metrics.targetCalories} kcal/day)</h2>
                 <p className="text-xs text-slate-600">Tailored around Gardenia, Gokoku, BreadTalk, Johan/DONQ, Paris Baguette, Tiong Bahru Bakery, Polar, Wasabi Tei, Myung Ga & Ya Kun/Toast Box.</p>
                 {[
-                  { slot: "Breakfast (~25%)", cal: Math.round(metrics.targetCalories * 0.25), tip: "2 slices Gardenia 100% Wholemeal (128 kcal) + 2 soft-boiled eggs + Ya Kun Kopi O Kosong, OR Gokoku 5-Grain Pan + Kopi C Kosong." },
+                  { slot: "Breakfast (~25%)", cal: Math.round(metrics.targetCalories * 0.25), tip: "2 slices Gardenia 100% Wholemeal (128 kcal) + 2 soft-boiled eggs + Ya Kun Kopi O Kosong (10 kcal) / Kopi C Kosong (60 kcal)." },
                   { slot: "Lunch (~35%)", cal: Math.round(metrics.targetCalories * 0.35), tip: "Wasabi Tei Thick-Cut Salmon Sashimi (~430 kcal), OR Myung Ga Seafood Sundubu Jjigae + Rice, OR Sliced Fish Bee Hoon." },
                   { slot: "Dinner (~30%)", cal: Math.round(metrics.targetCalories * 0.3), tip: "Home-cooked steamed fish/tofu + leafy greens + 3/4 bowl brown rice, OR Herbal Chicken Soup + rice." },
-                  { slot: "Coffee, Fruit & Dessert (~10%)", cal: Math.round(metrics.targetCalories * 0.1), tip: "1 wedge papaya/watermelon (~50 kcal) + Starbucks Iced Brown Sugar Oat Shaken Espresso (120 kcal) or Polar Sugar Roll (210 kcal)." }
+                  { slot: "Coffee, Fruit & Dessert (~10%)", cal: Math.round(metrics.targetCalories * 0.1), tip: "1 wedge papaya/watermelon (~50 kcal) + Starbucks Iced Brown Sugar Oat Shaken Espresso (120 kcal) or Kopi Siu Siu Dai (94 kcal)." }
                 ].map((m, i) => (
                   <div key={i} className="p-3 bg-slate-50 rounded-xl border border-slate-200">
                     <div className="flex justify-between font-bold text-xs text-slate-900 mb-1"><span>{m.slot}</span><span className="text-teal-700">~{m.cal} kcal</span></div>
