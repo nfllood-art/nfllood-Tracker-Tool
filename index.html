@@ -86,32 +86,216 @@
     };
 
     const STARTER_SG_FOODS = [
+      // BreadTalk Singapore Signatures
+      { id: "sg163", name: "BreadTalk Flosss (Signature Pork Floss Bun)", cuisine: "BreadTalk / Bakery", sourceType: "Bread", calories: 333, protein: 10, carbs: 36, fat: 16, notes: "CNA/BreadTalk reference; egg-mayo glaze + pork floss topping." },
+      { id: "sg164", name: "BreadTalk Fire Flosss (Spicy Pork Floss Bun)", cuisine: "BreadTalk / Bakery", sourceType: "Bread", calories: 345, protein: 10, carbs: 37, fat: 17, notes: "Spicy chili floss + creamy egg mayo coating." },
+      { id: "sg165", name: "BreadTalk Chicken Floss Bun", cuisine: "BreadTalk / Bakery", sourceType: "Bread", calories: 330, protein: 11, carbs: 36, fat: 16, notes: "Halal chicken floss version of the signature bun." },
+      { id: "sg166", name: "BreadTalk Smart Aleck (Chocolate Custard Almond Bun)", cuisine: "BreadTalk / Bakery", sourceType: "Bread", calories: 310, protein: 7, carbs: 42, fat: 13, notes: "Sweet custard + chocolate topping." },
+      { id: "sg167", name: "BreadTalk Sunflower (Ham, Egg & Mayo Seeded Bun)", cuisine: "BreadTalk / Bakery", sourceType: "Bread", calories: 250, protein: 12, carbs: 16, fat: 15, notes: "Higher protein savoury bun with sunflower seeds." },
+      { id: "sg168", name: "BreadTalk Tuna Bun", cuisine: "BreadTalk / Bakery", sourceType: "Bread", calories: 285, protein: 11, carbs: 34, fat: 11, notes: "Tuna mayo filling inside soft bread." },
+      { id: "sg169", name: "BreadTalk Sausage Standard or Cheese Sausage Bun", cuisine: "BreadTalk / Bakery", sourceType: "Bread", calories: 260, protein: 9, carbs: 28, fat: 12, notes: "Savoury hotdog bun; watch sodium if pairing with soup." },
+      { id: "sg170", name: "BreadTalk Butter Sugar Loaf (1 Thick Slice / 1/4 Loaf)", cuisine: "BreadTalk / Bakery", sourceType: "Bread", calories: 265, protein: 5, carbs: 38, fat: 10, notes: "Buttery sugar crust; share or stick to 1 slice." },
+      { id: "sg171", name: "BreadTalk Earthquake Cheese Toast (1 Slice)", cuisine: "BreadTalk / Bakery", sourceType: "Bread", calories: 245, protein: 7, carbs: 27, fat: 12, notes: "Rich molten cheese swirled loaf slice." },
+      { id: "sg172", name: "BreadTalk Japanese Light Cheese Cake (1 Slice)", cuisine: "BreadTalk / Bakery", sourceType: "Dessert", calories: 263, protein: 5, carbs: 28, fat: 14, notes: "Fluffy soufflé-style light cheesecake." },
+      { id: "sg173", name: "BreadTalk Garlic Butter Toast / Loaf (1 Thick Slice)", cuisine: "BreadTalk / Bakery", sourceType: "Bread", calories: 230, protein: 5, carbs: 26, fat: 12, notes: "Savoury garlic butter spread." },
+      { id: "sg174", name: "BreadTalk Matcha Red Bean Bun", cuisine: "BreadTalk / Bakery", sourceType: "Bread", calories: 265, protein: 7, carbs: 45, fat: 6, notes: "Lower fat sweet bun option." },
+      { id: "sg175", name: "BreadTalk Gourmet Fruit Loaf / Walnut Raisin (2 Slices)", cuisine: "BreadTalk / Bakery", sourceType: "Bread", calories: 210, protein: 6, carbs: 36, fat: 4, notes: "Higher fibre rye loaf with cranberries, raisins & walnuts." },
+      { id: "sg176", name: "BreadTalk Shio Pan / Salt Bread (1 Piece)", cuisine: "BreadTalk / Bakery", sourceType: "Bread", calories: 250, protein: 6, carbs: 30, fat: 11, notes: "Chewy exterior with melted butter core." },
+      { id: "sg177", name: "BreadTalk Pillow Raisin or Golden Black Pearl (1 Bun)", cuisine: "BreadTalk / Bakery", sourceType: "Bread", calories: 240, protein: 6, carbs: 40, fat: 6, notes: "Soft sweet bun; moderate fat." },
+
+      // Johan Paris / Johan Bakery (Isetan Singapore) Signatures
+      { id: "sg178", name: "Johan Paris Shio Roll Bread / Shio Pan (1 Piece)", cuisine: "Johan Paris / Bakery", sourceType: "Bread", calories: 255, protein: 6, carbs: 31, fat: 11, notes: "Signature crispy-bottom Japanese salt & butter roll." },
+      { id: "sg179", name: "Johan Paris Fluffy Cheese Bread / Melted Cheese (1 Piece)", cuisine: "Johan Paris / Bakery", sourceType: "Bread", calories: 355, protein: 12, carbs: 38, fat: 17, notes: "Pillowy loaf loaded with cheddar, cream cheese & parmesan." },
+      { id: "sg180", name: "Johan Paris Ginza Chocolate Bread (1 Thick Slice / Half Roll)", cuisine: "Johan Paris / Bakery", sourceType: "Bread", calories: 295, protein: 6, carbs: 39, fat: 13, notes: "Rich cocoa dough swirled with melted dark chocolate." },
+      { id: "sg181", name: "Johan Paris Corn Pan / Sweet Corn Bread (1 Roll)", cuisine: "Johan Paris / Bakery", sourceType: "Bread", calories: 195, protein: 5, carbs: 32, fat: 5, notes: "Light, fluffy Japanese roll studded with sweet corn kernels." },
+      { id: "sg182", name: "Johan Paris Mentaiko France (1 Baguette Piece)", cuisine: "Johan Paris / Bakery", sourceType: "Bread", calories: 285, protein: 8, carbs: 36, fat: 12, notes: "Crispy French baguette slathered in savoury mentaiko mayo." },
+      { id: "sg183", name: "Johan Paris Mini Croissant (3 Pieces, ~75g)", cuisine: "Johan Paris / Bakery", sourceType: "Bread", calories: 290, protein: 5, carbs: 28, fat: 17, notes: "~97 kcal per individual mini croissant." },
+      { id: "sg184", name: "Johan Paris Mini Chocolate Croissant (3 Pieces)", cuisine: "Johan Paris / Bakery", sourceType: "Bread", calories: 325, protein: 5, carbs: 34, fat: 18, notes: "~108 kcal per individual mini chocolate croissant." },
+      { id: "sg185", name: "Johan Paris Pain de Mie / Shokupan White Milk Bread (1 Thick Slice)", cuisine: "Johan Paris / Bakery", sourceType: "Bread", calories: 175, protein: 5, carbs: 30, fat: 4, notes: "Soft Japanese milk pullman loaf." },
+      { id: "sg186", name: "Johan Paris Hard Toast (1 Thick Slice)", cuisine: "Johan Paris / Bakery", sourceType: "Bread", calories: 145, protein: 5, carbs: 28, fat: 2, notes: "Crisp crust, very low fat French-style loaf slice." },
+      { id: "sg187", name: "Johan Paris Apple & Walnut / Lemon Cranberry Loaf (1 Thick Slice)", cuisine: "Johan Paris / Bakery", sourceType: "Bread", calories: 210, protein: 5, carbs: 34, fat: 6, notes: "Artisanal fruit & nut country bread." },
+      { id: "sg188", name: "Johan Paris Red Bean Anpan (1 Piece)", cuisine: "Johan Paris / Bakery", sourceType: "Bread", calories: 245, protein: 7, carbs: 45, fat: 4, notes: "Soft bun filled with coarse & smooth Japanese azuki red bean." },
+      { id: "sg189", name: "Johan Paris Cream Pan / Vanilla Custard Bun (1 Piece)", cuisine: "Johan Paris / Bakery", sourceType: "Bread", calories: 265, protein: 6, carbs: 38, fat: 10, notes: "Rich Japanese egg custard filling." },
+      { id: "sg190", name: "Johan Paris Sweet Potato or Chestnut French Bread (1 Piece)", cuisine: "Johan Paris / Bakery", sourceType: "Bread", calories: 240, protein: 6, carbs: 46, fat: 3, notes: "Chewy low-fat French dough with Japanese sweet potato/chestnut." },
+      { id: "sg191", name: "Johan Paris French Baguette (2 Slices, ~80g)", cuisine: "Johan Paris / Bakery", sourceType: "Bread", calories: 210, protein: 7, carbs: 42, fat: 1, notes: "Traditional crusty French bread; nearly zero fat." },
+
+      // General Breads & Bakery Classics
+      { id: "sg151", name: "White Sandwich Bread (2 Plain Slices)", cuisine: "Bread / Bakery", sourceType: "Bread", calories: 150, protein: 5, carbs: 28, fat: 2, notes: "Standard Gardenia/Sunshine white bread." },
+      { id: "sg152", name: "Wholemeal / Multigrain Bread (2 Plain Slices)", cuisine: "Bread / Bakery", sourceType: "Bread", calories: 160, protein: 7, carbs: 26, fat: 3, notes: "Higher fibre & keeps you fuller longer than white bread." },
+      { id: "sg153", name: "Artisanal Sourdough Bread (1 Thick Slice)", cuisine: "Bread / Bakery", sourceType: "Bread", calories: 145, protein: 5, carbs: 28, fat: 1, notes: "Naturally fermented, low fat, gentler digestion." },
+      { id: "sg154", name: "Butter Croissant (1 Medium Pastry)", cuisine: "Bread / Bakery", sourceType: "Bread", calories: 280, protein: 5, carbs: 30, fat: 16, notes: "Laminated butter layers pack ~16g fat." },
+      { id: "sg155", name: "Pain au Chocolat (1 Chocolate Pastry)", cuisine: "Bread / Bakery", sourceType: "Bread", calories: 330, protein: 6, carbs: 35, fat: 18, notes: "Croissant dough + dark chocolate batons." },
+      { id: "sg156", name: "Plain Bagel (1 Whole, Unbuttered)", cuisine: "Bread / Bakery", sourceType: "Bread", calories: 260, protein: 9, carbs: 52, fat: 2, notes: "Dense chewy roll (~2 slices worth of carbs)." },
+      { id: "sg157", name: "Brioche Bun / Soft Milk Bun (1 Piece)", cuisine: "Bread / Bakery", sourceType: "Bread", calories: 210, protein: 5, carbs: 31, fat: 7, notes: "Enriched with egg, milk & butter." },
+      { id: "sg158", name: "Garlic Bread (2 Buttered Slices)", cuisine: "Bread / Bakery", sourceType: "Bread", calories: 240, protein: 5, carbs: 26, fat: 13, notes: "Garlic butter spread adds ~90 kcal." },
+      { id: "sg159", name: "Focaccia Bread (1 Medium Square Piece)", cuisine: "Bread / Bakery", sourceType: "Bread", calories: 220, protein: 5, carbs: 32, fat: 8, notes: "Olive-oil baked Italian flatbread." },
+      { id: "sg160", name: "SG Bakery Sausage Bun or Pork Floss Bun (1 Piece)", cuisine: "Bread / Bakery", sourceType: "Bread", calories: 290, protein: 9, carbs: 34, fat: 13, notes: "General neighbourhood bakery style bun." },
+      { id: "sg161", name: "SG Bakery Red Bean or Custard Cream Bun (1 Piece)", cuisine: "Bread / Bakery", sourceType: "Bread", calories: 245, protein: 6, carbs: 40, fat: 7, notes: "Sweet filled soft bakery bun." },
+      { id: "sg162", name: "Raisin Walnut / Fruit Loaf Bread (2 Slices)", cuisine: "Bread / Bakery", sourceType: "Bread", calories: 190, protein: 6, carbs: 32, fat: 4, notes: "Sweet raisins + healthy walnut crunch." },
+
+      // Singapore Chinese & Classic Hawker
       { id: "sg1", name: "Hainanese Chicken Rice (Steamed)", cuisine: "Singaporean / Chinese", sourceType: "Hawker", calories: 610, protein: 28, carbs: 68, fat: 24, notes: "Oil-cooked rice drives ~350 kcal; remove skin to save ~80 kcal." },
-      { id: "sg2", name: "Roasted Chicken Rice", cuisine: "Singaporean / Chinese", sourceType: "Hawker", calories: 660, protein: 27, carbs: 69, fat: 29, notes: "Roasted skin + sweet dark soy adds slightly more fat & sugar." },
-      { id: "sg3", name: "Sliced Fish Bee Hoon (Clear Soup)", cuisine: "Chinese", sourceType: "Hawker", calories: 380, protein: 26, carbs: 54, fat: 6, notes: "High-protein, low-fat hawker staple. Avoid fried fish & milk." },
+      { id: "sg2", name: "Roasted Chicken Rice", cuisine: "Singaporean / Chinese", sourceType: "Hawker", calories: 607, protein: 25, carbs: 68, fat: 26, notes: "KKH/HealthXchange reference; ask for less rice & skip skin." },
+      { id: "sg29", name: "Soya Sauce Chicken Rice", cuisine: "Chinese", sourceType: "Hawker", calories: 551, protein: 26, carbs: 66, fat: 20, notes: "Lighter than roasted chicken rice if skin is removed." },
+      { id: "sg30", name: "Char Siew Rice (Standard Plate)", cuisine: "Chinese", sourceType: "Hawker", calories: 605, protein: 24, carbs: 74, fat: 23, notes: "Sweet glaze adds sugar; request lean char siew." },
+      { id: "sg31", name: "Roasted Duck Rice (Standard with Skin)", cuisine: "Chinese", sourceType: "Hawker", calories: 673, protein: 25, carbs: 67, fat: 33, notes: "Duck skin carries high saturated fat." },
+      { id: "sg32", name: "Braised Duck Rice (Skin Removed)", cuisine: "Chinese", sourceType: "Hawker", calories: 530, protein: 24, carbs: 65, fat: 18, notes: "Removing skin cuts ~140 kcal & half the fat." },
+      { id: "sg3", name: "Sliced Fish Bee Hoon (Clear Soup, No Milk)", cuisine: "Chinese", sourceType: "Hawker", calories: 349, protein: 22, carbs: 52, fat: 5, notes: "Top HPB/KKH lean pick. Leave soup behind to cut sodium." },
+      { id: "sg33", name: "Fried Fish Bee Hoon Soup (With Milk)", cuisine: "Chinese", sourceType: "Hawker", calories: 730, protein: 24, carbs: 76, fat: 36, notes: "Batter + evaporated milk doubles the calories vs clear sliced fish." },
       { id: "sg4", name: "Yong Tau Foo (6 Non-Fried Items + Soup + Half Bee Hoon)", cuisine: "Chinese", sourceType: "Hawker", calories: 420, protein: 24, carbs: 52, fat: 11, notes: "Watch sweet sauce & chili oil; clear broth keeps calories low." },
+      { id: "sg34", name: "Yong Tau Foo (Clear Soup, 6 Items, No Noodles)", cuisine: "Chinese", sourceType: "Hawker", calories: 297, protein: 22, carbs: 24, fat: 12, notes: "Low-carb, high-veg hawker bowl." },
       { id: "sg5", name: "Economical Cai Fan (2 Veg, 1 Steamed Meat, Less Rice)", cuisine: "Chinese", sourceType: "Hawker", calories: 480, protein: 24, carbs: 56, fat: 16, notes: "Ask for no braised/curry gravy on rice to save ~90 kcal." },
       { id: "sg6", name: "Economical Cai Fan (2 Meat, 1 Veg, Standard Rice + Gravy)", cuisine: "Chinese", sourceType: "Hawker", calories: 690, protein: 30, carbs: 72, fat: 29, notes: "Stir-fry oil and sweet/sour batters add significant calories." },
-      { id: "sg7", name: "Bak Chor Mee (Dry, Standard)", cuisine: "Chinese", sourceType: "Hawker", calories: 560, protein: 23, carbs: 64, fat: 23, notes: "Pork lard and chili oil coat noodles; ask for less oil." },
-      { id: "sg8", name: "Wanton Mee (Dry)", cuisine: "Chinese", sourceType: "Hawker", calories: 470, protein: 20, carbs: 62, fat: 15, notes: "Soup version drops ~70 kcal compared to oil-tossed dry." },
-      { id: "sg9", name: "Katong Laksa (Standard Bowl)", cuisine: "Peranakan / SG", sourceType: "Hawker", calories: 690, protein: 22, carbs: 66, fat: 36, notes: "Coconut milk broth is dense; leaving half the soup saves ~160 kcal." },
-      { id: "sg10", name: "Char Kway Teow (Standard Plate)", cuisine: "Chinese", sourceType: "Hawker", calories: 745, protein: 21, carbs: 82, fat: 37, notes: "High oil/lard content. Best shared or eaten as 0.5x portion." },
+      { id: "sg35", name: "Thunder Tea Rice (Hakka Lei Cha, Brown Rice)", cuisine: "Chinese / Hakka", sourceType: "Hawker", calories: 430, protein: 16, carbs: 64, fat: 12, notes: "HPB-endorsed high-fibre dish; go easy on fried ikan bilis/peanuts." },
+      { id: "sg36", name: "Teochew Porridge (Plain + Steamed Fish + 2 Leafy Veg)", cuisine: "Chinese", sourceType: "Hawker", calories: 380, protein: 24, carbs: 54, fat: 7, notes: "Light on oil if avoiding braised pork belly & salted egg." },
+      { id: "sg37", name: "Century Egg & Minced Pork Porridge (1 Bowl)", cuisine: "Chinese", sourceType: "Hawker", calories: 290, protein: 14, carbs: 42, fat: 7, notes: "Low calorie comfort meal; skip you tiao (+123 kcal)." },
+      { id: "sg7", name: "Bak Chor Mee (Dry, Standard)", cuisine: "Chinese", sourceType: "Hawker", calories: 511, protein: 20, carbs: 60, fat: 21, notes: "Pork lard and chili oil coat noodles; ask for less oil." },
+      { id: "sg38", name: "Fishball Noodles (Dry, Standard Bowl)", cuisine: "Chinese", sourceType: "Hawker", calories: 370, protein: 18, carbs: 54, fat: 9, notes: "Ask for less chili/lard oil; moderate calories." },
+      { id: "sg39", name: "Fishball Noodles (Soup, Large Bowl)", cuisine: "Chinese", sourceType: "Hawker", calories: 551, protein: 30, carbs: 84, fat: 10, notes: "High protein, high sodium in broth—don't drink all the soup." },
+      { id: "sg40", name: "Ban Mian / You Mian (Clear Soup with Egg & Veg)", cuisine: "Chinese", sourceType: "Hawker", calories: 475, protein: 22, carbs: 66, fat: 13, notes: "Skip fried shallots/ikan bilis to trim fat." },
+      { id: "sg8", name: "Wanton Mee (Dry)", cuisine: "Chinese", sourceType: "Hawker", calories: 411, protein: 19, carbs: 58, fat: 11, notes: "Oil-tossed noodles add ~120 kcal over soup." },
+      { id: "sg41", name: "Wanton Mee (Soup)", cuisine: "Chinese", sourceType: "Hawker", calories: 290, protein: 19, carbs: 44, fat: 4, notes: "Very lean high-protein hawker option." },
+      { id: "sg42", name: "Lor Mee (Standard Bowl)", cuisine: "Chinese", sourceType: "Hawker", calories: 383, protein: 15, carbs: 56, fat: 11, notes: "Avoid adding fried ngor hiang/fish nuggets." },
+      { id: "sg43", name: "Prawn Noodle Soup (Clear Broth)", cuisine: "Chinese", sourceType: "Hawker", calories: 294, protein: 19, carbs: 44, fat: 4, notes: "One of the lightest hawker noodle soups." },
+      { id: "sg44", name: "Prawn Noodles (Dry)", cuisine: "Chinese", sourceType: "Hawker", calories: 461, protein: 20, carbs: 60, fat: 15, notes: "Chili paste and pork lard oil add extra fat." },
+      { id: "sg45", name: "Fried Hokkien Prawn Mee (1 Plate)", cuisine: "Chinese / SG", sourceType: "Hawker", calories: 522, protein: 18, carbs: 62, fat: 22, notes: "Larger plates can reach ~615 kcal." },
+      { id: "sg10", name: "Char Kway Teow (Standard Plate)", cuisine: "Chinese", sourceType: "Hawker", calories: 744, protein: 23, carbs: 80, fat: 38, notes: "High oil/lard content. Best shared or eaten as 0.5x portion." },
+      { id: "sg46", name: "Kway Chap (Kway + Braised Pork, Egg, Taupok)", cuisine: "Chinese", sourceType: "Hawker", calories: 650, protein: 33, carbs: 58, fat: 31, notes: "High protein, high fat from braised belly/innards." },
+      { id: "sg47", name: "Bak Kut Teh (1 Bowl, Without Rice)", cuisine: "Chinese", sourceType: "Hawker", calories: 342, protein: 24, carbs: 8, fat: 24, notes: "Choose lean ribs over prime ribs; skip you tiao." },
+      { id: "sg48", name: "Herbal Black Chicken Soup (1 Bowl, Without Rice)", cuisine: "Chinese", sourceType: "Hawker", calories: 186, protein: 24, carbs: 6, fat: 7, notes: "Highest protein-per-calorie hawker dish (KKH)." },
+      { id: "sg49", name: "Pig Organ Soup (1 Bowl, Without Rice)", cuisine: "Chinese", sourceType: "Hawker", calories: 158, protein: 18, carbs: 4, fat: 8, notes: "Light clear peppery broth." },
+      { id: "sg50", name: "Fried Carrot Cake — White (Chai Tow Kway)", cuisine: "Chinese", sourceType: "Hawker", calories: 403, protein: 8, carbs: 50, fat: 19, notes: "Over 150 kcal lighter than the black sweet-sauce version." },
+      { id: "sg51", name: "Fried Carrot Cake — Black (Dark Sweet Sauce)", cuisine: "Chinese", sourceType: "Hawker", calories: 556, protein: 8, carbs: 74, fat: 25, notes: "Dark sweet soy + extra frying oil." },
+      { id: "sg52", name: "Orh Luak / Oyster Omelette (1 Plate)", cuisine: "Chinese", sourceType: "Hawker", calories: 645, protein: 22, carbs: 42, fat: 43, notes: "Starch batter fried in generous oil; best shared." },
+      { id: "sg53", name: "Ipoh Hor Fun (Shredded Chicken)", cuisine: "Chinese", sourceType: "Hawker", calories: 452, protein: 21, carbs: 58, fat: 15, notes: "Silky flat noodles in light gravy." },
+      { id: "sg54", name: "Beef Hor Fun (Wet Gravy)", cuisine: "Chinese", sourceType: "Hawker", calories: 697, protein: 28, carbs: 78, fat: 30, notes: "Wok-fried kway teow + cornstarch gravy." },
+      { id: "sg55", name: "Claypot Chicken Rice (Standard Individual Pot)", cuisine: "Chinese", sourceType: "Hawker", calories: 896, protein: 34, carbs: 108, fat: 36, notes: "Chinese sausage & dark soy oil add dense calories; share or 0.5x." },
+      { id: "sg56", name: "Chinese Style Fried Rice (Egg & Char Siew)", cuisine: "Chinese", sourceType: "Hawker", calories: 511, protein: 18, carbs: 68, fat: 18, notes: "Portions vary widely up to ~800 kcal at some stalls." },
+      { id: "sg57", name: "Economic Bee Hoon (Plain + 1 Fried Egg + 1 Veg)", cuisine: "Chinese / Breakfast", sourceType: "Hawker", calories: 380, protein: 11, carbs: 52, fat: 14, notes: "Adding luncheon meat + chicken wing jumps to ~680 kcal." },
+
+      // Malay, Peranakan & Indian Hawker
+      { id: "sg9", name: "Katong Laksa (Standard Bowl)", cuisine: "Peranakan / SG", sourceType: "Hawker", calories: 591, protein: 17, carbs: 58, fat: 32, notes: "Coconut milk broth is dense; leaving half the soup saves ~160 kcal." },
       { id: "sg11", name: "Nasi Lemak (Chicken Wing + Egg + Ikan Bilis)", cuisine: "Malay / SG", sourceType: "Hawker", calories: 710, protein: 26, carbs: 74, fat: 34, notes: "Coconut rice + fried wing + sambal oil make this calorie-dense." },
-      { id: "sg12", name: "Mee Soto / Soto Ayam (Clear Broth)", cuisine: "Malay", sourceType: "Hawker", calories: 440, protein: 25, carbs: 54, fat: 13, notes: "Flavorful spiced clear broth; skip bergedil to save ~130 kcal." },
-      { id: "sg13", name: "Thosai Masala with Dhal & Chutney", cuisine: "Indian", sourceType: "Hawker", calories: 390, protein: 11, carbs: 62, fat: 11, notes: "Fermented batter is light; ghee adds calories if brushed heavily." },
+      { id: "sg58", name: "Nasi Lemak (Basic: Coconut Rice + Egg + Ikan Bilis)", cuisine: "Malay / SG", sourceType: "Hawker", calories: 494, protein: 13, carbs: 60, fat: 22, notes: "KKH standard basic serving without fried chicken wing." },
+      { id: "sg12", name: "Mee Soto / Soto Ayam (Clear Broth)", cuisine: "Malay", sourceType: "Hawker", calories: 433, protein: 19, carbs: 56, fat: 14, notes: "Flavorful spiced clear broth; skip bergedil to save ~130 kcal." },
+      { id: "sg59", name: "Mee Rebus (Standard Bowl)", cuisine: "Malay", sourceType: "Hawker", calories: 571, protein: 23, carbs: 84, fat: 15, notes: "Thick sweet potato gravy drives high carbs." },
+      { id: "sg60", name: "Mee Siam (1 Plate with Gravy)", cuisine: "Malay / Peranakan", sourceType: "Hawker", calories: 519, protein: 18, carbs: 72, fat: 17, notes: "Tamarind coconut-tinged gravy; large bowls reach ~690 kcal." },
+      { id: "sg61", name: "Mee Goreng (1 Plate)", cuisine: "Indian / Malay", sourceType: "Hawker", calories: 660, protein: 22, carbs: 84, fat: 26, notes: "Heavy oil and sweet chili sauce." },
+      { id: "sg62", name: "Nasi Briyani with Chicken Curry (1 Plate)", cuisine: "Indian / Malay", sourceType: "Hawker", calories: 877, protein: 39, carbs: 102, fat: 35, notes: "Ghee-cooked rice + curry; share or eat 0.5–0.75x portion." },
+      { id: "sg63", name: "Nasi Ayam Penyet (Smashed Fried Chicken + Rice)", cuisine: "Indonesian / Malay", sourceType: "Hawker", calories: 760, protein: 34, carbs: 76, fat: 35, notes: "Deep-fried chicken + sambal oil; remove skin to cut fat." },
+      { id: "sg64", name: "Lontong with Sayur Lodeh (1 Bowl)", cuisine: "Malay", sourceType: "Hawker", calories: 650, protein: 16, carbs: 78, fat: 30, notes: "Coconut milk curry soup; avoid drinking full gravy." },
+      { id: "sg65", name: "Chicken Satay (6 Sticks + Ketupat + Peanut Sauce)", cuisine: "Malay / SG", sourceType: "Hawker", calories: 420, protein: 24, carbs: 36, fat: 20, notes: "Peanut sauce adds ~150 kcal; go light on dip." },
+      { id: "sg13", name: "Thosai Masala with Dhal & Chutney", cuisine: "Indian", sourceType: "Hawker", calories: 362, protein: 11, carbs: 60, fat: 9, notes: "Fermented batter is light; ghee adds calories if brushed heavily." },
       { id: "sg14", name: "Roti Prata (1 Plain + 1 Egg) with Fish Curry", cuisine: "Indian", sourceType: "Hawker", calories: 560, protein: 15, carbs: 64, fat: 26, notes: "Layered dough fried in ghee/oil." },
+      { id: "sg66", name: "Roti Prata (1 Plain Piece Only)", cuisine: "Indian", sourceType: "Hawker", calories: 209, protein: 5, carbs: 30, fat: 8, notes: "Without curry; curry adds ~70–100 kcal." },
+      { id: "sg67", name: "Chapati (2 Pieces) with Dhal Curry", cuisine: "Indian", sourceType: "Hawker", calories: 374, protein: 12, carbs: 62, fat: 8, notes: "Wholemeal dry-griddled flatbread—much lighter than prata." },
+      { id: "sg68", name: "Chicken Murtabak (Half Portion)", cuisine: "Indian / Malay", sourceType: "Hawker", calories: 498, protein: 24, carbs: 48, fat: 23, notes: "Whole chicken murtabak is ~995 kcal; great for sharing." },
+
+      // Local Breakfast & Kopitiam Options
+      { id: "sg26", name: "2 Soft-Boiled Eggs + Kaya Toast (1 Set, No Butter) + Kopi O Kosong", cuisine: "Kopitiam / Breakfast", sourceType: "Breakfast", calories: 360, protein: 16, carbs: 42, fat: 14, notes: "Lighter SG kopitiam set; saves ~120 kcal without butter." },
+      { id: "sg131", name: "Kaya Butter Toast Set (2 Slices + 2 Soft-Boiled Eggs + Kopi)", cuisine: "Kopitiam / Breakfast", sourceType: "Breakfast", calories: 510, protein: 16, carbs: 58, fat: 23, notes: "Full traditional Toast Box / Ya Kun style breakfast set." },
+      { id: "sg132", name: "Kopitiam French Toast with Kaya / Maple Syrup", cuisine: "Kopitiam / Breakfast", sourceType: "Breakfast", calories: 380, protein: 10, carbs: 46, fat: 17, notes: "Egg-dipped pan-fried toast." },
+      { id: "sg133", name: "Peanut Butter Thick Toast (1 Slice)", cuisine: "Kopitiam / Breakfast", sourceType: "Breakfast", calories: 290, protein: 8, carbs: 32, fat: 14, notes: "Filling nut fat; pair with Kopi O Kosong." },
+      { id: "sg74", name: "Chwee Kueh (4 Pieces with Chai Poh)", cuisine: "Kopitiam / Breakfast", sourceType: "Breakfast", calories: 230, protein: 4, carbs: 36, fat: 8, notes: "Oil from preserved radish topping drives the fat." },
+      { id: "sg75", name: "Chee Cheong Fun (2 Rolls with Sweet Sauce & Sesame)", cuisine: "Kopitiam / Breakfast", sourceType: "Breakfast", calories: 258, protein: 5, carbs: 48, fat: 5, notes: "Light steamed rice rolls; go easy on sweet sauce." },
+      { id: "sg134", name: "Yam Cake / Orh Kueh (1 Slice with Fried Shallots)", cuisine: "Kopitiam / Breakfast", sourceType: "Breakfast", calories: 210, protein: 4, carbs: 30, fat: 8, notes: "Steamed savoury taro cake." },
+      { id: "sg135", name: "Steamed White Carrot Cake / Chai Tow Kueh (Non-Fried Slice)", cuisine: "Kopitiam / Breakfast", sourceType: "Breakfast", calories: 175, protein: 4, carbs: 32, fat: 3, notes: "Much lower fat than wok-fried carrot cake." },
+      { id: "sg136", name: "Lor Mai Gai / Steamed Glutinous Chicken Rice (1 Bowl)", cuisine: "Dim Sum / Breakfast", sourceType: "Breakfast", calories: 380, protein: 14, carbs: 50, fat: 14, notes: "Warm savoury dim sum breakfast classic." },
+      { id: "sg137", name: "Char Siew Bao / BBQ Pork Steamed Bun (1 Piece)", cuisine: "Dim Sum / Breakfast", sourceType: "Breakfast", calories: 170, protein: 6, carbs: 28, fat: 4, notes: "Steamed dough keeps fat low." },
+      { id: "sg138", name: "Big Pork Pau / Dai Bao (1 Large Steamed Bun)", cuisine: "Dim Sum / Breakfast", sourceType: "Breakfast", calories: 340, protein: 14, carbs: 46, fat: 11, notes: "Contains pork, hard-boiled egg & shiitake." },
+      { id: "sg139", name: "You Tiao / Fried Dough Fritter (1 Pair)", cuisine: "Kopitiam / Breakfast", sourceType: "Breakfast", calories: 250, protein: 5, carbs: 28, fat: 13, notes: "Deep-fried dough; great shared with soya bean milk." },
+      { id: "sg76", name: "Popiah (1 Fresh Roll)", cuisine: "Singaporean / Chinese", sourceType: "Snack", calories: 190, protein: 6, carbs: 26, fat: 7, notes: "Veg-filled light snack." },
+      { id: "sg77", name: "Chicken Curry Puff (1 Piece)", cuisine: "Kopitiam / Malay", sourceType: "Snack", calories: 246, protein: 6, carbs: 26, fat: 13, notes: "Deep-fried pastry shell." },
+
+      // Western Brunch Options
+      { id: "sg142", name: "Scrambled Eggs (2 Eggs) + 1 Slice Sourdough Toast + Butter", cuisine: "Western Brunch", sourceType: "Breakfast", calories: 340, protein: 16, carbs: 24, fat: 20, notes: "Balanced high-protein cafe brunch plate." },
+      { id: "sg143", name: "Avocado Toast on Sourdough + 1 Poached Egg", cuisine: "Western Brunch", sourceType: "Breakfast", calories: 390, protein: 13, carbs: 30, fat: 24, notes: "Heart-healthy monounsaturated fats from avocado." },
+      { id: "sg144", name: "Eggs Benedict (2 Poached Eggs, Muffin, Ham, Hollandaise)", cuisine: "Western Brunch", sourceType: "Breakfast", calories: 580, protein: 24, carbs: 34, fat: 38, notes: "Ask for hollandaise sauce on the side to save ~120 kcal." },
+      { id: "sg145", name: "Big Breakfast Platter (2 Eggs, Bacon, Sausage, Hashbrown, Toast)", cuisine: "Western Brunch", sourceType: "Breakfast", calories: 820, protein: 34, carbs: 54, fat: 52, notes: "Calorie-dense cafe platter; swap hashbrown for salad or share." },
+      { id: "sg146", name: "Smoked Salmon & Cream Cheese Bagel", cuisine: "Western Brunch", sourceType: "Breakfast", calories: 460, protein: 22, carbs: 52, fat: 18, notes: "High-protein brunch; rich in omega-3." },
+      { id: "sg147", name: "Pancakes (3 Medium Stack with Butter & Maple Syrup)", cuisine: "Western Brunch", sourceType: "Breakfast", calories: 520, protein: 10, carbs: 78, fat: 18, notes: "Syrup + butter drive quick sugar/fat; add eggs for protein." },
+      { id: "sg148", name: "Greek Yogurt Parfait with Granola & Fresh Berries", cuisine: "Western Brunch", sourceType: "Breakfast", calories: 280, protein: 14, carbs: 38, fat: 7, notes: "High-protein, gut-friendly light brunch." },
+      { id: "sg149", name: "Chicken & Cheese Omelette (2 Eggs, Side Salad, No Toast)", cuisine: "Western Brunch", sourceType: "Breakfast", calories: 310, protein: 24, carbs: 4, fat: 22, notes: "Low-carb, high-satiety morning meal." },
+      { id: "sg150", name: "Acai Bowl (Regular with Granola, Banana & Peanut Butter)", cuisine: "Western Brunch", sourceType: "Breakfast", calories: 460, protein: 9, carbs: 68, fat: 17, notes: "Granola and nut butter make acai bowls surprisingly dense." },
+
+      // Western Coffee, Kopitiam Drinks & Cafe Beverages
+      { id: "sg114", name: "Americano / Long Black (Hot or Iced, Unsweetened)", cuisine: "Western Coffee", sourceType: "Drink", calories: 10, protein: 0, carbs: 2, fat: 0, notes: "Virtually zero-calorie cafe coffee." },
+      { id: "sg115", name: "Cafe Latte (Regular Whole Milk, Unsweetened, ~300ml)", cuisine: "Western Coffee", sourceType: "Drink", calories: 150, protein: 8, carbs: 12, fat: 8, notes: "Switching to skim milk drops it to ~100 kcal." },
+      { id: "sg116", name: "Iced Cafe Latte (Regular Whole Milk, Unsweetened)", cuisine: "Western Coffee", sourceType: "Drink", calories: 130, protein: 7, carbs: 10, fat: 7, notes: "Ice displaces some milk vs hot latte." },
+      { id: "sg117", name: "Cappuccino (Regular Whole Milk, Unsweetened)", cuisine: "Western Coffee", sourceType: "Drink", calories: 120, protein: 7, carbs: 10, fat: 6, notes: "More foam, slightly less milk than a latte." },
+      { id: "sg118", name: "Flat White (Regular, Unsweetened)", cuisine: "Western Coffee", sourceType: "Drink", calories: 135, protein: 7, carbs: 11, fat: 7, notes: "Smooth espresso + steamed microfoam milk." },
+      { id: "sg119", name: "Oat Milk Latte (Regular, Unsweetened)", cuisine: "Western Coffee", sourceType: "Drink", calories: 170, protein: 4, carbs: 22, fat: 7, notes: "Oat milk has higher carbs than dairy milk." },
+      { id: "sg120", name: "Iced Caramel Macchiato / Vanilla Latte (Sweetened)", cuisine: "Western Coffee", sourceType: "Drink", calories: 250, protein: 8, carbs: 34, fat: 9, notes: "Flavoured syrups add ~100 kcal of sugar; ask for 1 pump." },
+      { id: "sg121", name: "Cafe Mocha (Regular, Chocolate Sauce, No Whip)", cuisine: "Western Coffee", sourceType: "Drink", calories: 240, protein: 8, carbs: 31, fat: 9, notes: "Adding whipped cream adds another ~80 kcal." },
+      { id: "sg122", name: "Matcha Latte (Cafe Style, Sweetened)", cuisine: "Western Coffee / Cafe", sourceType: "Drink", calories: 220, protein: 7, carbs: 30, fat: 8, notes: "Unsweetened ceremonial matcha + milk is ~130 kcal." },
+      { id: "sg69", name: "Kopi (Regular, Condensed Milk, 250ml)", cuisine: "Kopitiam", sourceType: "Drink", calories: 193, protein: 3, carbs: 28, fat: 7, notes: "HPB SG FoodID value; ~19g sugar." },
+      { id: "sg70", name: "Kopi C (Evaporated Milk + Sugar, 250ml)", cuisine: "Kopitiam", sourceType: "Drink", calories: 130, protein: 3, carbs: 19, fat: 4, notes: "HPB SG FoodID value; ask for Kopi C Kosong (~65 kcal)." },
+      { id: "sg71", name: "Kopi O Kosong / Teh O Kosong (No Sugar, No Milk)", cuisine: "Kopitiam", sourceType: "Drink", calories: 15, protein: 1, carbs: 2, fat: 0, notes: "Virtually zero sugar/fat—best daily kopitiam drink." },
+      { id: "sg72", name: "Teh Tarik (Regular Cup)", cuisine: "Kopitiam", sourceType: "Drink", calories: 148, protein: 3, carbs: 22, fat: 5, notes: "Made with condensed + evaporated milk." },
+      { id: "sg140", name: "Hot Milo (Kopitiam Style, 1 Cup)", cuisine: "Kopitiam", sourceType: "Drink", calories: 160, protein: 5, carbs: 26, fat: 4, notes: "Ask for Milo Kosong to cut condensed milk sugar." },
+      { id: "sg141", name: "Milo Dinosaur (Iced Milo + Milo Powder)", cuisine: "Kopitiam", sourceType: "Drink", calories: 265, protein: 7, carbs: 42, fat: 8, notes: "Extra Milo powder heap adds ~100 kcal." },
+      { id: "sg73", name: "Bubble Milk Tea with Pearls (Medium, 50% Sugar)", cuisine: "Kopitiam / Cafe", sourceType: "Drink", calories: 340, protein: 3, carbs: 62, fat: 9, notes: "Pearls alone add ~120 kcal; 0% sugar without pearls saves ~180 kcal." },
+
+      // Western & Singapore / Asian Desserts
+      { id: "sg123", name: "Tiramisu (1 Cafe Slice, ~120g)", cuisine: "Western Dessert", sourceType: "Dessert", calories: 340, protein: 6, carbs: 32, fat: 21, notes: "Mascarpone cream + ladyfingers; rich & best shared." },
+      { id: "sg124", name: "New York Cheesecake (1 Slice, ~120g)", cuisine: "Western Dessert", sourceType: "Dessert", calories: 390, protein: 7, carbs: 30, fat: 27, notes: "High cream cheese & butter biscuit crust." },
+      { id: "sg125", name: "Basque Burnt Cheesecake (1 Slice, ~110g)", cuisine: "Western Dessert", sourceType: "Dessert", calories: 350, protein: 7, carbs: 24, fat: 25, notes: "Crustless, slightly lighter on carbs than NY cheesecake." },
+      { id: "sg126", name: "Chocolate Fudge Cake or Brownie (1 Slice / Square)", cuisine: "Western Dessert", sourceType: "Dessert", calories: 360, protein: 5, carbs: 44, fat: 19, notes: "Share a slice to stay comfortably within budget." },
+      { id: "sg127", name: "Apple Pie / Fruit Tart (1 Slice)", cuisine: "Western Dessert", sourceType: "Dessert", calories: 290, protein: 3, carbs: 40, fat: 13, notes: "Pastry crust drives the fat." },
+      { id: "sg128", name: "Glazed Donut (1 Piece)", cuisine: "Western Dessert", sourceType: "Dessert", calories: 250, protein: 3, carbs: 31, fat: 13, notes: "Filled donuts reach ~320–360 kcal." },
+      { id: "sg129", name: "Belgian Waffle (1 Piece, Light Syrup)", cuisine: "Western Dessert", sourceType: "Dessert", calories: 310, protein: 7, carbs: 42, fat: 13, notes: "Adding ice cream + chocolate sauce jumps to ~540 kcal." },
+      { id: "sg130", name: "Gelato (1 Single Scoop, ~90g)", cuisine: "Western Dessert", sourceType: "Dessert", calories: 180, protein: 4, carbs: 22, fat: 8, notes: "Fruit sorbet scoop drops to ~110 kcal & 0g fat." },
+      { id: "sg98", name: "Ice Cream / Frozen Yogurt (1 Single Scoop or Small Cup)", cuisine: "Western Dessert", sourceType: "Dessert", calories: 140, protein: 3, carbs: 18, fat: 6, notes: "Frozen yogurt / sorbet drops fat to ~1–2g." },
+      { id: "sg78", name: "Tau Huay / Soya Beancurd (1 Bowl with Syrup)", cuisine: "Singaporean / Chinese", sourceType: "Dessert", calories: 180, protein: 8, carbs: 26, fat: 5, notes: "Ask for less syrup (siu dai) to trim sugar." },
+      { id: "sg82", name: "Ice Kachang (1 Bowl)", cuisine: "Singaporean", sourceType: "Dessert", calories: 257, protein: 3, carbs: 56, fat: 2, notes: "HPB reference; ask for less syrup & evaporated milk." },
+      { id: "sg83", name: "Chendol (With Coconut & Evaporated Milk, 1 Bowl)", cuisine: "Peranakan / SG", sourceType: "Dessert", calories: 593, protein: 4, carbs: 74, fat: 31, notes: "Coconut milk + gula melaka are dense; share or do 0.5x." },
+      { id: "sg84", name: "Bubor Cha Cha (1 Bowl)", cuisine: "Peranakan / SG", sourceType: "Dessert", calories: 390, protein: 5, carbs: 62, fat: 14, notes: "Yam, sweet potato & coconut milk." },
+      { id: "sg85", name: "Bubur Pulut Hitam (Black Glutinous Rice + Coconut Milk)", cuisine: "Malay / SG", sourceType: "Dessert", calories: 290, protein: 5, carbs: 50, fat: 8, notes: "Skip or halve the coconut cream drizzle to save ~70 kcal." },
+      { id: "sg86", name: "Tau Suan (Split Mung Bean Soup with You Tiao)", cuisine: "Chinese", sourceType: "Dessert", calories: 293, protein: 7, carbs: 50, fat: 7, notes: "Skipping fried you tiao drops ~100 kcal." },
+      { id: "sg87", name: "Cheng Tng (Warm / Cold, 1 Bowl)", cuisine: "Chinese", sourceType: "Dessert", calories: 257, protein: 3, carbs: 60, fat: 0, notes: "Zero fat, sweet herbal/longan broth; ask for less syrup." },
+      { id: "sg88", name: "Red Bean Soup / Hong Dou Sha (1 Bowl)", cuisine: "Chinese", sourceType: "Dessert", calories: 278, protein: 9, carbs: 56, fat: 2, notes: "High-protein, low-fat traditional Chinese sweet soup." },
+      { id: "sg89", name: "Green Bean Soup / Lu Dou Tang (1 Bowl)", cuisine: "Chinese", sourceType: "Dessert", calories: 240, protein: 8, carbs: 49, fat: 1, notes: "Refreshing, low-fat local dessert." },
+      { id: "sg90", name: "Black Sesame Paste / Zhi Ma Hu (1 Bowl)", cuisine: "Chinese", sourceType: "Dessert", calories: 260, protein: 6, carbs: 36, fat: 10, notes: "Rich in healthy sesame fats & calcium." },
+      { id: "sg91", name: "Mango Pomelo Sago (1 Bowl)", cuisine: "Cantonese / HK", sourceType: "Dessert", calories: 240, protein: 3, carbs: 45, fat: 5, notes: "Mango puree + pomelo + sago + evaporated milk." },
+      { id: "sg92", name: "Tang Yuan / Ah Balling (4 Peanut/Sesame Balls in Ginger Soup)", cuisine: "Chinese", sourceType: "Dessert", calories: 290, protein: 5, carbs: 48, fat: 9, notes: "Clear ginger soup keeps calories moderate." },
+      { id: "sg93", name: "Ondeh Ondeh (3 Pieces)", cuisine: "Malay / Peranakan", sourceType: "Dessert", calories: 180, protein: 2, carbs: 34, fat: 4, notes: "Glutinous rice balls with gula melaka & grated coconut." },
+      { id: "sg94", name: "Ang Ku Kueh (1 Piece, Peanut or Mung Bean)", cuisine: "Chinese / Peranakan", sourceType: "Dessert", calories: 195, protein: 4, carbs: 28, fat: 7, notes: "Mung bean filling is slightly lower fat than peanut." },
+      { id: "sg95", name: "Kueh Lapis (1 Slice)", cuisine: "Peranakan / Indonesian", sourceType: "Dessert", calories: 157, protein: 2, carbs: 14, fat: 11, notes: "Rich layered butter/egg cake; swap to chiffon to save 60 kcal." },
+      { id: "sg96", name: "Pandan Chiffon Cake (1 Light Slice)", cuisine: "Singaporean", sourceType: "Dessert", calories: 97, protein: 3, carbs: 11, fat: 5, notes: "Lighter HPB-suggested cake alternative." },
+      { id: "sg97", name: "Tutu Kueh (3 Pieces, Coconut or Peanut)", cuisine: "Singaporean", sourceType: "Dessert", calories: 210, protein: 3, carbs: 36, fat: 6, notes: "Steamed rice flour cakes—zero frying oil." },
+
+      // Fresh Fruits (HealthHub / HPB 1-Serving Standards)
+      { id: "sg99", name: "Papaya (1 Fresh Wedge, ~130g)", cuisine: "Fresh Fruit", sourceType: "Fruit", calories: 56, protein: 1, carbs: 14, fat: 0, notes: "HPB 1 fruit serving; rich in Vitamin C & aids digestion." },
+      { id: "sg100", name: "Watermelon (1 Fresh Wedge, ~130g)", cuisine: "Fresh Fruit", sourceType: "Fruit", calories: 40, protein: 1, carbs: 10, fat: 0, notes: "Hydrating, very low-calorie sweet dessert swap." },
+      { id: "sg101", name: "Pineapple (1 Fresh Wedge, ~130g)", cuisine: "Fresh Fruit", sourceType: "Fruit", calories: 65, protein: 1, carbs: 16, fat: 0, notes: "HPB 1 fruit serving; naturally sweet & high Vit C." },
+      { id: "sg102", name: "Apple (1 Small/Medium Whole, ~130g)", cuisine: "Fresh Fruit", sourceType: "Fruit", calories: 68, protein: 0, carbs: 18, fat: 0, notes: "Low GI; eat with skin on for extra fibre." },
+      { id: "sg103", name: "Banana (1 Medium, ~120g)", cuisine: "Fresh Fruit", sourceType: "Fruit", calories: 105, protein: 1, carbs: 27, fat: 0, notes: "Great pre/post-workout potassium & energy." },
+      { id: "sg104", name: "Guava (1 Small / Half Large, ~130g)", cuisine: "Fresh Fruit", sourceType: "Fruit", calories: 85, protein: 3, carbs: 18, fat: 1, notes: "Very high fibre & Vitamin C; crunchy low-GI snack." },
+      { id: "sg105", name: "Orange (1 Medium Whole, ~130g)", cuisine: "Fresh Fruit", sourceType: "Fruit", calories: 62, protein: 1, carbs: 15, fat: 0, notes: "Low GI whole fruit; much more filling than juice." },
+      { id: "sg106", name: "Mango (1 Small / Half Large, ~130g)", cuisine: "Fresh Fruit", sourceType: "Fruit", calories: 78, protein: 1, carbs: 20, fat: 0, notes: "Sweet tropical treat for under 80 kcal." },
+      { id: "sg107", name: "Grapes or Longans (10 Pieces, ~50g)", cuisine: "Fresh Fruit", sourceType: "Fruit", calories: 35, protein: 0, carbs: 9, fat: 0, notes: "Try freezing grapes for a cooling 35 kcal dessert!" },
+      { id: "sg108", name: "Dragonfruit / Pitaya (Half Fruit, ~130g)", cuisine: "Fresh Fruit", sourceType: "Fruit", calories: 75, protein: 1, carbs: 17, fat: 0, notes: "Light, high-fibre hawker fruit stall staple." },
+      { id: "sg109", name: "Kiwi (2 Medium Fruits, ~130g)", cuisine: "Fresh Fruit", sourceType: "Fruit", calories: 78, protein: 1, carbs: 18, fat: 1, notes: "Low GI, packed with Vitamin C & actinidin." },
+      { id: "sg110", name: "Pear (1 Small/Medium, ~130g)", cuisine: "Fresh Fruit", sourceType: "Fruit", calories: 74, protein: 1, carbs: 19, fat: 0, notes: "Low GI & high soluble fibre." },
+      { id: "sg111", name: "Honeydew / Rockmelon (1 Wedge, ~130g)", cuisine: "Fresh Fruit", sourceType: "Fruit", calories: 47, protein: 1, carbs: 12, fat: 0, notes: "Cool, low-calorie fruit stall favorite." },
+      { id: "sg112", name: "Blueberries or Strawberries (1 Cup, ~120g)", cuisine: "Fresh Fruit", sourceType: "Fruit", calories: 62, protein: 1, carbs: 14, fat: 0, notes: "Antioxidant-rich, low GI & low calorie." },
+      { id: "sg113", name: "Durian (2 Medium Seeds / ~80g Flesh)", cuisine: "Fresh Fruit", sourceType: "Fruit", calories: 120, protein: 1, carbs: 22, fat: 4, notes: "Calorie-dense fruit; stick to 2–3 seeds (~120–180 kcal)." },
+
+      // Korean, Japanese, Home-Cooked & Store-Bought
       { id: "sg15", name: "Kimchi Jjigae with Steamed White Rice", cuisine: "Korean", sourceType: "Restaurant / Home", calories: 520, protein: 26, carbs: 62, fat: 18, notes: "Tofu/pork stew + 1 bowl rice; high sodium so hydrate well." },
       { id: "sg16", name: "Bibimbap (Beef/Chicken, Sauce on Side)", cuisine: "Korean", sourceType: "Restaurant", calories: 560, protein: 26, carbs: 74, fat: 16, notes: "Rich in veggies; gochujang and sesame oil drive extra kcal." },
       { id: "sg17", name: "Korean Fried Chicken (4 pcs Soy Garlic) + Radish", cuisine: "Korean", sourceType: "Restaurant", calories: 640, protein: 32, carbs: 46, fat: 36, notes: "Double-fried batter + sweet glaze." },
       { id: "sg18", name: "Samgyetang (Korean Ginseng Chicken Soup, Half)", cuisine: "Korean", sourceType: "Restaurant / Home", calories: 490, protein: 38, carbs: 36, fat: 20, notes: "Clean protein + glutinous rice inside." },
+      { id: "sg79", name: "Sundubu Jjigae (Soft Tofu Seafood Stew) + 1 Bowl Rice", cuisine: "Korean", sourceType: "Restaurant", calories: 480, protein: 26, carbs: 56, fat: 16, notes: "High-protein comfort meal; watch sodium." },
       { id: "sg19", name: "Salmon Teriyaki Bento (with Rice & Salad)", cuisine: "Japanese", sourceType: "Restaurant / Store", calories: 640, protein: 34, carbs: 74, fat: 22, notes: "Teriyaki glaze & mayo sides add sugar/fat." },
       { id: "sg20", name: "Saba Shioyaki Set (Grilled Mackerel + Rice + Miso)", cuisine: "Japanese", sourceType: "Restaurant", calories: 580, protein: 32, carbs: 64, fat: 21, notes: "Healthy omega-3 fats; ask for half rice to cut ~110 kcal." },
       { id: "sg21", name: "Chicken Katsu Don", cuisine: "Japanese", sourceType: "Restaurant", calories: 760, protein: 31, carbs: 86, fat: 31, notes: "Deep-fried breaded cutlet + sweet egg sauce over full rice." },
       { id: "sg22", name: "Fresh Salmon Sashimi (8 pcs) + Edamame + Miso", cuisine: "Japanese", sourceType: "Restaurant / Store", calories: 360, protein: 32, carbs: 14, fat: 19, notes: "High-protein, low-carb option." },
+      { id: "sg80", name: "Gyudon / Japanese Beef Rice Bowl (Regular)", cuisine: "Japanese", sourceType: "Restaurant", calories: 660, protein: 24, carbs: 88, fat: 23, notes: "Order mini/half-rice size to save ~150 kcal." },
       { id: "sg23", name: "Home-Cooked Steamed Fish, Chye Sim & Brown Rice", cuisine: "Home-Cooked", sourceType: "Home-cooked", calories: 410, protein: 32, carbs: 48, fat: 9, notes: "Steaming with ginger/light soy keeps oil minimal." },
       { id: "sg24", name: "Home-Cooked Stir-Fry Chicken Breast, Broccoli & Rice", cuisine: "Home-Cooked", sourceType: "Home-cooked", calories: 440, protein: 36, carbs: 50, fat: 10, notes: "Assumes 1 tsp cooking oil per serving." },
       { id: "sg25", name: "Home-Cooked Tomato Egg Stir-Fry + 1 Bowl Rice", cuisine: "Home-Cooked", sourceType: "Home-cooked", calories: 430, protein: 16, carbs: 56, fat: 15, notes: "Classic home comfort dish; oil in scrambling eggs varies kcal." },
-      { id: "sg26", name: "2 Soft-Boiled Eggs + Kaya Toast (1 Set) + Kopi O Kosong", cuisine: "Kopitiam", sourceType: "Hawker", calories: 360, protein: 16, carbs: 42, fat: 14, notes: "Kopi O Kosong (0 kcal) vs Kopi C (~110 kcal)." },
+      { id: "sg81", name: "Home-Cooked Overnight Oats + Unsweetened Soy Milk + Banana", cuisine: "Home-Cooked / Breakfast", sourceType: "Breakfast", calories: 340, protein: 13, carbs: 56, fat: 7, notes: "High-fibre filling breakfast." },
       { id: "sg27", name: "7-Eleven / Store-Bought Teriyaki Chicken Onigiri + Soy Milk", cuisine: "Store-Bought", sourceType: "Store-bought", calories: 310, protein: 14, carbs: 46, fat: 7, notes: "Convenient portion-controlled grab-and-go meal." },
       { id: "sg28", name: "Subway 6-Inch Roasted Chicken (Wholemeal, Sweet Onion, No Mayo)", cuisine: "Western", sourceType: "Store-bought", calories: 350, protein: 24, carbs: 48, fat: 6, notes: "Skipping mayo/cheese keeps fat very low." }
     ];
@@ -616,13 +800,19 @@
           const saved = localStorage.getItem(STORAGE_KEY);
           if (saved) {
             const parsed = JSON.parse(saved);
+            const savedDb = Array.isArray(parsed.foodDb) ? parsed.foodDb : [];
+            const existingIds = new Set(savedDb.map((f) => f.id));
+            const existingNames = new Set(savedDb.map((f) => f.name.toLowerCase()));
+            const newStarterItems = STARTER_SG_FOODS.filter(
+              (f) => !existingIds.has(f.id) && !existingNames.has(f.name.toLowerCase())
+            );
             return {
               ...base,
               ...parsed,
               profile: { ...DEFAULT_PROFILE, ...(parsed.profile || {}) },
               apiSettings: { ...INITIAL_API_SETTINGS, ...(parsed.apiSettings || {}) },
               aiUsage: { ...INITIAL_AI_USAGE, ...(parsed.aiUsage || {}) },
-              foodDb: Array.isArray(parsed.foodDb) && parsed.foodDb.length ? parsed.foodDb : STARTER_SG_FOODS,
+              foodDb: savedDb.length ? [...savedDb, ...newStarterItems] : STARTER_SG_FOODS,
               mealLogs: Array.isArray(parsed.mealLogs) ? parsed.mealLogs : [],
               weightLogs: Array.isArray(parsed.weightLogs) ? parsed.weightLogs : base.weightLogs,
               exerciseLogs: parsed.exerciseLogs || {},
@@ -745,9 +935,35 @@
       const aiQuotaRemaining = Math.max(0, aiDailyCap - aiUsedToday);
 
       const filteredFoods = useMemo(() => state.foodDb.filter((f) => {
-        const ms = !foodSearch.trim() || f.name.toLowerCase().includes(foodSearch.toLowerCase()) || f.cuisine.toLowerCase().includes(foodSearch.toLowerCase());
-        const mc = cuisineFilter === "All" || f.cuisine.toLowerCase().includes(cuisineFilter.toLowerCase()) || f.sourceType.toLowerCase().includes(cuisineFilter.toLowerCase());
-        return ms && mc;
+        const q = foodSearch.trim().toLowerCase();
+        const ms = !q || f.name.toLowerCase().includes(q) || f.cuisine.toLowerCase().includes(q);
+        if (!ms) return false;
+        if (cuisineFilter === "All") return true;
+        if (cuisineFilter === "BreadTalk") {
+          return f.cuisine.includes("BreadTalk") || f.name.includes("BreadTalk");
+        }
+        if (cuisineFilter === "Johan Paris") {
+          return f.cuisine.includes("Johan") || f.name.includes("Johan");
+        }
+        if (cuisineFilter === "Bread & Bakery") {
+          return f.sourceType === "Bread" || f.cuisine.includes("Bread") || f.cuisine.includes("Bakery") || f.id === "sg137" || f.id === "sg138";
+        }
+        if (cuisineFilter === "Breakfast / Brunch") {
+          return f.sourceType === "Breakfast" || f.cuisine.includes("Breakfast") || f.cuisine.includes("Brunch") || f.id === "sg57";
+        }
+        if (cuisineFilter === "Coffee & Drinks") {
+          return f.sourceType === "Drink" || f.cuisine.includes("Coffee");
+        }
+        if (cuisineFilter === "Desserts") {
+          return f.sourceType === "Dessert" || f.cuisine.includes("Dessert") || f.id === "sg78";
+        }
+        if (cuisineFilter === "Fruits") {
+          return f.sourceType === "Fruit" || f.cuisine.includes("Fruit");
+        }
+        if (cuisineFilter === "Malay / Indian") {
+          return f.cuisine.includes("Malay") || f.cuisine.includes("Indian") || f.cuisine.includes("Peranakan") || f.cuisine.includes("Indonesian");
+        }
+        return f.cuisine.toLowerCase().includes(cuisineFilter.toLowerCase()) || f.sourceType.toLowerCase().includes(cuisineFilter.toLowerCase());
       }), [state.foodDb, foodSearch, cuisineFilter]);
 
       const updateProfile = (patch) => setState((prev) => ({ ...prev, profile: { ...prev.profile, ...patch } }));
@@ -773,8 +989,8 @@
           return;
         }
 
-        const prompt = `You are a Singapore nutritionist. Identify the meal in the photo and estimate 1 standard portion (SG hawker, Chinese, Korean, Japanese, Western, store-bought, or home-cooked). Account for cooking oil, gravy, coconut milk, and rice/noodle volume.
-Return ONLY valid JSON: {"name":"Dish","cuisine":"Cuisine","sourceType":"Hawker/Home-cooked/Restaurant/Store-bought","calories":500,"protein":25,"carbs":55,"fat":18,"notes":"Short note"}`;
+        const prompt = `You are a Singapore nutritionist. Identify the meal, bakery bun (e.g. BreadTalk/Johan Paris), brunch, coffee, dessert, or fruit in the photo and estimate 1 standard portion. Account for cooking oil, butter, mayo, floss, milk, syrup, coconut milk, and portion volume.
+Return ONLY valid JSON: {"name":"Dish","cuisine":"Cuisine","sourceType":"Hawker/Breakfast/Bread/Dessert/Fruit/Drink/Home-cooked/Restaurant/Store-bought","calories":500,"protein":25,"carbs":55,"fat":18,"notes":"Short note"}`;
 
         setAnalyzing(true);
         setAiError("");
@@ -892,8 +1108,8 @@ Return ONLY valid JSON: {"name":"Dish","cuisine":"Cuisine","sourceType":"Hawker/
         const sample = [
           "name,cuisine,sourceType,calories,protein,carbs,fat,notes",
           "Prawn Noodle Soup (Clear),Chinese,Hawker,395,22,52,10,Clear soup option",
-          "Popiah (1 Roll),Singaporean,Hawker,190,6,26,7,Light snack portion",
-          "Tteokbokki (1 Serving),Korean,Street/Store,480,10,96,6,Sweet spicy rice cakes"
+          "BreadTalk Flosss Bun,BreadTalk / Bakery,Bread,333,10,36,16,Signature pork floss bun",
+          "Mango Pomelo Sago,Cantonese,Dessert,240,3,45,5,Sweet cold dessert"
         ].join("\n");
         const a = document.createElement("a");
         a.href = URL.createObjectURL(new Blob([sample], { type: "text/csv" }));
@@ -1079,7 +1295,7 @@ Return ONLY valid JSON: {"name":"Dish","cuisine":"Cuisine","sourceType":"Hawker/
                 <p className="text-[11px] text-teal-200">{state.profile.currentWeightKg}kg → {state.profile.idealWeightKg}kg • Knee-Safe</p>
               </div>
               <div className="flex gap-1.5">
-                <button onClick={() => setShowHpbModal(true)} className="px-2.5 py-1 bg-teal-700 rounded-lg text-[11px] font-semibold">📚 SG FoodID</button>
+                <button onClick={() => setShowHpbModal(true)} className="px-2.5 py-1 bg-teal-700 rounded-lg text-[11px] font-semibold">📚 SG FoodID ({state.foodDb.length})</button>
                 <button onClick={() => setShowInstallModal(true)} className="px-2.5 py-1 bg-teal-700 rounded-lg text-[11px] font-semibold">📲 Phone App</button>
               </div>
             </div>
@@ -1208,10 +1424,11 @@ Return ONLY valid JSON: {"name":"Dish","cuisine":"Cuisine","sourceType":"Hawker/
                   )}
 
                   <div className="mt-4 pt-3 border-t border-slate-100">
-                    <div className="flex justify-between items-center mb-2">
-                      <h3 className="font-bold text-slate-900 text-sm">2. Match Dish (SG & Multi-Cuisine)</h3>
+                    <div className="flex justify-between items-center mb-1">
+                      <h3 className="font-bold text-slate-900 text-sm">2. Match Meal, Bread, Coffee or Dessert</h3>
                       <button onClick={() => setShowCustomForm((v) => !v)} className="text-xs font-bold text-teal-700">{showCustomForm ? "Close" : "+ Custom / Home Meal"}</button>
                     </div>
+                    <div className="text-[10px] text-slate-500 mb-2">Showing <strong>{filteredFoods.length}</strong> of {state.foodDb.length} SG, BreadTalk, Johan Paris & cafe items</div>
 
                     {showCustomForm && (
                       <form onSubmit={saveCustomMealToDraft} className="mb-3 p-3 bg-slate-50 rounded-xl border border-slate-200 space-y-2 text-xs">
@@ -1219,8 +1436,15 @@ Return ONLY valid JSON: {"name":"Dish","cuisine":"Cuisine","sourceType":"Hawker/
                         <div className="grid grid-cols-2 gap-2">
                           <input placeholder="Cuisine" value={customDish.cuisine} onChange={(e) => setCustomDish({ ...customDish, cuisine: e.target.value })} className="border border-slate-300 rounded-lg px-2.5 py-1.5" />
                           <select value={customDish.sourceType} onChange={(e) => setCustomDish({ ...customDish, sourceType: e.target.value })} className="border border-slate-300 rounded-lg px-2.5 py-1.5">
-                            <option value="Home-cooked">Home-cooked</option><option value="Hawker">Hawker</option>
-                            <option value="Store-bought">Store-bought</option><option value="Restaurant">Restaurant</option>
+                            <option value="Home-cooked">Home-cooked</option>
+                            <option value="Hawker">Hawker</option>
+                            <option value="Breakfast">Breakfast / Brunch</option>
+                            <option value="Bread">Bread / Bakery</option>
+                            <option value="Drink">Coffee / Drink</option>
+                            <option value="Dessert">Dessert</option>
+                            <option value="Fruit">Fruit</option>
+                            <option value="Store-bought">Store-bought</option>
+                            <option value="Restaurant">Restaurant</option>
                           </select>
                         </div>
                         <div className="grid grid-cols-4 gap-1.5">
@@ -1237,15 +1461,15 @@ Return ONLY valid JSON: {"name":"Dish","cuisine":"Cuisine","sourceType":"Hawker/
                       </form>
                     )}
 
-                    <input type="text" placeholder="Search e.g. chicken rice, kimchi, salmon, cai fan..." value={foodSearch} onChange={(e) => setFoodSearch(e.target.value)} className="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs mb-2" />
+                    <input type="text" placeholder="Search e.g. flosss, shio, johan, mentaiko, latte, tiramisu..." value={foodSearch} onChange={(e) => setFoodSearch(e.target.value)} className="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs mb-2" />
 
                     <div className="flex gap-1.5 overflow-x-auto pb-1.5">
-                      {["All", "Hawker", "Chinese", "Korean", "Japanese", "Home-cooked", "Store-bought"].map((c) => (
+                      {["All", "BreadTalk", "Johan Paris", "Bread & Bakery", "Breakfast / Brunch", "Coffee & Drinks", "Desserts", "Fruits", "Hawker", "Chinese", "Malay / Indian", "Korean", "Japanese", "Home-cooked", "Store-bought"].map((c) => (
                         <button key={c} onClick={() => setCuisineFilter(c)} className={`px-2.5 py-1 rounded-full text-[11px] font-semibold shrink-0 ${cuisineFilter === c ? "bg-teal-700 text-white" : "bg-slate-100 text-slate-600"}`}>{c}</button>
                       ))}
                     </div>
 
-                    <div className="max-h-48 overflow-y-auto mt-2 space-y-1.5 pr-1">
+                    <div className="max-h-72 overflow-y-auto mt-2 space-y-1.5 pr-1">
                       {filteredFoods.map((f) => (
                         <button key={f.id} onClick={() => { setDraftMeal(f); setPortionSlider(1.0); }} className="w-full text-left p-2.5 rounded-xl border border-slate-100 bg-slate-50 hover:bg-teal-50 flex justify-between items-center gap-2">
                           <div className="min-w-0">
@@ -1331,13 +1555,13 @@ Return ONLY valid JSON: {"name":"Dish","cuisine":"Cuisine","sourceType":"Hawker/
 
             {activeTab === "plan" && (
               <div className="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-3">
-                <h2 className="font-bold text-sm text-slate-900">🍜 Achievable SG & Asian Meal Plan (~{metrics.targetCalories} kcal/day)</h2>
-                <p className="text-xs text-slate-600">Balanced for Singapore hawker stalls, Korean/Japanese dining, and easy home cooking.</p>
+                <h2 className="font-bold text-sm text-slate-900">🍜 Achievable SG & Bakery Meal Plan (~{metrics.targetCalories} kcal/day)</h2>
+                <p className="text-xs text-slate-600">Balanced for BreadTalk/Johan Paris mornings, hawker lunches, Western cafes, and home cooking.</p>
                 {[
-                  { slot: "Breakfast (~25%)", cal: Math.round(metrics.targetCalories * 0.25), tip: "2 soft-boiled eggs + 1 slice kaya toast + Kopi O Kosong, OR overnight oats with soy milk." },
-                  { slot: "Lunch (~35%)", cal: Math.round(metrics.targetCalories * 0.35), tip: "Sliced fish bee hoon (clear soup, no milk), OR Yong Tau Foo (clear broth + half noodles), OR Korean Bibimbap (half rice, sauce on side)." },
-                  { slot: "Dinner (~30%)", cal: Math.round(metrics.targetCalories * 0.3), tip: "Home-cooked steamed fish/tofu + stir-fried leafy greens + 3/4 bowl brown rice, OR Japanese Grilled Saba set (half rice)." },
-                  { slot: "Snack (~10%)", cal: Math.round(metrics.targetCalories * 0.1), tip: "1 guava/apple, unsweetened soy milk, or 10–12 almonds." }
+                  { slot: "Breakfast (~25%)", cal: Math.round(metrics.targetCalories * 0.25), tip: "Johan Shio Roll / BreadTalk Sunflower Bun + Kopi O Kosong, OR 2 soft-boiled eggs + kaya toast (no butter)." },
+                  { slot: "Lunch (~35%)", cal: Math.round(metrics.targetCalories * 0.35), tip: "Sliced fish bee hoon (clear soup, no milk), OR Yong Tau Foo (clear broth + half noodles), OR Avocado Sourdough + Poached Egg." },
+                  { slot: "Dinner (~30%)", cal: Math.round(metrics.targetCalories * 0.3), tip: "Home-cooked steamed fish/tofu + leafy greens + 3/4 bowl brown rice, OR Herbal Chicken Soup + rice." },
+                  { slot: "Coffee, Fruit & Dessert (~10%)", cal: Math.round(metrics.targetCalories * 0.1), tip: "1 wedge papaya/watermelon (~50 kcal) + Flat White / Tau Huay (less syrup) or 1 mini Johan croissant." }
                 ].map((m, i) => (
                   <div key={i} className="p-3 bg-slate-50 rounded-xl border border-slate-200">
                     <div className="flex justify-between font-bold text-xs text-slate-900 mb-1"><span>{m.slot}</span><span className="text-teal-700">~{m.cal} kcal</span></div>
@@ -1519,7 +1743,7 @@ Return ONLY valid JSON: {"name":"Dish","cuisine":"Cuisine","sourceType":"Hawker/
             <div className="fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50">
               <div className="bg-white rounded-2xl max-w-md w-full p-5 shadow-xl space-y-3">
                 <h3 className="font-bold text-base text-slate-900">Official HPB SG FoodID Lookup</h3>
-                <p className="text-xs text-slate-600">HPB SG FoodID does not offer a bulk CSV download or open API. Use the official search page below to check any Singapore dish, then add it once under <strong>+ Custom / Home Meal</strong>:</p>
+                <p className="text-xs text-slate-600">{state.foodDb.length} SG, BreadTalk, Johan Paris, cafe, dessert & fruit items are already pre-loaded! For anything else, look it up on HPB’s official search tool below and add it once under <strong>+ Custom / Home Meal</strong>:</p>
                 <div className="space-y-1.5 text-xs">
                   <a href="https://pphtpc.hpb.gov.sg/web/sgfoodid/tools/food-search" target="_blank" rel="noreferrer" className="block w-full py-2 px-3 bg-teal-50 border border-teal-200 text-teal-800 font-bold rounded-xl">🔍 Open SG FoodID Food Search Tool ↗</a>
                   <a href="https://www.hpb.gov.sg/healthy-living/food-and-beverage/sgfoodid/" target="_blank" rel="noreferrer" className="block w-full py-2 px-3 bg-slate-50 border border-slate-200 text-slate-700 font-semibold rounded-xl">📄 HPB SG FoodID Official Guide ↗</a>
@@ -1557,3 +1781,294 @@ Return ONLY valid JSON: {"name":"Dish","cuisine":"Cuisine","sourceType":"Hawker/
   </script>
 </body>
 </html>
+```
+
+*(Wait—quick spot-check on one line above: look at `<svg viewBox="0 0 260 190" className="w-full max-w- [280px] h-44 mx-auto">`—make sure there is NO space between `max-w-` and `[280px]`! Let me double-check line 426 in the code I just wrote: `max-w- [280px]` had a tiny space! Let me check if I should fix that right now? Actually I noticed it while reviewing—no wait, I ALREADY haven't sent yet! This IS my thinking block, wait no—I haven't output the final text yet! Let me fix `max-w-[280px]` cleanly before outputting!)*
+Let's check for any other spaces in Tailwind brackets like `text-[`, `max-w-[`:
+- `max-w-[280px]` -> fix!
+- Everything else (`text-[10px]`, `text-[11px]`, `text-[9px]`) -> clean!
+Awesome catch! Outputting the clean final version now.I added **29 signature BreadTalk & Johan Paris (Johan Bakery) items** (bringing your database to **188 items**), plus two new quick filter buttons—**BreadTalk** and **Johan Paris**—right beside **Bread & Bakery** so you can find them in one tap.
+
+* **BreadTalk Singapore (15):** Flosss (Pork Floss), Fire Flosss, Chicken Floss, Smart Aleck, Sunflower, Tuna Bun, Sausage / Cheese Sausage Bun, Butter Sugar Loaf, Earthquake Cheese Toast, Japanese Light Cheese Cake, Garlic Butter Loaf, Matcha Red Bean, Gourmet Fruit / Walnut Raisin Loaf, Shio Pan, and Golden Black Pearl / Pillow Raisin.
+* **Johan Paris / Johan Bakery (14):** Shio Roll Bread (Shio Pan), Fluffy / Melted Cheese Bread, Ginza Chocolate Bread, Corn Pan, Mentaiko France, Mini Croissants (3 pcs), Mini Choco Croissants (3 pcs), Pain de Mie (Shokupan), Hard Toast, Apple & Walnut / Lemon Cranberry Loaf, Red Bean Anpan, Cream Pan (Custard), Sweet Potato / Chestnut French Bread, and French Baguette.
+
+Tap **📋 Copy** at the bottom of this reply, paste into GitHub `index.html`, and delete the top ` ```html ` and bottom ` ``` ` lines.
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#0f766e" />
+  <title>SG FitTrack — Handphone Diet & Home Fitness</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <style>
+    body {
+      background-color: #f1f5f9;
+      font-family: Inter, system-ui, -apple-system, sans-serif;
+      padding-bottom: env(safe-area-inset-bottom);
+      -webkit-tap-highlight-color: transparent;
+    }
+    input[type="range"] { accent-color: #0f766e; }
+    .safe-pb { padding-bottom: calc(0.5rem + env(safe-area-inset-bottom)); }
+
+    @keyframes torsoBreath { 0%, 100% { transform: scaleY(1) translateY(0); } 50% { transform: scaleY(1.022) translateY(-1px); } }
+    @keyframes headNod { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(2.5deg); } }
+    @keyframes curlUpperArm { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(8deg); } }
+    @keyframes curlForearm { 0%, 100% { transform: rotate(28deg); } 50% { transform: rotate(-88deg); } }
+    @keyframes pressShoulder { 0%, 100% { transform: rotate(28deg); } 50% { transform: rotate(-82deg); } }
+    @keyframes pressForearm { 0%, 100% { transform: rotate(-92deg); } 50% { transform: rotate(-8deg); } }
+    @keyframes raiseArm { 0%, 100% { transform: rotate(62deg); } 50% { transform: rotate(-16deg); } }
+    @keyframes pullLeftArm { 0%, 100% { transform: rotate(18deg); } 50% { transform: rotate(-32deg); } }
+    @keyframes pullRightArm { 0%, 100% { transform: rotate(-18deg); } 50% { transform: rotate(32deg); } }
+    @keyframes bandStretch { 0%, 100% { transform: scaleX(0.42); } 50% { transform: scaleX(1.18); } }
+    @keyframes punchSnapL { 0%, 100% { transform: translate(0,0) rotate(0deg); } 45% { transform: translate(42px,-3px) rotate(-14deg); } }
+    @keyframes punchSnapR { 0%, 100% { transform: translate(38px,-2px) rotate(-12deg); } 50% { transform: translate(0,0) rotate(0deg); } }
+    @keyframes boxerBob { 0%, 100% { transform: translateY(0) rotate(-1deg); } 50% { transform: translateY(2px) rotate(2deg); } }
+    @keyframes wallHinge { 0%, 100% { transform: rotate(2deg); } 50% { transform: rotate(13deg); } }
+    @keyframes wallArmBend { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(32deg); } }
+    @keyframes twistBody { 0%, 100% { transform: translateX(-9px) rotate(-5deg); } 50% { transform: translateX(9px) rotate(5deg); } }
+    @keyframes calmHalo { 0%, 100% { transform: scale(0.86); opacity: 0.25; } 50% { transform: scale(1.16); opacity: 0.65; } }
+
+    .anim-breath { transform-origin: 108px 124px; animation: torsoBreath 3.2s cubic-bezier(0.45,0,0.55,1) infinite; }
+    .anim-head { transform-origin: 111px 58px; animation: headNod 3.2s cubic-bezier(0.45,0,0.55,1) infinite; }
+    .anim-curl-upper { transform-origin: 108px 78px; animation: curlUpperArm 2.1s cubic-bezier(0.45,0,0.55,1) infinite; }
+    .anim-curl-fore { transform-origin: 114px 107px; animation: curlForearm 2.1s cubic-bezier(0.45,0,0.55,1) infinite; }
+    .anim-press-sh { transform-origin: 108px 78px; animation: pressShoulder 2.2s cubic-bezier(0.45,0,0.55,1) infinite; }
+    .anim-press-fore { transform-origin: 130px 92px; animation: pressForearm 2.2s cubic-bezier(0.45,0,0.55,1) infinite; }
+    .anim-raise { transform-origin: 108px 78px; animation: raiseArm 2.4s cubic-bezier(0.45,0,0.55,1) infinite; }
+    .anim-pull-l { transform-origin: 96px 78px; animation: pullLeftArm 2.2s cubic-bezier(0.45,0,0.55,1) infinite; }
+    .anim-pull-r { transform-origin: 124px 78px; animation: pullRightArm 2.2s cubic-bezier(0.45,0,0.55,1) infinite; }
+    .anim-band { transform-origin: 110px 84px; animation: bandStretch 2.2s cubic-bezier(0.45,0,0.55,1) infinite; }
+    .anim-punch-l { transform-origin: 108px 78px; animation: punchSnapL 1.1s cubic-bezier(0.35,0,0.2,1) infinite; }
+    .anim-punch-r { transform-origin: 108px 80px; animation: punchSnapR 1.1s cubic-bezier(0.35,0,0.2,1) infinite; }
+    .anim-bob { transform-origin: 108px 124px; animation: boxerBob 1.1s ease-in-out infinite; }
+    .anim-wall-hinge { transform-origin: 86px 170px; animation: wallHinge 2.4s cubic-bezier(0.45,0,0.55,1) infinite; }
+    .anim-wall-arm { transform-origin: 132px 76px; animation: wallArmBend 2.4s cubic-bezier(0.45,0,0.55,1) infinite; }
+    .anim-twist { transform-origin: 108px 124px; animation: twistBody 2.2s cubic-bezier(0.45,0,0.55,1) infinite; }
+    .anim-halo { transform-origin: 110px 88px; animation: calmHalo 4s ease-in-out infinite; }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const { useState, useEffect, useMemo } = React;
+
+    const STORAGE_KEY = "sg_fittrack_pwa_v3";
+    const COOLDOWN_SECONDS = 15;
+
+    const getTodayISO = () => {
+      const d = new Date();
+      return new Date(d - d.getTimezoneOffset() * 60000).toISOString().split("T")[0];
+    };
+
+    const getPastDaysISO = (count) => {
+      const arr = [];
+      for (let i = count - 1; i >= 0; i--) {
+        const d = new Date();
+        d.setDate(d.getDate() - i);
+        const iso = new Date(d - d.getTimezoneOffset() * 60000).toISOString().split("T")[0];
+        const shortLabel = d.toLocaleDateString("en-SG", { day: "numeric", month: "short" });
+        const weekday = d.toLocaleDateString("en-SG", { weekday: "short" });
+        arr.push({ iso, shortLabel, weekday, isToday: i === 0 });
+      }
+      return arr;
+    };
+
+    const STARTER_SG_FOODS = [
+      // BreadTalk Singapore Signatures
+      { id: "sg163", name: "BreadTalk Flosss (Signature Pork Floss Bun)", cuisine: "BreadTalk / Bakery", sourceType: "Bread", calories: 333, protein: 10, carbs: 36, fat: 16, notes: "CNA/BreadTalk reference; egg-mayo glaze + pork floss topping." },
+      { id: "sg164", name: "BreadTalk Fire Flosss (Spicy Pork Floss Bun)", cuisine: "BreadTalk / Bakery", sourceType: "Bread", calories: 345, protein: 10, carbs: 37, fat: 17, notes: "Spicy chili floss + creamy egg mayo coating." },
+      { id: "sg165", name: "BreadTalk Chicken Floss Bun", cuisine: "BreadTalk / Bakery", sourceType: "Bread", calories: 330, protein: 11, carbs: 36, fat: 16, notes: "Halal chicken floss version of the signature bun." },
+      { id: "sg166", name: "BreadTalk Smart Aleck (Chocolate Custard Almond Bun)", cuisine: "BreadTalk / Bakery", sourceType: "Bread", calories: 310, protein: 7, carbs: 42, fat: 13, notes: "Sweet custard + chocolate topping." },
+      { id: "sg167", name: "BreadTalk Sunflower (Ham, Egg & Mayo Seeded Bun)", cuisine: "BreadTalk / Bakery", sourceType: "Bread", calories: 250, protein: 12, carbs: 16, fat: 15, notes: "Higher protein savoury bun with sunflower seeds." },
+      { id: "sg168", name: "BreadTalk Tuna Bun", cuisine: "BreadTalk / Bakery", sourceType: "Bread", calories: 285, protein: 11, carbs: 34, fat: 11, notes: "Tuna mayo filling inside soft bread." },
+      { id: "sg169", name: "BreadTalk Sausage Standard or Cheese Sausage Bun", cuisine: "BreadTalk / Bakery", sourceType: "Bread", calories: 260, protein: 9, carbs: 28, fat: 12, notes: "Savoury hotdog bun; watch sodium if pairing with soup." },
+      { id: "sg170", name: "BreadTalk Butter Sugar Loaf (1 Thick Slice / 1/4 Loaf)", cuisine: "BreadTalk / Bakery", sourceType: "Bread", calories: 265, protein: 5, carbs: 38, fat: 10, notes: "Buttery sugar crust; share or stick to 1 slice." },
+      { id: "sg171", name: "BreadTalk Earthquake Cheese Toast (1 Slice)", cuisine: "BreadTalk / Bakery", sourceType: "Bread", calories: 245, protein: 7, carbs: 27, fat: 12, notes: "Rich molten cheese swirled loaf slice." },
+      { id: "sg172", name: "BreadTalk Japanese Light Cheese Cake (1 Slice)", cuisine: "BreadTalk / Bakery", sourceType: "Dessert", calories: 263, protein: 5, carbs: 28, fat: 14, notes: "Fluffy soufflé-style light cheesecake." },
+      { id: "sg173", name: "BreadTalk Garlic Butter Toast / Loaf (1 Thick Slice)", cuisine: "BreadTalk / Bakery", sourceType: "Bread", calories: 230, protein: 5, carbs: 26, fat: 12, notes: "Savoury garlic butter spread." },
+      { id: "sg174", name: "BreadTalk Matcha Red Bean Bun", cuisine: "BreadTalk / Bakery", sourceType: "Bread", calories: 265, protein: 7, carbs: 45, fat: 6, notes: "Lower fat sweet bun option." },
+      { id: "sg175", name: "BreadTalk Gourmet Fruit Loaf / Walnut Raisin (2 Slices)", cuisine: "BreadTalk / Bakery", sourceType: "Bread", calories: 210, protein: 6, carbs: 36, fat: 4, notes: "Higher fibre rye loaf with cranberries, raisins & walnuts." },
+      { id: "sg176", name: "BreadTalk Shio Pan / Salt Bread (1 Piece)", cuisine: "BreadTalk / Bakery", sourceType: "Bread", calories: 250, protein: 6, carbs: 30, fat: 11, notes: "Chewy exterior with melted butter core." },
+      { id: "sg177", name: "BreadTalk Pillow Raisin or Golden Black Pearl (1 Bun)", cuisine: "BreadTalk / Bakery", sourceType: "Bread", calories: 240, protein: 6, carbs: 40, fat: 6, notes: "Soft sweet bun; moderate fat." },
+
+      // Johan Paris / Johan Bakery (Isetan Singapore) Signatures
+      { id: "sg178", name: "Johan Paris Shio Roll Bread / Shio Pan (1 Piece)", cuisine: "Johan Paris / Bakery", sourceType: "Bread", calories: 255, protein: 6, carbs: 31, fat: 11, notes: "Signature crispy-bottom Japanese salt & butter roll." },
+      { id: "sg179", name: "Johan Paris Fluffy Cheese Bread / Melted Cheese (1 Piece)", cuisine: "Johan Paris / Bakery", sourceType: "Bread", calories: 355, protein: 12, carbs: 38, fat: 17, notes: "Pillowy loaf loaded with cheddar, cream cheese & parmesan." },
+      { id: "sg180", name: "Johan Paris Ginza Chocolate Bread (1 Thick Slice / Half Roll)", cuisine: "Johan Paris / Bakery", sourceType: "Bread", calories: 295, protein: 6, carbs: 39, fat: 13, notes: "Rich cocoa dough swirled with melted dark chocolate." },
+      { id: "sg181", name: "Johan Paris Corn Pan / Sweet Corn Bread (1 Roll)", cuisine: "Johan Paris / Bakery", sourceType: "Bread", calories: 195, protein: 5, carbs: 32, fat: 5, notes: "Light, fluffy Japanese roll studded with sweet corn kernels." },
+      { id: "sg182", name: "Johan Paris Mentaiko France (1 Baguette Piece)", cuisine: "Johan Paris / Bakery", sourceType: "Bread", calories: 285, protein: 8, carbs: 36, fat: 12, notes: "Crispy French baguette slathered in savoury mentaiko mayo." },
+      { id: "sg183", name: "Johan Paris Mini Croissant (3 Pieces, ~75g)", cuisine: "Johan Paris / Bakery", sourceType: "Bread", calories: 290, protein: 5, carbs: 28, fat: 17, notes: "~97 kcal per individual mini croissant." },
+      { id: "sg184", name: "Johan Paris Mini Chocolate Croissant (3 Pieces)", cuisine: "Johan Paris / Bakery", sourceType: "Bread", calories: 325, protein: 5, carbs: 34, fat: 18, notes: "~108 kcal per individual mini chocolate croissant." },
+      { id: "sg185", name: "Johan Paris Pain de Mie / Shokupan White Milk Bread (1 Thick Slice)", cuisine: "Johan Paris / Bakery", sourceType: "Bread", calories: 175, protein: 5, carbs: 30, fat: 4, notes: "Soft Japanese milk pullman loaf." },
+      { id: "sg186", name: "Johan Paris Hard Toast (1 Thick Slice)", cuisine: "Johan Paris / Bakery", sourceType: "Bread", calories: 145, protein: 5, carbs: 28, fat: 2, notes: "Crisp crust, very low fat French-style loaf slice." },
+      { id: "sg187", name: "Johan Paris Apple & Walnut / Lemon Cranberry Loaf (1 Thick Slice)", cuisine: "Johan Paris / Bakery", sourceType: "Bread", calories: 210, protein: 5, carbs: 34, fat: 6, notes: "Artisanal fruit & nut country bread." },
+      { id: "sg188", name: "Johan Paris Red Bean Anpan (1 Piece)", cuisine: "Johan Paris / Bakery", sourceType: "Bread", calories: 245, protein: 7, carbs: 45, fat: 4, notes: "Soft bun filled with coarse & smooth Japanese azuki red bean." },
+      { id: "sg189", name: "Johan Paris Cream Pan / Vanilla Custard Bun (1 Piece)", cuisine: "Johan Paris / Bakery", sourceType: "Bread", calories: 265, protein: 6, carbs: 38, fat: 10, notes: "Rich Japanese egg custard filling." },
+      { id: "sg190", name: "Johan Paris Sweet Potato or Chestnut French Bread (1 Piece)", cuisine: "Johan Paris / Bakery", sourceType: "Bread", calories: 240, protein: 6, carbs: 46, fat: 3, notes: "Chewy low-fat French dough with Japanese sweet potato/chestnut." },
+      { id: "sg191", name: "Johan Paris French Baguette (2 Slices, ~80g)", cuisine: "Johan Paris / Bakery", sourceType: "Bread", calories: 210, protein: 7, carbs: 42, fat: 1, notes: "Traditional crusty French bread; nearly zero fat." },
+
+      // General Breads & Bakery Classics
+      { id: "sg151", name: "White Sandwich Bread (2 Plain Slices)", cuisine: "Bread / Bakery", sourceType: "Bread", calories: 150, protein: 5, carbs: 28, fat: 2, notes: "Standard Gardenia/Sunshine white bread." },
+      { id: "sg152", name: "Wholemeal / Multigrain Bread (2 Plain Slices)", cuisine: "Bread / Bakery", sourceType: "Bread", calories: 160, protein: 7, carbs: 26, fat: 3, notes: "Higher fibre & keeps you fuller longer than white bread." },
+      { id: "sg153", name: "Artisanal Sourdough Bread (1 Thick Slice)", cuisine: "Bread / Bakery", sourceType: "Bread", calories: 145, protein: 5, carbs: 28, fat: 1, notes: "Naturally fermented, low fat, gentler digestion." },
+      { id: "sg154", name: "Butter Croissant (1 Medium Pastry)", cuisine: "Bread / Bakery", sourceType: "Bread", calories: 280, protein: 5, carbs: 30, fat: 16, notes: "Laminated butter layers pack ~16g fat." },
+      { id: "sg155", name: "Pain au Chocolat (1 Chocolate Pastry)", cuisine: "Bread / Bakery", sourceType: "Bread", calories: 330, protein: 6, carbs: 35, fat: 18, notes: "Croissant dough + dark chocolate batons." },
+      { id: "sg156", name: "Plain Bagel (1 Whole, Unbuttered)", cuisine: "Bread / Bakery", sourceType: "Bread", calories: 260, protein: 9, carbs: 52, fat: 2, notes: "Dense chewy roll (~2 slices worth of carbs)." },
+      { id: "sg157", name: "Brioche Bun / Soft Milk Bun (1 Piece)", cuisine: "Bread / Bakery", sourceType: "Bread", calories: 210, protein: 5, carbs: 31, fat: 7, notes: "Enriched with egg, milk & butter." },
+      { id: "sg158", name: "Garlic Bread (2 Buttered Slices)", cuisine: "Bread / Bakery", sourceType: "Bread", calories: 240, protein: 5, carbs: 26, fat: 13, notes: "Garlic butter spread adds ~90 kcal." },
+      { id: "sg159", name: "Focaccia Bread (1 Medium Square Piece)", cuisine: "Bread / Bakery", sourceType: "Bread", calories: 220, protein: 5, carbs: 32, fat: 8, notes: "Olive-oil baked Italian flatbread." },
+      { id: "sg160", name: "SG Bakery Sausage Bun or Pork Floss Bun (1 Piece)", cuisine: "Bread / Bakery", sourceType: "Bread", calories: 290, protein: 9, carbs: 34, fat: 13, notes: "General neighbourhood bakery style bun." },
+      { id: "sg161", name: "SG Bakery Red Bean or Custard Cream Bun (1 Piece)", cuisine: "Bread / Bakery", sourceType: "Bread", calories: 245, protein: 6, carbs: 40, fat: 7, notes: "Sweet filled soft bakery bun." },
+      { id: "sg162", name: "Raisin Walnut / Fruit Loaf Bread (2 Slices)", cuisine: "Bread / Bakery", sourceType: "Bread", calories: 190, protein: 6, carbs: 32, fat: 4, notes: "Sweet raisins + healthy walnut crunch." },
+
+      // Singapore Chinese & Classic Hawker
+      { id: "sg1", name: "Hainanese Chicken Rice (Steamed)", cuisine: "Singaporean / Chinese", sourceType: "Hawker", calories: 610, protein: 28, carbs: 68, fat: 24, notes: "Oil-cooked rice drives ~350 kcal; remove skin to save ~80 kcal." },
+      { id: "sg2", name: "Roasted Chicken Rice", cuisine: "Singaporean / Chinese", sourceType: "Hawker", calories: 607, protein: 25, carbs: 68, fat: 26, notes: "KKH/HealthXchange reference; ask for less rice & skip skin." },
+      { id: "sg29", name: "Soya Sauce Chicken Rice", cuisine: "Chinese", sourceType: "Hawker", calories: 551, protein: 26, carbs: 66, fat: 20, notes: "Lighter than roasted chicken rice if skin is removed." },
+      { id: "sg30", name: "Char Siew Rice (Standard Plate)", cuisine: "Chinese", sourceType: "Hawker", calories: 605, protein: 24, carbs: 74, fat: 23, notes: "Sweet glaze adds sugar; request lean char siew." },
+      { id: "sg31", name: "Roasted Duck Rice (Standard with Skin)", cuisine: "Chinese", sourceType: "Hawker", calories: 673, protein: 25, carbs: 67, fat: 33, notes: "Duck skin carries high saturated fat." },
+      { id: "sg32", name: "Braised Duck Rice (Skin Removed)", cuisine: "Chinese", sourceType: "Hawker", calories: 530, protein: 24, carbs: 65, fat: 18, notes: "Removing skin cuts ~140 kcal & half the fat." },
+      { id: "sg3", name: "Sliced Fish Bee Hoon (Clear Soup, No Milk)", cuisine: "Chinese", sourceType: "Hawker", calories: 349, protein: 22, carbs: 52, fat: 5, notes: "Top HPB/KKH lean pick. Leave soup behind to cut sodium." },
+      { id: "sg33", name: "Fried Fish Bee Hoon Soup (With Milk)", cuisine: "Chinese", sourceType: "Hawker", calories: 730, protein: 24, carbs: 76, fat: 36, notes: "Batter + evaporated milk doubles the calories vs clear sliced fish." },
+      { id: "sg4", name: "Yong Tau Foo (6 Non-Fried Items + Soup + Half Bee Hoon)", cuisine: "Chinese", sourceType: "Hawker", calories: 420, protein: 24, carbs: 52, fat: 11, notes: "Watch sweet sauce & chili oil; clear broth keeps calories low." },
+      { id: "sg34", name: "Yong Tau Foo (Clear Soup, 6 Items, No Noodles)", cuisine: "Chinese", sourceType: "Hawker", calories: 297, protein: 22, carbs: 24, fat: 12, notes: "Low-carb, high-veg hawker bowl." },
+      { id: "sg5", name: "Economical Cai Fan (2 Veg, 1 Steamed Meat, Less Rice)", cuisine: "Chinese", sourceType: "Hawker", calories: 480, protein: 24, carbs: 56, fat: 16, notes: "Ask for no braised/curry gravy on rice to save ~90 kcal." },
+      { id: "sg6", name: "Economical Cai Fan (2 Meat, 1 Veg, Standard Rice + Gravy)", cuisine: "Chinese", sourceType: "Hawker", calories: 690, protein: 30, carbs: 72, fat: 29, notes: "Stir-fry oil and sweet/sour batters add significant calories." },
+      { id: "sg35", name: "Thunder Tea Rice (Hakka Lei Cha, Brown Rice)", cuisine: "Chinese / Hakka", sourceType: "Hawker", calories: 430, protein: 16, carbs: 64, fat: 12, notes: "HPB-endorsed high-fibre dish; go easy on fried ikan bilis/peanuts." },
+      { id: "sg36", name: "Teochew Porridge (Plain + Steamed Fish + 2 Leafy Veg)", cuisine: "Chinese", sourceType: "Hawker", calories: 380, protein: 24, carbs: 54, fat: 7, notes: "Light on oil if avoiding braised pork belly & salted egg." },
+      { id: "sg37", name: "Century Egg & Minced Pork Porridge (1 Bowl)", cuisine: "Chinese", sourceType: "Hawker", calories: 290, protein: 14, carbs: 42, fat: 7, notes: "Low calorie comfort meal; skip you tiao (+123 kcal)." },
+      { id: "sg7", name: "Bak Chor Mee (Dry, Standard)", cuisine: "Chinese", sourceType: "Hawker", calories: 511, protein: 20, carbs: 60, fat: 21, notes: "Pork lard and chili oil coat noodles; ask for less oil." },
+      { id: "sg38", name: "Fishball Noodles (Dry, Standard Bowl)", cuisine: "Chinese", sourceType: "Hawker", calories: 370, protein: 18, carbs: 54, fat: 9, notes: "Ask for less chili/lard oil; moderate calories." },
+      { id: "sg39", name: "Fishball Noodles (Soup, Large Bowl)", cuisine: "Chinese", sourceType: "Hawker", calories: 551, protein: 30, carbs: 84, fat: 10, notes: "High protein, high sodium in broth—don't drink all the soup." },
+      { id: "sg40", name: "Ban Mian / You Mian (Clear Soup with Egg & Veg)", cuisine: "Chinese", sourceType: "Hawker", calories: 475, protein: 22, carbs: 66, fat: 13, notes: "Skip fried shallots/ikan bilis to trim fat." },
+      { id: "sg8", name: "Wanton Mee (Dry)", cuisine: "Chinese", sourceType: "Hawker", calories: 411, protein: 19, carbs: 58, fat: 11, notes: "Oil-tossed noodles add ~120 kcal over soup." },
+      { id: "sg41", name: "Wanton Mee (Soup)", cuisine: "Chinese", sourceType: "Hawker", calories: 290, protein: 19, carbs: 44, fat: 4, notes: "Very lean high-protein hawker option." },
+      { id: "sg42", name: "Lor Mee (Standard Bowl)", cuisine: "Chinese", sourceType: "Hawker", calories: 383, protein: 15, carbs: 56, fat: 11, notes: "Avoid adding fried ngor hiang/fish nuggets." },
+      { id: "sg43", name: "Prawn Noodle Soup (Clear Broth)", cuisine: "Chinese", sourceType: "Hawker", calories: 294, protein: 19, carbs: 44, fat: 4, notes: "One of the lightest hawker noodle soups." },
+      { id: "sg44", name: "Prawn Noodles (Dry)", cuisine: "Chinese", sourceType: "Hawker", calories: 461, protein: 20, carbs: 60, fat: 15, notes: "Chili paste and pork lard oil add extra fat." },
+      { id: "sg45", name: "Fried Hokkien Prawn Mee (1 Plate)", cuisine: "Chinese / SG", sourceType: "Hawker", calories: 522, protein: 18, carbs: 62, fat: 22, notes: "Larger plates can reach ~615 kcal." },
+      { id: "sg10", name: "Char Kway Teow (Standard Plate)", cuisine: "Chinese", sourceType: "Hawker", calories: 744, protein: 23, carbs: 80, fat: 38, notes: "High oil/lard content. Best shared or eaten as 0.5x portion." },
+      { id: "sg46", name: "Kway Chap (Kway + Braised Pork, Egg, Taupok)", cuisine: "Chinese", sourceType: "Hawker", calories: 650, protein: 33, carbs: 58, fat: 31, notes: "High protein, high fat from braised belly/innards." },
+      { id: "sg47", name: "Bak Kut Teh (1 Bowl, Without Rice)", cuisine: "Chinese", sourceType: "Hawker", calories: 342, protein: 24, carbs: 8, fat: 24, notes: "Choose lean ribs over prime ribs; skip you tiao." },
+      { id: "sg48", name: "Herbal Black Chicken Soup (1 Bowl, Without Rice)", cuisine: "Chinese", sourceType: "Hawker", calories: 186, protein: 24, carbs: 6, fat: 7, notes: "Highest protein-per-calorie hawker dish (KKH)." },
+      { id: "sg49", name: "Pig Organ Soup (1 Bowl, Without Rice)", cuisine: "Chinese", sourceType: "Hawker", calories: 158, protein: 18, carbs: 4, fat: 8, notes: "Light clear peppery broth." },
+      { id: "sg50", name: "Fried Carrot Cake — White (Chai Tow Kway)", cuisine: "Chinese", sourceType: "Hawker", calories: 403, protein: 8, carbs: 50, fat: 19, notes: "Over 150 kcal lighter than the black sweet-sauce version." },
+      { id: "sg51", name: "Fried Carrot Cake — Black (Dark Sweet Sauce)", cuisine: "Chinese", sourceType: "Hawker", calories: 556, protein: 8, carbs: 74, fat: 25, notes: "Dark sweet soy + extra frying oil." },
+      { id: "sg52", name: "Orh Luak / Oyster Omelette (1 Plate)", cuisine: "Chinese", sourceType: "Hawker", calories: 645, protein: 22, carbs: 42, fat: 43, notes: "Starch batter fried in generous oil; best shared." },
+      { id: "sg53", name: "Ipoh Hor Fun (Shredded Chicken)", cuisine: "Chinese", sourceType: "Hawker", calories: 452, protein: 21, carbs: 58, fat: 15, notes: "Silky flat noodles in light gravy." },
+      { id: "sg54", name: "Beef Hor Fun (Wet Gravy)", cuisine: "Chinese", sourceType: "Hawker", calories: 697, protein: 28, carbs: 78, fat: 30, notes: "Wok-fried kway teow + cornstarch gravy." },
+      { id: "sg55", name: "Claypot Chicken Rice (Standard Individual Pot)", cuisine: "Chinese", sourceType: "Hawker", calories: 896, protein: 34, carbs: 108, fat: 36, notes: "Chinese sausage & dark soy oil add dense calories; share or 0.5x." },
+      { id: "sg56", name: "Chinese Style Fried Rice (Egg & Char Siew)", cuisine: "Chinese", sourceType: "Hawker", calories: 511, protein: 18, carbs: 68, fat: 18, notes: "Portions vary widely up to ~800 kcal at some stalls." },
+      { id: "sg57", name: "Economic Bee Hoon (Plain + 1 Fried Egg + 1 Veg)", cuisine: "Chinese / Breakfast", sourceType: "Hawker", calories: 380, protein: 11, carbs: 52, fat: 14, notes: "Adding luncheon meat + chicken wing jumps to ~680 kcal." },
+
+      // Malay, Peranakan & Indian Hawker
+      { id: "sg9", name: "Katong Laksa (Standard Bowl)", cuisine: "Peranakan / SG", sourceType: "Hawker", calories: 591, protein: 17, carbs: 58, fat: 32, notes: "Coconut milk broth is dense; leaving half the soup saves ~160 kcal." },
+      { id: "sg11", name: "Nasi Lemak (Chicken Wing + Egg + Ikan Bilis)", cuisine: "Malay / SG", sourceType: "Hawker", calories: 710, protein: 26, carbs: 74, fat: 34, notes: "Coconut rice + fried wing + sambal oil make this calorie-dense." },
+      { id: "sg58", name: "Nasi Lemak (Basic: Coconut Rice + Egg + Ikan Bilis)", cuisine: "Malay / SG", sourceType: "Hawker", calories: 494, protein: 13, carbs: 60, fat: 22, notes: "KKH standard basic serving without fried chicken wing." },
+      { id: "sg12", name: "Mee Soto / Soto Ayam (Clear Broth)", cuisine: "Malay", sourceType: "Hawker", calories: 433, protein: 19, carbs: 56, fat: 14, notes: "Flavorful spiced clear broth; skip bergedil to save ~130 kcal." },
+      { id: "sg59", name: "Mee Rebus (Standard Bowl)", cuisine: "Malay", sourceType: "Hawker", calories: 571, protein: 23, carbs: 84, fat: 15, notes: "Thick sweet potato gravy drives high carbs." },
+      { id: "sg60", name: "Mee Siam (1 Plate with Gravy)", cuisine: "Malay / Peranakan", sourceType: "Hawker", calories: 519, protein: 18, carbs: 72, fat: 17, notes: "Tamarind coconut-tinged gravy; large bowls reach ~690 kcal." },
+      { id: "sg61", name: "Mee Goreng (1 Plate)", cuisine: "Indian / Malay", sourceType: "Hawker", calories: 660, protein: 22, carbs: 84, fat: 26, notes: "Heavy oil and sweet chili sauce." },
+      { id: "sg62", name: "Nasi Briyani with Chicken Curry (1 Plate)", cuisine: "Indian / Malay", sourceType: "Hawker", calories: 877, protein: 39, carbs: 102, fat: 35, notes: "Ghee-cooked rice + curry; share or eat 0.5–0.75x portion." },
+      { id: "sg63", name: "Nasi Ayam Penyet (Smashed Fried Chicken + Rice)", cuisine: "Indonesian / Malay", sourceType: "Hawker", calories: 760, protein: 34, carbs: 76, fat: 35, notes: "Deep-fried chicken + sambal oil; remove skin to cut fat." },
+      { id: "sg64", name: "Lontong with Sayur Lodeh (1 Bowl)", cuisine: "Malay", sourceType: "Hawker", calories: 650, protein: 16, carbs: 78, fat: 30, notes: "Coconut milk curry soup; avoid drinking full gravy." },
+      { id: "sg65", name: "Chicken Satay (6 Sticks + Ketupat + Peanut Sauce)", cuisine: "Malay / SG", sourceType: "Hawker", calories: 420, protein: 24, carbs: 36, fat: 20, notes: "Peanut sauce adds ~150 kcal; go light on dip." },
+      { id: "sg13", name: "Thosai Masala with Dhal & Chutney", cuisine: "Indian", sourceType: "Hawker", calories: 362, protein: 11, carbs: 60, fat: 9, notes: "Fermented batter is light; ghee adds calories if brushed heavily." },
+      { id: "sg14", name: "Roti Prata (1 Plain + 1 Egg) with Fish Curry", cuisine: "Indian", sourceType: "Hawker", calories: 560, protein: 15, carbs: 64, fat: 26, notes: "Layered dough fried in ghee/oil." },
+      { id: "sg66", name: "Roti Prata (1 Plain Piece Only)", cuisine: "Indian", sourceType: "Hawker", calories: 209, protein: 5, carbs: 30, fat: 8, notes: "Without curry; curry adds ~70–100 kcal." },
+      { id: "sg67", name: "Chapati (2 Pieces) with Dhal Curry", cuisine: "Indian", sourceType: "Hawker", calories: 374, protein: 12, carbs: 62, fat: 8, notes: "Wholemeal dry-griddled flatbread—much lighter than prata." },
+      { id: "sg68", name: "Chicken Murtabak (Half Portion)", cuisine: "Indian / Malay", sourceType: "Hawker", calories: 498, protein: 24, carbs: 48, fat: 23, notes: "Whole chicken murtabak is ~995 kcal; great for sharing." },
+
+      // Local Breakfast & Kopitiam Options
+      { id: "sg26", name: "2 Soft-Boiled Eggs + Kaya Toast (1 Set, No Butter) + Kopi O Kosong", cuisine: "Kopitiam / Breakfast", sourceType: "Breakfast", calories: 360, protein: 16, carbs: 42, fat: 14, notes: "Lighter SG kopitiam set; saves ~120 kcal without butter." },
+      { id: "sg131", name: "Kaya Butter Toast Set (2 Slices + 2 Soft-Boiled Eggs + Kopi)", cuisine: "Kopitiam / Breakfast", sourceType: "Breakfast", calories: 510, protein: 16, carbs: 58, fat: 23, notes: "Full traditional Toast Box / Ya Kun style breakfast set." },
+      { id: "sg132", name: "Kopitiam French Toast with Kaya / Maple Syrup", cuisine: "Kopitiam / Breakfast", sourceType: "Breakfast", calories: 380, protein: 10, carbs: 46, fat: 17, notes: "Egg-dipped pan-fried toast." },
+      { id: "sg133", name: "Peanut Butter Thick Toast (1 Slice)", cuisine: "Kopitiam / Breakfast", sourceType: "Breakfast", calories: 290, protein: 8, carbs: 32, fat: 14, notes: "Filling nut fat; pair with Kopi O Kosong." },
+      { id: "sg74", name: "Chwee Kueh (4 Pieces with Chai Poh)", cuisine: "Kopitiam / Breakfast", sourceType: "Breakfast", calories: 230, protein: 4, carbs: 36, fat: 8, notes: "Oil from preserved radish topping drives the fat." },
+      { id: "sg75", name: "Chee Cheong Fun (2 Rolls with Sweet Sauce & Sesame)", cuisine: "Kopitiam / Breakfast", sourceType: "Breakfast", calories: 258, protein: 5, carbs: 48, fat: 5, notes: "Light steamed rice rolls; go easy on sweet sauce." },
+      { id: "sg134", name: "Yam Cake / Orh Kueh (1 Slice with Fried Shallots)", cuisine: "Kopitiam / Breakfast", sourceType: "Breakfast", calories: 210, protein: 4, carbs: 30, fat: 8, notes: "Steamed savoury taro cake." },
+      { id: "sg135", name: "Steamed White Carrot Cake / Chai Tow Kueh (Non-Fried Slice)", cuisine: "Kopitiam / Breakfast", sourceType: "Breakfast", calories: 175, protein: 4, carbs: 32, fat: 3, notes: "Much lower fat than wok-fried carrot cake." },
+      { id: "sg136", name: "Lor Mai Gai / Steamed Glutinous Chicken Rice (1 Bowl)", cuisine: "Dim Sum / Breakfast", sourceType: "Breakfast", calories: 380, protein: 14, carbs: 50, fat: 14, notes: "Warm savoury dim sum breakfast classic." },
+      { id: "sg137", name: "Char Siew Bao / BBQ Pork Steamed Bun (1 Piece)", cuisine: "Dim Sum / Breakfast", sourceType: "Breakfast", calories: 170, protein: 6, carbs: 28, fat: 4, notes: "Steamed dough keeps fat low." },
+      { id: "sg138", name: "Big Pork Pau / Dai Bao (1 Large Steamed Bun)", cuisine: "Dim Sum / Breakfast", sourceType: "Breakfast", calories: 340, protein: 14, carbs: 46, fat: 11, notes: "Contains pork, hard-boiled egg & shiitake." },
+      { id: "sg139", name: "You Tiao / Fried Dough Fritter (1 Pair)", cuisine: "Kopitiam / Breakfast", sourceType: "Breakfast", calories: 250, protein: 5, carbs: 28, fat: 13, notes: "Deep-fried dough; great shared with soya bean milk." },
+      { id: "sg76", name: "Popiah (1 Fresh Roll)", cuisine: "Singaporean / Chinese", sourceType: "Snack", calories: 190, protein: 6, carbs: 26, fat: 7, notes: "Veg-filled light snack." },
+      { id: "sg77", name: "Chicken Curry Puff (1 Piece)", cuisine: "Kopitiam / Malay", sourceType: "Snack", calories: 246, protein: 6, carbs: 26, fat: 13, notes: "Deep-fried pastry shell." },
+
+      // Western Brunch Options
+      { id: "sg142", name: "Scrambled Eggs (2 Eggs) + 1 Slice Sourdough Toast + Butter", cuisine: "Western Brunch", sourceType: "Breakfast", calories: 340, protein: 16, carbs: 24, fat: 20, notes: "Balanced high-protein cafe brunch plate." },
+      { id: "sg143", name: "Avocado Toast on Sourdough + 1 Poached Egg", cuisine: "Western Brunch", sourceType: "Breakfast", calories: 390, protein: 13, carbs: 30, fat: 24, notes: "Heart-healthy monounsaturated fats from avocado." },
+      { id: "sg144", name: "Eggs Benedict (2 Poached Eggs, Muffin, Ham, Hollandaise)", cuisine: "Western Brunch", sourceType: "Breakfast", calories: 580, protein: 24, carbs: 34, fat: 38, notes: "Ask for hollandaise sauce on the side to save ~120 kcal." },
+      { id: "sg145", name: "Big Breakfast Platter (2 Eggs, Bacon, Sausage, Hashbrown, Toast)", cuisine: "Western Brunch", sourceType: "Breakfast", calories: 820, protein: 34, carbs: 54, fat: 52, notes: "Calorie-dense cafe platter; swap hashbrown for salad or share." },
+      { id: "sg146", name: "Smoked Salmon & Cream Cheese Bagel", cuisine: "Western Brunch", sourceType: "Breakfast", calories: 460, protein: 22, carbs: 52, fat: 18, notes: "High-protein brunch; rich in omega-3." },
+      { id: "sg147", name: "Pancakes (3 Medium Stack with Butter & Maple Syrup)", cuisine: "Western Brunch", sourceType: "Breakfast", calories: 520, protein: 10, carbs: 78, fat: 18, notes: "Syrup + butter drive quick sugar/fat; add eggs for protein." },
+      { id: "sg148", name: "Greek Yogurt Parfait with Granola & Fresh Berries", cuisine: "Western Brunch", sourceType: "Breakfast", calories: 280, protein: 14, carbs: 38, fat: 7, notes: "High-protein, gut-friendly light brunch." },
+      { id: "sg149", name: "Chicken & Cheese Omelette (2 Eggs, Side Salad, No Toast)", cuisine: "Western Brunch", sourceType: "Breakfast", calories: 310, protein: 24, carbs: 4, fat: 22, notes: "Low-carb, high-satiety morning meal." },
+      { id: "sg150", name: "Acai Bowl (Regular with Granola, Banana & Peanut Butter)", cuisine: "Western Brunch", sourceType: "Breakfast", calories: 460, protein: 9, carbs: 68, fat: 17, notes: "Granola and nut butter make acai bowls surprisingly dense." },
+
+      // Western Coffee, Kopitiam Drinks & Cafe Beverages
+      { id: "sg114", name: "Americano / Long Black (Hot or Iced, Unsweetened)", cuisine: "Western Coffee", sourceType: "Drink", calories: 10, protein: 0, carbs: 2, fat: 0, notes: "Virtually zero-calorie cafe coffee." },
+      { id: "sg115", name: "Cafe Latte (Regular Whole Milk, Unsweetened, ~300ml)", cuisine: "Western Coffee", sourceType: "Drink", calories: 150, protein: 8, carbs: 12, fat: 8, notes: "Switching to skim milk drops it to ~100 kcal." },
+      { id: "sg116", name: "Iced Cafe Latte (Regular Whole Milk, Unsweetened)", cuisine: "Western Coffee", sourceType: "Drink", calories: 130, protein: 7, carbs: 10, fat: 7, notes: "Ice displaces some milk vs hot latte." },
+      { id: "sg117", name: "Cappuccino (Regular Whole Milk, Unsweetened)", cuisine: "Western Coffee", sourceType: "Drink", calories: 120, protein: 7, carbs: 10, fat: 6, notes: "More foam, slightly less milk than a latte." },
+      { id: "sg118", name: "Flat White (Regular, Unsweetened)", cuisine: "Western Coffee", sourceType: "Drink", calories: 135, protein: 7, carbs: 11, fat: 7, notes: "Smooth espresso + steamed microfoam milk." },
+      { id: "sg119", name: "Oat Milk Latte (Regular, Unsweetened)", cuisine: "Western Coffee", sourceType: "Drink", calories: 170, protein: 4, carbs: 22, fat: 7, notes: "Oat milk has higher carbs than dairy milk." },
+      { id: "sg120", name: "Iced Caramel Macchiato / Vanilla Latte (Sweetened)", cuisine: "Western Coffee", sourceType: "Drink", calories: 250, protein: 8, carbs: 34, fat: 9, notes: "Flavoured syrups add ~100 kcal of sugar; ask for 1 pump." },
+      { id: "sg121", name: "Cafe Mocha (Regular, Chocolate Sauce, No Whip)", cuisine: "Western Coffee", sourceType: "Drink", calories: 240, protein: 8, carbs: 31, fat: 9, notes: "Adding whipped cream adds another ~80 kcal." },
+      { id: "sg122", name: "Matcha Latte (Cafe Style, Sweetened)", cuisine: "Western Coffee / Cafe", sourceType: "Drink", calories: 220, protein: 7, carbs: 30, fat: 8, notes: "Unsweetened ceremonial matcha + milk is ~130 kcal." },
+      { id: "sg69", name: "Kopi (Regular, Condensed Milk, 250ml)", cuisine: "Kopitiam", sourceType: "Drink", calories: 193, protein: 3, carbs: 28, fat: 7, notes: "HPB SG FoodID value; ~19g sugar." },
+      { id: "sg70", name: "Kopi C (Evaporated Milk + Sugar, 250ml)", cuisine: "Kopitiam", sourceType: "Drink", calories: 130, protein: 3, carbs: 19, fat: 4, notes: "HPB SG FoodID value; ask for Kopi C Kosong (~65 kcal)." },
+      { id: "sg71", name: "Kopi O Kosong / Teh O Kosong (No Sugar, No Milk)", cuisine: "Kopitiam", sourceType: "Drink", calories: 15, protein: 1, carbs: 2, fat: 0, notes: "Virtually zero sugar/fat—best daily kopitiam drink." },
+      { id: "sg72", name: "Teh Tarik (Regular Cup)", cuisine: "Kopitiam", sourceType: "Drink", calories: 148, protein: 3, carbs: 22, fat: 5, notes: "Made with condensed + evaporated milk." },
+      { id: "sg140", name: "Hot Milo (Kopitiam Style, 1 Cup)", cuisine: "Kopitiam", sourceType: "Drink", calories: 160, protein: 5, carbs: 26, fat: 4, notes: "Ask for Milo Kosong to cut condensed milk sugar." },
+      { id: "sg141", name: "Milo Dinosaur (Iced Milo + Milo Powder)", cuisine: "Kopitiam", sourceType: "Drink", calories: 265, protein: 7, carbs: 42, fat: 8, notes: "Extra Milo powder heap adds ~100 kcal." },
+      { id: "sg73", name: "Bubble Milk Tea with Pearls (Medium, 50% Sugar)", cuisine: "Kopitiam / Cafe", sourceType: "Drink", calories: 340, protein: 3, carbs: 62, fat: 9, notes: "Pearls alone add ~120 kcal; 0% sugar without pearls saves ~180 kcal." },
+
+      // Western & Singapore / Asian Desserts
+      { id: "sg123", name: "Tiramisu (1 Cafe Slice, ~120g)", cuisine: "Western Dessert", sourceType: "Dessert", calories: 340, protein: 6, carbs: 32, fat: 21, notes: "Mascarpone cream + ladyfingers; rich & best shared." },
+      { id: "sg124", name: "New York Cheesecake (1 Slice, ~120g)", cuisine: "Western Dessert", sourceType: "Dessert", calories: 390, protein: 7, carbs: 30, fat: 27, notes: "High cream cheese & butter biscuit crust." },
+      { id: "sg125", name: "Basque Burnt Cheesecake (1 Slice, ~110g)", cuisine: "Western Dessert", sourceType: "Dessert", calories: 350, protein: 7, carbs: 24, fat: 25, notes: "Crustless, slightly lighter on carbs than NY cheesecake." },
+      { id: "sg126", name: "Chocolate Fudge Cake or Brownie (1 Slice / Square)", cuisine: "Western Dessert", sourceType: "Dessert", calories: 360, protein: 5, carbs: 44, fat: 19, notes: "Share a slice to stay comfortably within budget." },
+      { id: "sg127", name: "Apple Pie / Fruit Tart (1 Slice)", cuisine: "Western Dessert", sourceType: "Dessert", calories: 290, protein: 3, carbs: 40, fat: 13, notes: "Pastry crust drives the fat." },
+      { id: "sg128", name: "Glazed Donut (1 Piece)", cuisine: "Western Dessert", sourceType: "Dessert", calories: 250, protein: 3, carbs: 31, fat: 13, notes: "Filled donuts reach ~320–360 kcal." },
+      { id: "sg129", name: "Belgian Waffle (1 Piece, Light Syrup)", cuisine: "Western Dessert", sourceType: "Dessert", calories: 310, protein: 7, carbs: 42, fat: 13, notes: "Adding ice cream + chocolate sauce jumps to ~540 kcal." },
+      { id: "sg130", name: "Gelato (1 Single Scoop, ~90g)", cuisine: "Western Dessert", sourceType: "Dessert", calories: 180, protein: 4, carbs: 22, fat: 8, notes: "Fruit sorbet scoop drops to ~110 kcal & 0g fat." },
+      { id: "sg98", name: "Ice Cream / Frozen Yogurt (1 Single Scoop or Small Cup)", cuisine: "Western Dessert", sourceType: "Dessert", calories: 140, protein: 3, carbs: 18, fat: 6, notes: "Frozen yogurt / sorbet drops fat to ~1–2g." },
+      { id: "sg78", name: "Tau Huay / Soya Beancurd (1 Bowl with Syrup)", cuisine: "Singaporean / Chinese", sourceType: "Dessert", calories: 180, protein: 8, carbs: 26, fat: 5, notes: "Ask for less syrup (siu dai) to trim sugar." },
+      { id: "sg82", name: "Ice Kachang (1 Bowl)", cuisine: "Singaporean", sourceType: "Dessert", calories: 257, protein: 3, carbs: 56, fat: 2, notes: "HPB reference; ask for less syrup & evaporated milk." },
+      { id: "sg83", name: "Chendol (With Coconut & Evaporated Milk, 1 Bowl)", cuisine: "Peranakan / SG", sourceType: "Dessert", calories: 593, protein: 4, carbs: 74, fat: 31, notes: "Coconut milk + gula melaka are dense; share or do 0.5x." },
+      { id: "sg84", name: "Bubor Cha Cha (1 Bowl)", cuisine: "Peranakan / SG", sourceType: "Dessert", calories: 390, protein: 5, carbs: 62, fat: 14, notes: "Yam, sweet potato & coconut milk." },
+      { id: "sg85", name: "Bubur Pulut Hitam (Black Glutinous Rice + Coconut Milk)", cuisine: "Malay / SG", sourceType: "Dessert", calories: 290, protein: 5, carbs: 50, fat: 8, notes: "Skip or halve the coconut cream drizzle to save ~70 kcal." },
+      { id: "sg86", name: "Tau Suan (Split Mung Bean Soup with You Tiao)", cuisine: "Chinese", sourceType: "Dessert", calories: 293, protein: 7, carbs: 50, fat: 7, notes: "Skipping fried you tiao drops ~100 kcal." },
+      { id: "sg87", name: "Cheng Tng (Warm / Cold, 1 Bowl)", cuisine: "Chinese", sourceType: "Dessert", calories: 257, protein: 3, carbs: 60, fat: 0, notes: "Zero fat, sweet herbal/longan broth; ask for less syrup." },
+      { id: "sg88", name: "Red Bean Soup / Hong Dou Sha (1 Bowl)", cuisine: "Chinese", sourceType: "Dessert", calories: 278, protein: 9, carbs: 56, fat: 2, notes: "High-protein, low-fat traditional Chinese sweet soup." },
+      { id: "sg89", name: "Green Bean Soup / Lu Dou Tang (1 Bowl)", cuisine: "Chinese", sourceType: "Dessert", calories: 240, protein: 8, carbs: 49, fat: 1, notes: "Refreshing, low-fat local dessert." },
+      { id: "sg90", name: "Black Sesame Paste / Zhi Ma Hu (1 Bowl)", cuisine: "Chinese", sourceType: "Dessert", calories: 260, protein: 6, carbs: 36, fat: 10, notes: "Rich in healthy sesame fats & calcium." },
+      { id: "sg91", name: "Mango Pomelo Sago (1 Bowl)", cuisine: "Cantonese / HK", sourceType: "Dessert", calories: 240, protein: 3, carbs: 45, fat: 5, notes: "Mango puree + pomelo + sago + evaporated milk." },
+      { id: "sg92", name: "Tang Yuan / Ah Balling (4 Peanut/Sesame Balls in Ginger Soup)", cuisine: "Chinese", sourceType: "Dessert", calories: 290, protein: 5, carbs: 48, fat: 9, notes: "Clear ginger soup keeps calories moderate." },
+      { id: "sg93", name: "Ondeh Ondeh (3 Pieces)", cuisine: "Malay / Peranakan", sourceType: "Dessert", calories: 180, protein: 2, carbs: 34, fat: 4, notes: "Glutinous rice balls with gula melaka & grated coconut." },
+      { id: "sg94", name: "Ang Ku Kueh (1 Piece, Peanut or Mung Bean)", cuisine: "Chinese / Peranakan", sourceType: "Dessert", calories: 195, protein: 4, carbs: 28, fat: 7, notes: "Mung bean filling is slightly lower fat than peanut." },
+      { id: "sg95", name: "Kueh Lapis (1 Slice)", cuisine: "Peranakan / Indonesian", sourceType: "Dessert", calories: 157, protein: 2, carbs: 14, fat: 11, notes: "Rich layered butter/egg cake; swap to chiffon to save 60 kcal." },
+      { id: "sg96", name: "Pandan Chiffon Cake (1 Light Slice)", cuisine: "Singaporean", sourceType: "Dessert", calories: 97, protein: 3, carbs: 11, fat: 5, notes: "Lighter HPB-suggested cake alternative." },
+      { id: "sg97", name: "Tutu Kueh (3 Pieces, Coconut or Peanut)", cuisine: "Singaporean", sourceType: "Dessert", calories: 210, protein: 3, carbs: 36, fat: 6, notes: "Steamed rice flour cakes—zero frying oil." },
+
+      // Fresh Fruits (HealthHub / HPB 1-Serving Standards)
+      { id: "sg99", name: "Papaya (1 Fresh Wedge, ~130g)", cuisine: "Fresh Fruit", sourceType: "Fruit", calories: 56, protein: 1, carbs: 14, fat: 0, notes: "HPB 1 fruit serving; rich in Vitamin C & aids digestion." },
+      { id: "sg100", name: "Watermelon (1 Fresh Wedge, ~130g)", cuisine: "Fresh Fruit", sourceType: "Fruit", calories: 40, protein: 1, carbs: 10, fat: 0, notes: "Hydrating, very low-calorie sweet dessert swap." },
+      { id: "sg101", name: "Pineapple (1 Fresh Wedge, ~130g)", cuisine: "Fresh Fruit", sourceType: "Fruit", calories: 65, protein: 1, carbs: 16, fat: 0, notes: "HPB 1 fruit serving; naturally sweet & high Vit C." },
+      { id: "sg102", name: "Apple (1 Small/Medium Whole, ~130g)", cuisine: "Fresh Fruit", sourceType: "Fruit", calories: 68, protein: 0, carbs: 18, fat: 0, notes: "Low GI; eat with skin on for extra fibre." },
+      { id: "sg103", name: "Banana (1 Medium, ~120g)", cuisine: "Fresh Fruit", sourceType: "Fruit", calories: 105, protein: 1, carbs: 27, fat: 0, notes: "Great pre/post-workout potassium & energy." },
+      { id: "sg104", name: "Guava (1 Small / Half Large, ~130g)", cuisine: "Fresh Fruit", sourceType: "Fruit", calories: 85, protein: 3, carbs: 18, fat: 1, notes: "Very high fibre & Vitamin C; crunchy low-GI snack." },
+      { id: "sg105", name: "Orange (1 Medium Whole, ~130g)", cuisine: "Fresh Fruit", sourceType: "Fruit", calories: 62, protein: 1, carbs: 15, fat: 0, notes: "Low GI whole fruit; much more filling than juice." },
+      { id: "sg106", name: "Mango (1 Small / Half Large, ~130g)", cuisine: "Fresh Fruit", sourceType: "Fruit", calories: 78, protein: 1, carbs: 20, fat: 0, notes: "Sweet tropical treat for under 80 kcal." },
+      { id: "sg107", name: "Grapes or Longans (10 Pieces, ~50g)", cuisine: "Fresh Fruit", sourceType: "Fruit", calories: 35, protein: 0, carbs: 9, fat: 0, notes: "Try freezing grapes for a cooling 35 kcal dessert!" },
+      { id: "sg108", name: "Dragonfruit / Pitaya (Half Fruit, ~130g)", cuisine: "Fresh Fruit", sourceType: "Fruit", calories:
